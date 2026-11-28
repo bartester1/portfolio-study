@@ -232,7 +232,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
   <div class="wrap">
     <span class="eyebrow">PORTFOLIO STUDY · 反方觀點 · 2026-11-28</span>
     <h1>34 題 Q&A 的反方與不同看法</h1>
-    <p class="lead">逐題檢查 <code>dip_research_report.html</code> 第 4 節「常見狀況」3 題與第 10 節「Know How Q&A」31 題：每題先寫原結論，再寫反方或不同看法，最後判斷會不會推翻原結論。<b>結論：34 題裡 1 題可能推翻（階梯加碼的 +2.5 個百分點用的是 XIRR 差，正是報告第 5 節點名的陷阱）、8 題要加條件、25 題不會推翻。</b>反方是推論，沒有重跑回測；要驗證的列在最後的待回測清單。</p>
+    <p class="lead">逐題檢查報告 <code>dip_research_report.html</code>：報告第 4 節「常見狀況」3 題、報告第 10 節「Know How Q&A」31 題：每題先寫原結論，再寫反方或不同看法，最後判斷會不會推翻原結論。<b>結論：34 題裡 1 題可能推翻（階梯加碼的 +2.5 個百分點用的是 XIRR 差，正是報告第 5 節點名的陷阱）、8 題要加條件、25 題不會推翻。</b>反方是推論，沒有重跑回測；要驗證的列在最後的待回測清單。</p>
   </div>
 </div>
 
@@ -264,11 +264,11 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
   </tbody>
 </table></div>
 <div class="box warn"><h4>Q13 為什麼可能推翻</h4>
-<p>報告第 5 節「陷阱」列了兩個：<b>只看投入部分的報酬率或 IRR</b>（分母變小，看起來比較好），和<b>跌時多買等於曝險變大</b>。階梯加碼正好兩個都踩到：觸發時才多投 6 個月的額度，總投入比「只定期定額」多，又集中在低點投入，XIRR 自然比較高。公平的比法跟第 8 節成對比較一樣：兩邊準備同樣的總金額，沒投的錢算現金 1%，比同一天的終值。這件事還沒重算，所以只寫「可能」。</p>
+<p>報告第 5 節「陷阱」列了兩個：<b>只看投入部分的報酬率或 IRR</b>（分母變小，看起來比較好），和<b>跌時多買等於曝險變大</b>。階梯加碼正好兩個都踩到：觸發時才多投 6 個月的額度，總投入比「只定期定額」多，又集中在低點投入，XIRR 自然比較高。公平的比法跟報告第 8 節成對比較一樣：兩邊準備同樣的總金額，沒投的錢算現金 1%，比同一天的終值。這件事還沒重算，所以只寫「可能」。</p>
 <p class="note">受影響的地方：<code>portfolio_opt.html</code> 各標的「階梯加碼點位」的「回測 3 年：整個帳戶年化平均多 1.9／2.5／3.6 個百分點」、<code>eli5_conclusion.html</code> 卡 9「+2.5 百分點／年」、報告第 10 節補充問答第 4 題。2026-11-27 公開版起。</p>
 </div>
 
-<h3 id="s-r0"><span class="num">2</span>第 4 節 常見狀況（3 題）</h3>
+<h3 id="s-r0"><span class="num">2</span>報告第 4 節 常見狀況（3 題）</h3>
 
 <div class="qa"><p class="q">Q1　Maggiulli 說「完美抓谷底也輸」，是不是代表分批加碼都沒用？</p>
 <p class="a"><b>原結論：</b>Maggiulli 比的是每月存的錢；已有一筆錢時研究支持早投，分批的好處是下檔小、後悔少。<br>
@@ -285,7 +285,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 <b>反方：</b>勝率接近 50% 不代表兩個做法一樣；要看贏的時候贏多少、輸的時候輸多少。差距分布不對稱時（贏小輸大，或贏大輸小），勝率 50% 也可能有一邊明顯較好。另外 44～60% 是現金 2% 時算的，改成 1% 之後沒有重算。<br>
 <span class="pill both">不會推翻</span>　建議補「差距最差 10%」和 1% 版本的重抽區間。</p></div>
 
-<h3 id="s-r1"><span class="num">3</span>第 10 節 第一輪（6 題）</h3>
+<h3 id="s-r1"><span class="num">3</span>報告第 10 節 第一輪（6 題）</h3>
 
 <div class="qa"><p class="q">Q4　沒投的錢算現金年利 2%，現在利率只有 1%，是不是高估了？</p>
 <p class="a"><b>原結論：</b>改成 1%；利率越低等跌越吃虧，結論不變。<br>

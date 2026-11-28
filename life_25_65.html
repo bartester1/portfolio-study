@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上班族投資策略</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   Ops Doc 樣式 · 抽自 CpWebServices/api.html 與 RetestProbeMap_SPEC.html
+   單一 HTML、零外部依賴（不載字型、不載 CDN）、可直接列印成 PDF
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#ffffff; --alt:#f7f9fb;
+  --fg:#16191d; --muted:#5f6b7a; --faint:#8b95a3;
+  --line:#e3e8ee; --line2:#cfd7e0;
+  --pri:#0b6bcb; --pri-d:#075099; --pri-bg:#eef5fd; --pri-line:#bcd8f5;
+  --warn:#8a5a00; --warn-bg:#fff8e8; --warn-line:#f2d08a;
+  --ok:#146c43; --ok-bg:#eefaf3; --ok-line:#b7e2c9;
+  --bad:#b42318; --bad-bg:#fef3f2; --bad-line:#f4c4c0;
+  --code:#f2f5f8; --paper:#f5f5f5;
+  --r:10px;
+  --sh:0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+  --sh2:0 4px 12px rgba(16,24,40,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--fg);
+     font:16px/1.8 "Segoe UI","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+     -webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+code,pre{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace}
+code{font-size:13.5px;background:var(--code);padding:2px 6px;border-radius:4px;
+     border:1px solid rgba(0,0,0,.04);white-space:nowrap}
+pre{background:var(--code);border:1px solid var(--line);border-radius:var(--r);
+    padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.7;margin:0}
+pre code{background:none;border:0;padding:0;white-space:pre}
+pre b{color:var(--pri-d)}
+pre .cm{color:var(--muted)}
+a{color:var(--pri);text-underline-offset:2px}
+strong,b{font-weight:600}
+
+/* ── 頁首 ───────────────────────────── */
+.hero{background:linear-gradient(180deg,var(--pri-bg),var(--bg));border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:52px;padding-bottom:36px}
+.hero .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:1.4px;color:var(--pri);
+               background:#fff;border:1px solid var(--pri-line);display:inline-block;
+               padding:4px 11px;border-radius:20px}
+.hero h1{font-size:34px;line-height:1.3;margin:14px 0 10px;letter-spacing:-.4px}
+.hero p.lead{font-size:17.5px;color:var(--muted);margin:0;max-width:900px}
+.entry{margin-top:26px;background:#fff;border:1px solid var(--line2);border-left:4px solid var(--pri);
+       border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh)}
+.entry .lbl{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--pri);margin-bottom:7px}
+.entry .cnt{font-size:13.5px;color:var(--muted);margin-top:11px}
+.entry .cnt code{font-size:12.5px;white-space:normal}
+.jump{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.jump a{flex:1 1 260px;display:block;text-decoration:none;color:inherit;background:#fff;
+        border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px;
+        box-shadow:var(--sh);transition:.16s}
+.jump a:hover{border-color:var(--pri);box-shadow:var(--sh2);transform:translateY(-2px)}
+.jump .ic{font-size:26px;line-height:1}
+.jump b{display:block;font-size:17px;margin:8px 0 3px;color:var(--pri)}
+.jump span{font-size:14.5px;color:var(--muted);line-height:1.65;display:block}
+
+/* ── 固定導覽 ───────────────────────── */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;align-items:center;height:54px;overflow-x:auto}
+nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:7px 12px;
+      border-radius:7px;white-space:nowrap;transition:.13s}
+nav a:hover{background:var(--alt);color:var(--fg)}
+nav a.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
+nav .sep{width:1px;height:22px;background:var(--line2);margin:0 8px;flex:none}
+
+/* ── 區段 ───────────────────────────── */
+.part{border-top:1px solid var(--line);background:var(--alt)}
+.part .wrap{padding:34px 26px}
+.part .tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:1.4px;
+           color:var(--pri);background:var(--pri-bg);border:1px solid var(--pri-line);
+           padding:4px 11px;border-radius:20px}
+.part h2{font-size:27px;margin:14px 0 6px;letter-spacing:-.3px}
+.part p{margin:0;color:var(--muted);font-size:16px;max-width:900px}
+section{padding:8px 0 4px}
+h3{font-size:21px;margin:44px 0 12px;padding-bottom:9px;border-bottom:2px solid var(--line);
+   scroll-margin-top:74px}
+h3 .num{color:var(--faint);font-weight:400;margin-right:10px;font-size:18px}
+h4{font-size:17px;margin:30px 0 10px;color:var(--pri-d)}
+p{margin:12px 0}
+p.intro{color:var(--muted);font-size:15.5px;max-width:940px}
+
+/* ── 步驟 ───────────────────────────── */
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:11px 0 11px 50px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:13px;width:32px;height:32px;
+  border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-weight:600;font-size:15px;box-shadow:var(--sh)}
+
+/* ── 圖 ─────────────────────────────── */
+.fig{margin:18px 0 34px}
+.figcap{font-size:17.5px;font-weight:600;margin:0 0 5px;display:flex;gap:11px;align-items:baseline;flex-wrap:wrap}
+.figcap .n{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--pri);
+           background:var(--pri-bg);border:1px solid var(--pri-line);padding:3px 10px;border-radius:20px}
+.plate{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+       box-shadow:var(--sh);overflow-x:auto}
+.plate svg{width:100%;min-width:1040px;display:block}
+
+/* ── 提示框 ─────────────────────────── */
+.box{border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:18px 0;
+     background:#fff;box-shadow:var(--sh)}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.box.warn{border-color:var(--warn-line);background:var(--warn-bg);box-shadow:none}
+.box.ok{border-color:var(--ok-line);background:var(--ok-bg);box-shadow:none}
+.box.plain{background:var(--alt);box-shadow:none}
+.box h4{margin-top:0}
+.box.warn h4{color:var(--warn)}
+.box.ok h4{color:var(--ok)}
+
+/* ── 表格 ───────────────────────────── */
+.tw{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--sh);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--alt);font-weight:600;white-space:nowrap;font-size:14px;color:var(--muted);
+   letter-spacing:.2px}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfcfd}
+td.nw{white-space:nowrap}
+td.k{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.3px;padding:2px 9px;
+      border-radius:20px;white-space:nowrap}
+.pill.a{color:var(--pri-d);background:var(--pri-bg);border:1px solid var(--pri-line)}
+.pill.b{color:#7a3ea8;background:#f5eefd;border:1px solid #ddc6f2}
+.pill.both{color:var(--muted);background:var(--alt);border:1px solid var(--line2)}
+.pill.soft{color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line)}
+.pill.stop{color:var(--bad);background:var(--bad-bg);border:1px solid var(--bad-line)}
+.req{color:var(--bad);font-weight:600;font-size:13px}
+.opt{color:var(--faint);font-size:13px}
+
+/* ── 程式碼區塊 + 複製 ──────────────── */
+.codebox{position:relative;margin:14px 0 20px}
+.codebox>.hd{display:flex;align-items:center;gap:10px;background:var(--alt);
+   border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;padding:8px 14px;
+   font-size:13.5px;color:var(--muted)}
+.codebox>.hd b{color:var(--fg);font-size:14px}
+.codebox>.hd .sp{flex:1}
+.codebox pre{border-radius:0 0 var(--r) var(--r)}
+button.cp{border:1px solid var(--line2);background:#fff;border-radius:7px;cursor:pointer;
+          padding:4px 13px;font:inherit;font-size:13px;white-space:nowrap;transition:.13s;color:var(--muted)}
+button.cp:hover{background:var(--pri-bg);border-color:var(--pri);color:var(--pri-d)}
+button.cp.done{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.urlrow{display:flex;gap:9px;align-items:stretch}
+.urlrow code{flex:1;background:var(--code);border:1px solid var(--line);border-radius:7px;
+             padding:9px 11px;overflow-x:auto;display:block;font-size:13px;white-space:nowrap;
+             font-weight:600;color:var(--fg)}
+.note{font-size:13.8px;color:var(--muted);margin:13px 0 0;line-height:1.75}
+.note b{color:var(--warn)}
+
+/* ── 卡片 ───────────────────────────── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:18px 0 6px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:#fff;
+      box-shadow:var(--sh);transition:.16s}
+.card:hover{border-color:var(--pri-line);box-shadow:var(--sh2)}
+.card h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding-bottom:11px;
+         border-bottom:1px solid var(--line);font-size:16.5px;color:var(--fg)}
+.card h4 .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok)}.dot.pri{background:var(--pri)}.dot.warn{background:#d99400}
+.card ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.75}
+.card li{margin:7px 0}
+.card li code{font-size:12.5px}
+/* 問題導向卡片（PART 1 給查資料的人） */
+.qcard .q{font-weight:600;font-size:16.5px;margin:0 0 7px;line-height:1.55}
+.qcard .d{color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.72}
+.qcard .go{display:inline-block;background:var(--pri);color:#fff;text-decoration:none;
+           padding:8px 17px;border-radius:7px;font-size:14.5px;font-weight:500}
+.qcard .go:hover{background:var(--pri-d)}
+
+/* ── 端點區塊（API 文件用） ─────────── */
+.ep{border:1px solid var(--line);border-radius:var(--r);margin:16px 0;overflow:hidden;
+    background:#fff;box-shadow:var(--sh);scroll-margin-top:74px}
+.ep>header{background:var(--alt);padding:12px 18px;border-bottom:1px solid var(--line);
+           display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.ep>header b{font-size:15.5px;font-family:"Cascadia Mono",Consolas,monospace;color:var(--pri-d)}
+.ep>header span{color:var(--muted);font-size:14px}
+.ep .body{padding:14px 18px 18px}
+.ep .tw{margin:0 0 14px;box-shadow:none}
+
+/* ── 問答 ───────────────────────────── */
+.qa{border-bottom:1px solid var(--line);padding:18px 0}
+.qa:last-child{border-bottom:0}
+.qa .q{font-weight:600;margin:0 0 6px;font-size:16.5px}
+.qa .a{margin:0;color:#2c333c}
+
+ul.tight{margin:12px 0;padding-left:22px;color:var(--muted)}
+ul.tight li{margin:7px 0}
+ul.tight b{color:var(--fg)}
+footer{border-top:1px solid var(--line);margin-top:60px;background:var(--alt)}
+footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
+             justify-content:space-between;gap:12px;flex-wrap:wrap}
+#top{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;
+     background:#fff;border:1px solid var(--line2);box-shadow:var(--sh2);cursor:pointer;
+     display:none;align-items:center;justify-content:center;font-size:19px;color:var(--muted)}
+#top:hover{color:var(--pri);border-color:var(--pri)}
+
+/* ── SVG 內文字（diagram-design 產的圖，字型改系統字） ── */
+.t-name { font: 600 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #2d3142; }
+.t-sub  { font: 400 9px 'Cascadia Mono',Consolas,monospace; fill: #4f5d75; }
+.t-subc { font: 400 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
+.t-tag  { font: 400 7px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.08em; }
+.t-lbl  { font: 400 8px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.06em; fill: #7a8399; }
+.t-lblc { font: 400 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #7a8399; }
+.t-zonec{ font: 500 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
+.t-leg  { font: 400 9px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
+.t-legh { font: 500 8px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.14em; fill: #4f5d75; }
+.t-field{ font: 400 9px 'Cascadia Mono',Consolas,monospace; fill: #4f5d75; }
+
+@media (max-width:820px){
+  .cards{grid-template-columns:1fr}
+  .hero h1{font-size:27px}.part h2{font-size:22px}
+}
+@media print{
+  nav,#top,.jump,button.cp{display:none}
+  body{font-size:10.5pt}
+  .card,.box,.tw,.fig,.codebox,.ep{box-shadow:none;break-inside:avoid}
+  .plate svg{min-width:0}
+  .hero{background:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">PORTFOLIO STUDY · 人生階段 2／3 · 2026-11-28</span>
+    <h1>25～65 歲：有小孩、有房貸的上班族投資策略</h1>
+    <p class="lead">這個階段的錢同時有好幾個去處：生活、房貸、小孩、自己的退休。<b>結論：研究支持的順序是先顧現金流不斷（預備金、保險、房貸寬限期結束後的月付），再談報酬；房貸利率約 2.3% 時，多數研究不支持把閒錢優先拿去提前還款，但寬限期到期、收入跟台股同漲同跌的人，流動性比報酬重要。</b>本份是文獻整理加上既有回測數字，不是投資建議。</p>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#s-ans" data-s="s-ans">結論</a>
+    <a href="#s-order" data-s="s-order">錢的順序</a>
+    <a href="#s-loan" data-s="s-loan">房貸 vs 投資</a>
+    <a href="#s-human" data-s="s-human">工作收入</a>
+    <a href="#s-alloc" data-s="s-alloc">配置</a>
+    <a href="#s-pension" data-s="s-pension">勞保勞退</a>
+    <span class="sep"></span>
+    <a href="#s-todo" data-s="s-todo">待回測</a>
+    <a href="#s-lim" data-s="s-lim">限制</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<section>
+
+<h3 id="s-ans"><span class="num">1</span>結論</h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:28%">問題</th><th style="width:36%">研究與回測支持的做法</th><th>根據</th></tr></thead>
+  <tbody>
+  <tr><td class="k">每月多出來的錢</td><td>定期定額照扣，加薪就調高扣款；不留著等跌</td><td>本機與 Maggiulli 2019（報告第 2 節、Q32）</td></tr>
+  <tr><td class="k">閒錢要先還房貸嗎</td><td>利率約 2.3%、月付不吃緊時，研究多半支持投資；<b>寬限期快到期、或收入不穩時，先保留現金</b></td><td>第 3 節</td></tr>
+  <tr><td class="k">股票比例</td><td>年輕時高、隨年齡降低；收入跟台股越相關，台股要越少</td><td>Vanguard 滑降路徑；工作收入研究（第 4 節）</td></tr>
+  <tr><td class="k">勞退自提</td><td>有所得稅的人值得考慮；錢鎖到 60 歲</td><td>自提可從薪資所得扣除；收益保證不低於兩年期定存（第 6 節）</td></tr>
+  <tr><td class="k">勞保年金</td><td>算進退休收入，但不要當成 100% 確定</td><td>最新精算預估 2031 年基金用罄，靠政府撥補（第 6 節）</td></tr>
+  <tr><td class="k">小孩的錢</td><td>另開一桶，期限看用途</td><td>見 0～18 歲那份</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s-order"><span class="num">2</span>錢的順序：先顧不斷線，再顧報酬</h3>
+<p class="intro">這個階段最大的風險，是同時碰到「股市大跌＋失業或減薪＋房貸月付變高」，被迫在低點賣股票。報告 Q22 已經算過：-30% 賣掉、回到高點附近再買回，10 年中位少 17%。所以順序的目的，是讓你在大跌時不必賣。</p>
+<ol class="steps">
+<li><b>緊急預備金</b>：放活存或定存。月數多少，看工作穩定度和家裡有幾份收入（外部慣例常見 3～6 個月支出，轉述；這裡不訂數字）。</li>
+<li><b>保險只買保障</b>：定期壽險、失能、醫療。主要收入的人倒下時，房貸和小孩的錢不能跟著斷。儲蓄型保單不在這一步。</li>
+<li><b>房貸月付</b>：特別注意寬限期結束後的月付，見第 3 節。</li>
+<li><b>勞退自提</b>：有節稅效果時優先，見第 6 節。</li>
+<li><b>定期定額</b>：自己的退休和小孩的錢分開兩桶。</li>
+<li><b>閒錢</b>：照報告結論，早點投或分批加期限；不要等深跌。</li>
+</ol>
+
+<h3 id="s-loan"><span class="num">3</span>房貸 vs 投資</h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:24%">項目</th><th style="width:40%">數字</th><th>來源</th></tr></thead>
+  <tbody>
+  <tr><td class="k">房貸利率</td><td>五大銀行新承做房貸 2026-07 為 2.29%；2026-01 為 2.327%，是 17 年新高</td><td>央行統計，經中央社等報導（搜尋摘要）</td></tr>
+  <tr><td class="k">新青安</td><td>2026-07-31 截止申請；寬限期最長 5 年，到期後要開始還本金（轉述，各銀行條件不同）</td><td>搜尋摘要</td></tr>
+  <tr><td class="k">提前還款的報酬</td><td>等於確定的、約 2.3% 的報酬，沒有波動</td><td>定義</td></tr>
+  <tr><td class="k">投資 0050 的報酬</td><td>定期定額 10 年年化中位 10.6%、最差 10% 是 6.1%；但 1 年期 21% 的期間虧錢</td><td>本機（報告第 3 節、eli5 卡 6）</td></tr>
+  </tbody>
+</table></div>
+<div class="tw"><table>
+  <thead><tr><th style="width:28%">情況</th><th style="width:36%">研究支持</th><th>為什麼</th></tr></thead>
+  <tbody>
+  <tr><td>利率約 2.3%、月付佔收入不高、工作穩定</td><td><span class="pill a">投資</span> 照扣，不提前還</td><td>長期股票報酬高於房貸利率；但這是期望值，不是保證</td></tr>
+  <tr><td>寬限期 1～2 年內到期、月付會大增</td><td><span class="pill soft">保留現金</span> 先存到能付得起到期後的月付</td><td>到期時要是剛好碰到大跌，就得賣股付房貸</td></tr>
+  <tr><td>收入跟台股同漲同跌（例：半導體、科技業）</td><td><span class="pill soft">保留現金或部分還款</span></td><td>景氣差時同時減薪、股票也跌，見第 4 節</td></tr>
+  <tr><td>快退休、不想帶房貸進退休</td><td><span class="pill both">部分還款</span> 是合理的取捨</td><td>退休後沒有薪水付月付；用少一點期望報酬換確定性</td></tr>
+  </tbody>
+</table></div>
+<p class="note">房貸利息可列舉扣除（每戶上限 30 萬，且要先減儲蓄投資特別扣除額，轉述），實際稅後利率會略低於 2.3%；多數人用標準扣除額，這項不影響。提前還款 vs 投資的台股回測沒做，列在第 8 節。</p>
+
+<h3 id="s-human"><span class="num">4</span>工作收入也是一種資產</h3>
+<p class="intro">學術研究把「未來的薪水」當成一種資產，叫人力資本。它像債券還是像股票，會改變你該持有多少股票。</p>
+<div class="tw"><table>
+  <thead><tr><th style="width:22%">研究</th><th style="width:44%">說法</th><th>狀態</th></tr></thead>
+  <tbody>
+  <tr><td>Cocco、Gomes、Maenhout 2005</td><td>薪水穩定的人，未來薪水像一大筆債券，年輕時可以持有較多股票，隨年齡降低</td><td><span class="pill soft">轉述</span></td></tr>
+  <tr><td>Benzoni、Collin-Dufresne、Goldstein 2007</td><td>長期來看薪水和股市會一起走（共整合），年輕人的人力資本反而像股票，持股不一定要那麼高</td><td><span class="pill soft">轉述</span></td></tr>
+  </tbody>
+</table></div>
+<div class="tw"><table>
+  <thead><tr><th style="width:28%">你的工作</th><th style="width:36%">人力資本像什麼</th><th>對投資的意思（推論）</th></tr></thead>
+  <tbody>
+  <tr><td>公教、穩定的醫療或公用事業</td><td>債券</td><td>可以接受較高股票比例</td></tr>
+  <tr><td>一般製造、服務業</td><td>介於中間</td><td>照一般滑降路徑</td></tr>
+  <tr><td>半導體、電子、金融業</td><td>台股，尤其是台積電供應鏈</td><td>0050 權重集中在同一批公司，等於薪水和投資押在同一處；全球分散的價值比一般人高</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s-alloc"><span class="num">5</span>配置：股票比例怎麼隨年齡調</h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:22%">年齡</th><th style="width:22%">Vanguard 退休目標日期基金</th><th>這個階段在台灣要注意的事</th></tr></thead>
+  <tbody>
+  <tr><td>25～40</td><td>股票約 90%</td><td>買房頭期款要另開一桶，期限短的錢不放股票（報告 Q12）</td></tr>
+  <tr><td>40～55</td><td>開始慢慢降</td><td>小孩教育支出高峰；收入也是高峰，扣款可以調高</td></tr>
+  <tr><td>55～65</td><td>65 歲約 50%</td><td>勞退可在 60 歲請領；房貸最好在退休前處理</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Vanguard 數字來自搜尋摘要引述 Vanguard 文件（25 歲 90%、65 歲 50%、約 72 歲 30%），沒有打開原文核對；那是美國的設計，股票部分是全球分散的。報告只研究台股，台股佔多少、全球佔多少不在本機回測範圍。</p>
+
+<h3 id="s-pension"><span class="num">6</span>勞保、勞退</h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:20%">制度</th><th style="width:46%">重點</th><th>對投資的意思</th></tr></thead>
+  <tbody>
+  <tr><td class="k">勞退新制</td><td>雇主提撥 6% 進個人專戶；自己可再自提最多 6%，自提部分可從當年薪資所得扣除；收益保證不低於兩年期定存。2025 年收益率約 15.6%，勞動部稱 20 年平均年化約 6%</td><td>有所得稅的人，自提等於先省一筆稅再投資；代價是錢鎖到 60 歲、不能自己選商品</td></tr>
+  <tr><td class="k">勞保老年年金</td><td>終身月領；最新精算（2023-12 基準）預估 2031 年基金用罄，潛藏負債 12～14 兆，政府每年撥補</td><td>算進退休收入，但要做「給付打折」的情境</td></tr>
+  </tbody>
+</table></div>
+<p class="note">勞退收益率與勞保精算數字來自新聞報導引述勞動部、勞動基金運用局（搜尋摘要），各報導數字略有出入，沒有核對原始報告。</p>
+
+<h3 id="s-todo"><span class="num">7</span>待回測清單（之後在本機 portfolio_study 跑）</h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:6%">#</th><th style="width:44%">要算什麼</th><th>要回答的問題</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>同一筆錢：提前還房貸（2.3% 確定報酬）vs 投資 0050，3／5／10 年成對比較</td><td>贏的比例、差距中位數、最差情況</td></tr>
+  <tr><td>2</td><td>寬限期 5 年到期那年碰上 -30% 大跌的情境</td><td>要多少現金才不必賣股</td></tr>
+  <tr><td>3</td><td>勞退自提 6%（節稅後）vs 同樣金額自己扣 0050</td><td>要看所得稅級距；不同級距各算一次</td></tr>
+  <tr><td>4</td><td>股債比例 90／10、70／30、50／50 的台股＋債券回測</td><td>報告目前只有 100% 股票，沒有股債組合</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s-lim"><span class="num">8</span>限制</h3>
+<ul class="tight">
+<li>本機只研究台股和 0050；股債組合、全球分散都沒有回測。</li>
+<li>外部研究多數是美國，薪資、稅制、退休制度都不同。</li>
+<li>房貸與勞保數字會隨政策變動；新青安的寬限期與補貼條件以承貸銀行為準。</li>
+<li>每個家庭的收入穩定度、小孩人數、房貸成數差很多，這裡只能給判斷的順序，不能給比例。</li>
+</ul>
+
+</section>
+</div>
+
+<footer><div class="wrap">
+  <span>25～65 歲：有小孩、有房貸的上班族投資策略</span>
+  <span>2026-11-28 · Claude 協助整理 · 文獻＋既有回測，新的回測待本機執行</span>
+</div></footer>
+
+<div id="top" title="回到最上面">↑</div>
+<script>
+/* 複製鈕：data-sel 複製指定元素文字；data-pre 複製同一個 .codebox 裡的 pre */
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button.cp"); if (!b) return;
+  let t = "";
+  if (b.dataset.sel) t = document.querySelector(b.dataset.sel).textContent;
+  else if (b.dataset.pre) t = b.closest(".codebox").querySelector("pre").innerText;
+  if (!t) return;
+  const done = () => { b.textContent="已複製"; b.classList.add("done");
+                       setTimeout(()=>{b.textContent="複製";b.classList.remove("done");},1400); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
+  function fb(){
+    const ta=document.createElement("textarea");
+    ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(_){ b.textContent="請手動複製"; }
+    document.body.removeChild(ta);
+  }
+});
+/* 導覽高亮 + 回到頂端 */
+const navLinks = [...document.querySelectorAll("nav a")];
+const targets  = navLinks.map(a => document.getElementById(a.dataset.s)).filter(Boolean);
+const topBtn   = document.getElementById("top");
+function onScroll(){
+  const y = window.scrollY + 90;
+  let cur = null;
+  for (const t of targets) if (t.offsetTop <= y) cur = t.id;
+  navLinks.forEach(a => a.classList.toggle("on", a.dataset.s === cur));
+  topBtn.style.display = window.scrollY > 700 ? "flex" : "none";
+}
+window.addEventListener("scroll", onScroll, {passive:true});
+onScroll();
+topBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>

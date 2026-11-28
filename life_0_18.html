@@ -231,15 +231,16 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 <div class="hero">
   <div class="wrap">
     <span class="eyebrow">PORTFOLIO STUDY · 人生階段 1／3 · 2026-11-28</span>
-    <h1>小孩 0～18 歲時才開始：父母幫小孩存的投資策略</h1>
-    <p class="lead">對象是小孩已經 0～18 歲、父母這時才第一次開始幫他存的家庭。錢的期限是「離要用還有幾年」：用在 18 歲上大學的錢，期限是 18 減掉開始時小孩的年齡，而且學費分 4 年付。<b>結論：開始時小孩越小，越能全放市值型股票 ETF；小孩 12 歲以後才開始，剩下不到 6 年，本機回測已經出現虧錢的期間，要邊存邊把快用到的錢轉定存；15 歲以後才開始，剩 3 年，股票和定存的差距只有 1 萬元左右，定存為主比較合理。</b>本份是文獻整理加上既有回測數字，不是投資建議。</p>
+    <h1>小孩 5 歲才開始、每月 5,000：存到上大學的投資規劃</h1>
+    <p class="lead">案例：小孩現在 5 歲，父母這時才開始每月扣 5,000，目標是 18～22 歲的大學學費與生活費。<b>到 18 歲還有 13 年、總投入 78 萬；年化 6% 時約 116 萬、8% 約 134 萬（公式值，不是回測）。13 年夠長，前 12 年可以全放市值型股票 ETF，17 歲起每年只把隔年要付的學費轉定存，其餘繼續投資到 22 歲。</b>小孩更大才開始的情況列在第 3 節。本份是文獻整理加上既有回測數字，不是投資建議。</p>
   </div>
 </div>
 
 <nav>
   <div class="wrap">
     <a href="#s-ans" data-s="s-ans">結論</a>
-    <a href="#s-time" data-s="s-time">期限</a>
+    <a href="#s-plan" data-s="s-plan">5 歲開始的規劃</a>
+    <a href="#s-time" data-s="s-time">其他年齡</a>
     <a href="#s-tool" data-s="s-tool">制度與工具</a>
     <a href="#s-alloc" data-s="s-alloc">配置</a>
     <a href="#s-name" data-s="s-name">誰的名下</a>
@@ -260,28 +261,55 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
   <tr><td class="k">買什麼</td><td>市值型股票 ETF（0050／006208 一類），一檔就夠</td><td>本機：0050 定期定額 6 年以上的期間都賺錢；0050 和 006208 長期差不多（報告 Q17）</td></tr>
   <tr><td class="k">怎麼買</td><td>每月定期定額照扣；手上已有的一筆錢早點投，不要拆成好幾年</td><td>本機成對比較與 Vanguard、PWL 研究方向一致（報告第 1、2 節）</td></tr>
   <tr><td class="k">配息</td><td>再投入</td><td>本機：20 年期末市值多約 50%（扣稅與補充保費前，見反方 Q18）</td></tr>
-  <tr><td class="k">開始得晚怎麼辦</td><td>看剩幾年：6 年以上可放股票 ETF；不到 6 年部分轉定存；3 年以內以定存為主（第 2 節）</td><td>本機：0050 定期定額 6 年以上的期間都賺；3 年約 8% 的期間虧錢</td></tr>
+  <tr><td class="k">開始得晚怎麼辦</td><td>看剩幾年：6 年以上可放股票 ETF；不到 6 年部分轉定存；3 年以內以定存為主（第 3 節）</td><td>本機：0050 定期定額 6 年以上的期間都賺；3 年約 8% 的期間虧錢</td></tr>
   <tr><td class="k">什麼時候轉保守</td><td>靠近要用錢時，把當年要付的學費轉成定存；<b>開始時間待回測</b></td><td>本機只算過最後 12 個月：中位少約 25 萬，最差 10% 沒變好（報告 Q23）</td></tr>
-  <tr><td class="k">放誰名下</td><td>看要不要讓小孩 18 歲後自己掌控；稅與控制權取捨</td><td>見第 5 節；成年年齡 18 歲</td></tr>
-  <tr><td class="k">不建議</td><td>教育儲蓄險當投資、個股、槓桿 ETF、配息領出來花</td><td>見第 6 節</td></tr>
+  <tr><td class="k">放誰名下</td><td>看要不要讓小孩 18 歲後自己掌控；稅與控制權取捨</td><td>見第 6 節；成年年齡 18 歲</td></tr>
+  <tr><td class="k">不建議</td><td>教育儲蓄險當投資、個股、槓桿 ETF、配息領出來花</td><td>見第 7 節</td></tr>
   </tbody>
 </table></div>
 
-<h3 id="s-time"><span class="num">2</span>小孩幾歲時才開始：剩下的年數決定能放多少股票</h3>
+<h3 id="s-plan"><span class="num">2</span>5 歲開始、每月 5,000 的規劃</h3>
+<p class="intro">期末是固定年化報酬的公式值（每月月初扣款），用來看大概的範圍，不是回測。本機回測只能說：0050 定期定額 6 年以上的期間都賺，年化中位在 9～13% 之間（eli5 卡 6）；13 年這個長度沒有單獨算。</p>
+<div class="tw"><table>
+  <thead><tr><th style="width:22%">項目</th><th style="width:16%">年化 4%</th><th style="width:16%">年化 6%</th><th style="width:16%">年化 8%</th><th>年化 10%</th></tr></thead>
+  <tbody>
+  <tr><td class="k">17 歲時（12 年、投入 72 萬）</td><td>92 萬</td><td>104 萬</td><td>118 萬</td><td>134 萬</td></tr>
+  <tr><td class="k">18 歲時（13 年、投入 78 萬）</td><td>102 萬</td><td>116 萬</td><td>134 萬</td><td>154 萬</td></tr>
+  </tbody>
+</table></div>
+<div class="tw"><table>
+  <thead><tr><th style="width:16%">小孩幾歲</th><th style="width:40%">做什麼</th><th>根據</th></tr></thead>
+  <tbody>
+  <tr><td class="k">5～16 歲</td><td>每月 6 號扣 5,000 買一檔市值型 ETF（0050／006208），配息再投入；跌了照扣，不停、不加碼也不減碼</td><td>本機：定期定額 6 年以上都賺；跌 30% 就賣，10 年中位少 17%（報告 Q22）；扣款日選哪天都一樣（Q19）</td></tr>
+  <tr><td class="k">每年一次</td><td>加薪或手頭寬裕時調高扣款金額</td><td>多存才是多累積的主因（報告 Q32）</td></tr>
+  <tr><td class="k">17 歲</td><td>把<b>大一</b>要付的學費和生活費轉定存，其餘繼續投資</td><td>本機只算過「最後 12 個月轉現金」：中位少約 25 萬、最差 10% 沒變好（Q23）；只轉隔年要付的那筆，是保護得到又少賺最少的折衷（推論）</td></tr>
+  <tr><td class="k">18～21 歲</td><td>每年把<b>隔年</b>要付的那一筆轉定存；還沒用到的部分繼續放 ETF；扣款可以停</td><td>學費分 4 年付，最後一筆到 21～22 歲才用，那部分還有 4 年以上的時間</td></tr>
+  </tbody>
+</table></div>
+<div class="box plain"><h4>要先知道的</h4>
+<ul class="tight">
+<li><b>不要用 361 萬當目標：</b>報告的「每月 5,000、18 年中位約 361 萬」是從 0 歲開始、而且只有 2003～2008 起點的一段強勢歷史；5 歲開始只有 13 年，規劃時用年化 6～8%（116～134 萬）比較保守。</li>
+<li><b>成長津貼（若實施）：</b>行政院規劃 2027 年起，6～18 歲每月其中 2,500 元存入兒少專戶、18 歲才能動用。這個小孩 2027 年剛好 6 歲，12 年共 36 萬本金；專戶能買什麼還沒公布，辦法出來前不算進規劃。</li>
+<li><b>17 歲前碰到大跌：</b>還有時間等回來，照扣就好；0050 買在最高點最久 3.2 年回本（報告 Q31），但那只是這段歷史的最久，不是上限。</li>
+<li><b>轉定存的時間點：</b>從 17 歲還是更早開始轉，要看第 8 節的回測結果；這裡的 17 歲是依 Q23 的推論。</li>
+</ul></div>
+
+<h3 id="s-time"><span class="num">3</span>如果小孩更大才開始：剩下的年數決定能放多少股票</h3>
 <p class="intro">每月 5,000、存到 18 歲上大學為止。期末是固定年化 4%／6%／8% 的公式值（每月月初扣款），不是回測；回測能說的放在右邊。</p>
 <div class="tw"><table>
   <thead><tr><th style="width:11%">幾歲開始</th><th style="width:9%">剩幾年</th><th style="width:10%">總投入</th><th style="width:20%">年化 4%／6%／8% 期末</th><th style="width:24%">本機回測</th><th>研究支持</th></tr></thead>
   <tbody>
   <tr><td class="k">0 歲</td><td>18</td><td>108 萬</td><td>157／190／233 萬</td><td>0050 定期定額 6 年以上的期間都賺；18 年中位約 361 萬（只有 2003～2008 起點）</td><td><span class="pill a">股票 ETF</span> 最後幾年把當年學費轉定存</td></tr>
+  <tr><td class="k">5 歲（本案例）</td><td>13</td><td>78 萬</td><td>102／116／134 萬</td><td>同上</td><td><span class="pill a">股票 ETF</span> 見第 2 節</td></tr>
   <tr><td class="k">6 歲</td><td>12</td><td>72 萬</td><td>92／104／118 萬</td><td>同上；大盤 10 年以上的期間都賺</td><td><span class="pill a">股票 ETF</span> 同上</td></tr>
   <tr><td class="k">12 歲</td><td>6</td><td>36 萬</td><td>41／43／46 萬</td><td>0050 剛好在「都賺」的邊界；5 年約 3% 的期間虧錢</td><td><span class="pill soft">部分股票</span> 前段放 ETF，最後 2～3 年的錢存定存</td></tr>
   <tr><td class="k">15 歲</td><td>3</td><td>18 萬</td><td>19／20／20 萬</td><td>3 年約 8% 的期間虧錢</td><td><span class="pill stop">定存為主</span> 4% 和 8% 只差約 1 萬，承擔虧錢風險不划算</td></tr>
   </tbody>
 </table></div>
-<p class="note">回測數字出自報告第 3 節（虧錢期間比例 3 年 8%、5 年 3%、10 年起 0%）與 eli5 卡 6（0050 6 年以上都賺）。「12 歲開始」那列的建議是依這些數字推論，滑降的具體時間待回測（第 7 節）。<br>
+<p class="note">回測數字出自報告第 3 節（虧錢期間比例 3 年 8%、5 年 3%、10 年起 0%）與 eli5 卡 6（0050 6 年以上都賺）。「12 歲開始」那列的建議是依這些數字推論，滑降的具體時間待回測（第 8 節）。<br>
 晚開始又手上有一筆錢時：依報告結論，已有的錢早點投比留著等跌好，但前提是期限夠長；剩不到 3 年的錢不算閒錢（報告 Q12）。</p>
 
-<h3 id="s-tool"><span class="num">3</span>台灣的制度與工具</h3>
+<h3 id="s-tool"><span class="num">4</span>台灣的制度與工具</h3>
 <div class="tw"><table>
   <thead><tr><th style="width:22%">工具</th><th style="width:44%">內容</th><th style="width:14%">狀態</th><th>跟投資的關係</th></tr></thead>
   <tbody>
@@ -292,7 +320,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
   </tbody>
 </table></div>
 
-<h3 id="s-alloc"><span class="num">4</span>配置：什麼時候開始轉保守</h3>
+<h3 id="s-alloc"><span class="num">5</span>配置：什麼時候開始轉保守</h3>
 <p class="intro">外部的做法是「目標日期」：離要用錢越近，股票越少。下面是外部研究的慣例，和本機能補什麼。</p>
 <div class="tw"><table>
   <thead><tr><th style="width:24%">來源</th><th style="width:40%">做法</th><th>能不能直接套</th></tr></thead>
@@ -305,11 +333,11 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 <div class="box plain"><h4>可以先照做的部分</h4>
 <ul class="tight">
 <li><b>學費付款前一年</b>：把隔年要付的那一筆轉定存，保證付得出來。這是本機 Q23 已支持的最小版本。</li>
-<li><b>其他部分</b>：繼續放股票 ETF，等第 7 節的回測結果再決定要不要提早滑降。</li>
+<li><b>其他部分</b>：繼續放股票 ETF，等第 8 節的回測結果再決定要不要提早滑降。</li>
 <li><b>要用錢的時間不能延後</b>時，滑降才值得；可以延後（例如先貸款、晚一年用）就不必急著轉。</li>
 </ul></div>
 
-<h3 id="s-name"><span class="num">5</span>放在誰的名下</h3>
+<h3 id="s-name"><span class="num">6</span>放在誰的名下</h3>
 <div class="tw"><table>
   <thead><tr><th style="width:18%">做法</th><th style="width:30%">好處</th><th style="width:30%">代價</th><th>適合</th></tr></thead>
   <tbody>
@@ -319,7 +347,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 </table></div>
 <p class="note">稅負高低要看家庭的所得級距，這裡沒有試算。股利所得的課稅方式與二代健保補充保費（單筆 2 萬元以上扣 2.11%）都是轉述，待驗。</p>
 
-<h3 id="s-trap"><span class="num">6</span>常見錯誤</h3>
+<h3 id="s-trap"><span class="num">7</span>常見錯誤</h3>
 <div class="tw"><table>
   <thead><tr><th style="width:26%">做法</th><th style="width:40%">問題</th><th>證據</th></tr></thead>
   <tbody>
@@ -331,18 +359,18 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
   </tbody>
 </table></div>
 
-<h3 id="s-todo"><span class="num">7</span>待回測清單（之後在本機 portfolio_study 跑）</h3>
+<h3 id="s-todo"><span class="num">8</span>待回測清單（之後在本機 portfolio_study 跑）</h3>
 <div class="tw"><table>
   <thead><tr><th style="width:6%">#</th><th style="width:44%">要算什麼</th><th>要回答的問題</th></tr></thead>
   <tbody>
-  <tr><td>1</td><td>0050 每月 5,000、18 年，最後 3／5 年逐年滑降，學費分 4 年付</td><td>滑降從幾年前開始，最差 10% 才會變好？中位要少多少？</td></tr>
+  <tr><td>1</td><td>0050 每月 5,000、5 歲起扣 13 年，17 歲起只轉隔年學費 vs 最後 3／5 年逐年滑降，學費分 4 年付</td><td>滑降從幾年前開始，最差 10% 才會變好？中位要少多少？</td></tr>
   <tr><td>2</td><td>同上，但只轉「當年要付」的那一筆</td><td>跟整體滑降比，少賺多少、保護多少？</td></tr>
   <tr><td>3</td><td>配息扣稅與補充保費後再投入</td><td>「多約 50%」實際剩多少？</td></tr>
   <tr><td>4</td><td>若成長津貼實施：每月 2,500 進專戶（商品待定）＋自己扣 5,000</td><td>專戶能買什麼決定答案，辦法公布後再算</td></tr>
   </tbody>
 </table></div>
 
-<h3 id="s-lim"><span class="num">8</span>限制</h3>
+<h3 id="s-lim"><span class="num">9</span>限制</h3>
 <ul class="tight">
 <li>本機的 18 年數字只有 2003～2008 起點，等於一段歷史；年化約 12% 是台股很強的一段。</li>
 <li>只看台股；單一市場、權重集中在少數大型股的風險沒有處理。</li>
@@ -355,7 +383,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 </div>
 
 <footer><div class="wrap">
-  <span>小孩 0～18 歲時才開始：父母幫小孩存的投資策略</span>
+  <span>小孩 5 歲才開始、每月 5,000：存到上大學的投資規劃</span>
   <span>2026-11-28 · Claude 協助整理 · 文獻＋既有回測，新的回測待本機執行</span>
 </div></footer>
 

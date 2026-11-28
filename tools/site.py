@@ -26,7 +26,9 @@ header.top .wrap{display:flex;gap:4px;align-items:center;height:58px;overflow-x:
 header.top .brand{font-weight:700;color:var(--fg);text-decoration:none;margin-right:10px;white-space:nowrap}
 header.top a.nav{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap;font-size:16px}
 header.top a.nav.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
-.hero{padding:44px 0 18px}
+.hero{padding:30px 0 18px}
+a.back{display:inline-block;margin-top:22px;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--pri-d);text-decoration:none;font-weight:700;font-size:18px}
+a.back:hover,a.back:focus-visible{border-color:var(--pri);outline:none}
 .kicker{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--pri);background:var(--pri-bg);padding:4px 12px;border-radius:999px}
 h1{font-size:38px;line-height:1.3;margin:14px 0 10px;letter-spacing:-.01em}
 .lead{color:var(--muted);font-size:21px;margin:0}
@@ -95,7 +97,7 @@ footer p{margin:6px 0}
 def render(path: pathlib.Path) -> tuple[str, str]:
     head, body = path.read_text(encoding="utf-8").split("\n", 1)
     h = json.loads(head)
-    nav = "".join(f'<a class="nav{" on" if href == h["out"] else ""}" href="{href}">{txt}</a>' for href, txt in SITE_NAV)
+    back = "" if h["out"] == "index.html" else '<a class="back" href="index.html">‹ 回首頁</a>'
     for href in re.findall(r'href="([\w.-]+\.html)"', body):
         if href not in {x for x, _ in SITE_NAV}:
             raise SystemExit(f"{path.name}: 連到不存在的頁面 {href}")
@@ -108,8 +110,8 @@ def render(path: pathlib.Path) -> tuple[str, str]:
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">閒錢投資研究</a>{nav}</div></header>
 <main class="wrap">
+{back}
 <div class="hero"><span class="kicker">{h['kicker']}</span><h1>{h['h1']}</h1><p class="lead">{h['lead']}</p></div>
 {body}
 </main>

@@ -53,6 +53,7 @@ def render(frag_text, name, style, script):
 <title>{h['title']}</title>
 {style}
 <style>@media (max-width:820px){{td.k{{white-space:normal;min-width:6.5em}}table{{min-width:560px}}}}</style>
+<style>details.more{{border:1px solid var(--line);border-radius:var(--r);padding:2px 20px;margin:14px 0 8px;background:var(--alt)}}details.more>summary{{cursor:pointer;font-weight:600;color:var(--pri-d);padding:12px 0}}details.more[open]>summary{{border-bottom:1px solid var(--line);margin-bottom:6px}}details.more .tw{{background:#fff}}</style>
 </head>
 <body>
 

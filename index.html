@@ -1,73 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>閒錢投資研究</title>
 <style>
-:root{--bg:#f7f9fb;--card:#fff;--fg:#16191d;--muted:#5f6b7a;--line:#e3e8ee;--pri:#0b6bcb;--pri-bg:#eef5fd}
-@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1f24;--fg:#e8eaed;--muted:#9aa4b0;--line:#2c323a;--pri:#5aa7f0;--pri-bg:#1a2a3a}}
+:root{--bg:#f6f5f1;--card:#ffffff;--fg:#1d2320;--muted:#5d6762;--line:#e4e2da;
+--pri:#1f7a5c;--pri-d:#155c45;--pri-bg:#e7f3ee;--warn:#9a5b00;--warn-bg:#fff6e5;--warn-line:#f1d29a;
+--bad:#b3261e;--bad-bg:#fdecea;--c1:#2f6fb3;--c1-bg:#e8f0fa;--c2:#1f7a5c;--c2-bg:#e7f3ee;--c3:#b4572b;--c3-bg:#fbeee6;
+--sh:0 1px 2px rgba(20,30,25,.05),0 4px 14px rgba(20,30,25,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2220;--fg:#e9ece9;--muted:#a3ada7;--line:#2e3532;
+--pri:#5cc59d;--pri-d:#7fd6b3;--pri-bg:#1d3029;--warn:#f0b75a;--warn-bg:#2d2618;--warn-line:#5a4a26;--bad:#ff8a80;--bad-bg:#3a2220;
+--c1:#7fb0e6;--c1-bg:#1c2a3a;--c2:#5cc59d;--c2-bg:#1d3029;--c3:#eb9a72;--c3-bg:#3a261d;--sh:none}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:40px 16px 56px}
-h1{font-size:28px;margin:0 0 8px}
-.lead{color:var(--muted);margin:0 0 28px}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px;color:inherit;text-decoration:none;transition:border-color .15s}
-a.card:hover,a.card:focus-visible{border-color:var(--pri);outline:none}
-.tag{display:inline-block;font-size:13px;color:var(--pri);background:var(--pri-bg);border-radius:999px;padding:1px 10px;margin-bottom:6px}
-.t{font-size:19px;font-weight:600;margin:0 0 4px}
-.d{color:var(--muted);margin:0;font-size:15px}
-.note{color:var(--muted);font-size:14px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.8 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:4px;align-items:center;height:58px;overflow-x:auto;scrollbar-width:none}
+header.top .brand{font-weight:700;color:var(--fg);text-decoration:none;margin-right:10px;white-space:nowrap}
+header.top a.nav{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap;font-size:16px}
+header.top a.nav.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
+.hero{padding:44px 0 18px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--pri);background:var(--pri-bg);padding:4px 12px;border-radius:999px}
+h1{font-size:38px;line-height:1.3;margin:14px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:21px;margin:0}
+.key{margin:22px 0 8px;background:var(--pri);color:#fff;border-radius:var(--r);padding:22px 24px;font-size:23px;line-height:1.65;box-shadow:var(--sh)}
+.key b{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (prefers-color-scheme:dark){.key{background:var(--pri-bg);color:var(--fg)}.key b{color:var(--pri-d)}}
+section{margin:42px 0}
+h2{font-size:27px;margin:0 0 14px;display:flex;align-items:center;gap:12px;line-height:1.35}
+h2 .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid .card h3{margin:0 0 8px;font-size:21px}
+.grid .card p{margin:0;color:var(--muted);font-size:18.5px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.t-good{background:var(--pri-bg);color:var(--pri-d)}.t-warn{background:var(--warn-bg);color:var(--warn)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:14px 18px 14px 66px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--pri-bg);color:var(--pri-d);font-weight:700;display:flex;align-items:center;justify-content:center}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{position:relative;padding:8px 0 8px 34px}
+.ticks li::before{content:"✓";position:absolute;left:4px;top:8px;color:var(--pri);font-weight:700}
+.ticks.no li::before{content:"✕";color:var(--bad)}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r);padding:18px 22px}
+.warn h3{margin:0 0 6px;color:var(--warn);font-size:19px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (max-width:560px){.months{grid-template-columns:repeat(3,1fr)}}
+.m{border-radius:12px;padding:10px 6px;text-align:center;font-weight:700;line-height:1.35}
+.m small{display:block;font-weight:600;font-size:15px;opacity:.85}
+.e1{background:var(--c1-bg);color:var(--c1)}.e2{background:var(--c2-bg);color:var(--c2)}.e3{background:var(--c3-bg);color:var(--c3)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:16px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.legend .e1,.legend .e2,.legend .e3{background:none}
+table{width:100%;border-collapse:collapse;font-size:19px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:16px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.tbl.num td{white-space:nowrap}@media (max-width:560px){th,td{padding:10px 8px}}
+.big{font-size:28px;font-weight:800;color:var(--pri-d)}
+.note{font-size:17px;color:var(--muted);margin:10px 0 0}
+.pagecards{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}@media (max-width:640px){.pagecards{grid-template-columns:1fr}header.top .brand{display:none}}
+a.pc{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+a.pc:hover,a.pc:focus-visible{transform:translateY(-2px);border-color:var(--pri);outline:none}
+a.pc .ic{font-size:34px;line-height:1}
+a.pc h3{margin:10px 0 6px;font-size:23px}
+a.pc p{margin:0;color:var(--muted);font-size:18.5px}
+a.pc .go{display:inline-block;margin-top:12px;color:var(--pri);font-weight:700;font-size:16px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:17px}
+footer p{margin:6px 0}
+@media (max-width:560px){body{font-size:19px}h1{font-size:31px}h2{font-size:24px}.key{font-size:21px;padding:18px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>閒錢投資研究</h1>
-  <p class="lead">台股大盤（2000 起）與 0050（2003 起）的歷史回測：手上一筆閒錢，該立刻投、分批投，還是等跌再投。前三份報告由淺到深，後四份是反方觀點與人生階段的投資策略。</p>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">閒錢投資研究</a><a class="nav on" href="index.html">首頁</a><a class="nav" href="life_65plus.html">退休族</a><a class="nav" href="life_25_65.html">上班族</a><a class="nav" href="life_0_18.html">幫小孩存</a><a class="nav" href="basics.html">閒錢怎麼投</a><a class="nav" href="qa_counterview.html">要小心的說法</a></div></header>
+<main class="wrap">
+<div class="hero"><span class="kicker">閒錢投資研究 · 給家人看的重點</span><h1>不用懂股票，也能把錢顧好</h1><p class="lead">依你現在的人生階段，挑一頁看就好。每一頁最上面一句話就是重點。</p></div>
+<div class="key">共通的三句話：<b>錢早點投、不要等大跌</b>；<b>跌了不要賣</b>；<b>說保證賺的都是騙人的</b>。</div>
 
-  <a class="card" href="eli5_conclusion.html">
-    <span class="tag">先看這份</span>
-    <p class="t">白話圖解：閒錢該怎麼投</p>
-    <p class="d">用圖卡講結論，手機也好讀；後半是 Know How 問答。</p>
-  </a>
-
-  <a class="card" href="dip_research_report.html">
-    <span class="tag">完整研究</span>
-    <p class="t">閒錢加碼策略：研究比較與本機回測</p>
-    <p class="d">網路上的研究對照、成對比較的數字與方法，共 10 節。</p>
-  </a>
-
-  <a class="card" href="portfolio_opt.html">
-    <span class="tag">當天快照</span>
-    <p class="t">台股回檔統計</p>
-    <p class="d">距高點跌幅、歷史回檔次數、市場參考指標與加碼點位（2026-11-27 收盤版本，不會自動更新）。</p>
-  </a>
-
-  <a class="card" href="qa_counterview.html">
-    <span class="tag">反方觀點</span>
-    <p class="t">研究問答的另一面：哪些結論要小心</p>
-    <p class="d">34 個問答都找了反對意見：1 個數字可能算太好，8 個結論只在特定情況成立。</p>
-  </a>
-
-  <a class="card" href="life_0_18.html">
-    <span class="tag">人生階段 1／3</span>
-    <p class="t">小孩 5 歲、每月存 5,000：幫小孩長期投資</p>
-    <p class="d">不是學費、是小孩自己的長期投資：大概能存多少、現在要做什麼、不要做什麼。</p>
-  </a>
-
-  <a class="card" href="life_25_65.html">
-    <span class="tag">人生階段 2／3</span>
-    <p class="t">上班族才開始投資：有小孩、有房貸怎麼排</p>
-    <p class="d">錢的先後順序、房貸要不要先還、晚開始怎麼辦。</p>
-  </a>
-
-  <a class="card" href="life_65plus.html">
-    <span class="tag">人生階段 3／3</span>
-    <p class="t">退休後每個月領股息：3 檔 ETF 輪流發錢</p>
-    <p class="d">幾月發錢、哪些錢能買、要記住的事、防詐騙，以及給長輩的一張卡。</p>
-  </a>
-
-  <p class="note">歷史回測，不是投資建議。資料到 2026-11-26／27。反方觀點與人生階段三份是 2026-11-28 的文獻整理，新的回測待執行。</p>
+<section>
+<div class="pagecards">
+  <a class="pc" href="life_65plus.html"><div class="ic">🧓</div><h3>退休族：每個月領股息</h3><p>沒有薪水以後，用 3 檔 ETF 輪流發錢，每個月都有錢進帳，不用看盤。</p><span class="go">看這頁 →</span></a>
+  <a class="pc" href="life_25_65.html"><div class="ic">💼</div><h3>上班族：有房貸、有小孩</h3><p>錢的先後順序、房貸要不要先還、晚開始怎麼追。</p><span class="go">看這頁 →</span></a>
+  <a class="pc" href="life_0_18.html"><div class="ic">👶</div><h3>幫小孩存一筆長期的錢</h3><p>每月 5,000，從小存到長大，接到他自己開始工作。</p><span class="go">看這頁 →</span></a>
+  <a class="pc" href="basics.html"><div class="ic">💡</div><h3>手上有一筆閒錢怎麼投</h3><p>要一次投還是分批？要不要等大跌？五個重點。</p><span class="go">看這頁 →</span></a>
 </div>
+<p class="note" style="margin-top:18px">想知道哪些說法只在特定情況成立？看 <a href="qa_counterview.html">要小心的說法</a>。</p>
+</section>
+
+</main>
+<footer><div class="wrap">
+<p>這裡是整理給家人看的一般觀念，不是投資建議；買什麼、買多少，請自己決定。</p>
+<p>數字以 2026-11 為準；ETF 配息月份與金額以各投信公告為準。</p>
+</div></footer>
 </body>
 </html>

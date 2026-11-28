@@ -3,530 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Q&A 反方觀點</title>
+<title>要小心的說法</title>
 <style>
-/* ═══════════════════════════════════════════════════════════════
-   Ops Doc 樣式 · 抽自 CpWebServices/api.html 與 RetestProbeMap_SPEC.html
-   單一 HTML、零外部依賴（不載字型、不載 CDN）、可直接列印成 PDF
-   ═══════════════════════════════════════════════════════════════ */
-:root{
-  --bg:#ffffff; --alt:#f7f9fb;
-  --fg:#16191d; --muted:#5f6b7a; --faint:#8b95a3;
-  --line:#e3e8ee; --line2:#cfd7e0;
-  --pri:#0b6bcb; --pri-d:#075099; --pri-bg:#eef5fd; --pri-line:#bcd8f5;
-  --warn:#8a5a00; --warn-bg:#fff8e8; --warn-line:#f2d08a;
-  --ok:#146c43; --ok-bg:#eefaf3; --ok-line:#b7e2c9;
-  --bad:#b42318; --bad-bg:#fef3f2; --bad-line:#f4c4c0;
-  --code:#f2f5f8; --paper:#f5f5f5;
-  --r:10px;
-  --sh:0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
-  --sh2:0 4px 12px rgba(16,24,40,.09);
-}
+:root{--bg:#f6f5f1;--card:#ffffff;--fg:#1d2320;--muted:#5d6762;--line:#e4e2da;
+--pri:#1f7a5c;--pri-d:#155c45;--pri-bg:#e7f3ee;--warn:#9a5b00;--warn-bg:#fff6e5;--warn-line:#f1d29a;
+--bad:#b3261e;--bad-bg:#fdecea;--c1:#2f6fb3;--c1-bg:#e8f0fa;--c2:#1f7a5c;--c2-bg:#e7f3ee;--c3:#b4572b;--c3-bg:#fbeee6;
+--sh:0 1px 2px rgba(20,30,25,.05),0 4px 14px rgba(20,30,25,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2220;--fg:#e9ece9;--muted:#a3ada7;--line:#2e3532;
+--pri:#5cc59d;--pri-d:#7fd6b3;--pri-bg:#1d3029;--warn:#f0b75a;--warn-bg:#2d2618;--warn-line:#5a4a26;--bad:#ff8a80;--bad-bg:#3a2220;
+--c1:#7fb0e6;--c1-bg:#1c2a3a;--c2:#5cc59d;--c2-bg:#1d3029;--c3:#eb9a72;--c3-bg:#3a261d;--sh:none}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:74px}
-body{margin:0;background:var(--bg);color:var(--fg);
-     font:16px/1.8 "Segoe UI","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
-     -webkit-font-smoothing:antialiased}
-.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
-code,pre{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace}
-code{font-size:13.5px;background:var(--code);padding:2px 6px;border-radius:4px;
-     border:1px solid rgba(0,0,0,.04);white-space:nowrap}
-pre{background:var(--code);border:1px solid var(--line);border-radius:var(--r);
-    padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.7;margin:0}
-pre code{background:none;border:0;padding:0;white-space:pre}
-pre b{color:var(--pri-d)}
-pre .cm{color:var(--muted)}
-a{color:var(--pri);text-underline-offset:2px}
-strong,b{font-weight:600}
-
-/* ── 頁首 ───────────────────────────── */
-.hero{background:linear-gradient(180deg,var(--pri-bg),var(--bg));border-bottom:1px solid var(--line)}
-.hero .wrap{padding-top:52px;padding-bottom:36px}
-.hero .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:1.4px;color:var(--pri);
-               background:#fff;border:1px solid var(--pri-line);display:inline-block;
-               padding:4px 11px;border-radius:20px}
-.hero h1{font-size:34px;line-height:1.3;margin:14px 0 10px;letter-spacing:-.4px}
-.hero p.lead{font-size:17.5px;color:var(--muted);margin:0;max-width:900px}
-.entry{margin-top:26px;background:#fff;border:1px solid var(--line2);border-left:4px solid var(--pri);
-       border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh)}
-.entry .lbl{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--pri);margin-bottom:7px}
-.entry .cnt{font-size:13.5px;color:var(--muted);margin-top:11px}
-.entry .cnt code{font-size:12.5px;white-space:normal}
-.jump{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
-.jump a{flex:1 1 260px;display:block;text-decoration:none;color:inherit;background:#fff;
-        border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px;
-        box-shadow:var(--sh);transition:.16s}
-.jump a:hover{border-color:var(--pri);box-shadow:var(--sh2);transform:translateY(-2px)}
-.jump .ic{font-size:26px;line-height:1}
-.jump b{display:block;font-size:17px;margin:8px 0 3px;color:var(--pri)}
-.jump span{font-size:14.5px;color:var(--muted);line-height:1.65;display:block}
-
-/* ── 固定導覽 ───────────────────────── */
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
-    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;align-items:center;height:54px;overflow-x:auto}
-nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:7px 12px;
-      border-radius:7px;white-space:nowrap;transition:.13s}
-nav a:hover{background:var(--alt);color:var(--fg)}
-nav a.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
-nav .sep{width:1px;height:22px;background:var(--line2);margin:0 8px;flex:none}
-
-/* ── 區段 ───────────────────────────── */
-.part{border-top:1px solid var(--line);background:var(--alt)}
-.part .wrap{padding:34px 26px}
-.part .tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:1.4px;
-           color:var(--pri);background:var(--pri-bg);border:1px solid var(--pri-line);
-           padding:4px 11px;border-radius:20px}
-.part h2{font-size:27px;margin:14px 0 6px;letter-spacing:-.3px}
-.part p{margin:0;color:var(--muted);font-size:16px;max-width:900px}
-section{padding:8px 0 4px}
-h3{font-size:21px;margin:44px 0 12px;padding-bottom:9px;border-bottom:2px solid var(--line);
-   scroll-margin-top:74px}
-h3 .num{color:var(--faint);font-weight:400;margin-right:10px;font-size:18px}
-h4{font-size:17px;margin:30px 0 10px;color:var(--pri-d)}
-p{margin:12px 0}
-p.intro{color:var(--muted);font-size:15.5px;max-width:940px}
-
-/* ── 步驟 ───────────────────────────── */
-.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
-.steps li{counter-increment:s;position:relative;padding:11px 0 11px 50px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:13px;width:32px;height:32px;
-  border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;
-  justify-content:center;font-weight:600;font-size:15px;box-shadow:var(--sh)}
-
-/* ── 圖 ─────────────────────────────── */
-.fig{margin:18px 0 34px}
-.figcap{font-size:17.5px;font-weight:600;margin:0 0 5px;display:flex;gap:11px;align-items:baseline;flex-wrap:wrap}
-.figcap .n{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--pri);
-           background:var(--pri-bg);border:1px solid var(--pri-line);padding:3px 10px;border-radius:20px}
-.plate{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-       box-shadow:var(--sh);overflow-x:auto}
-.plate svg{width:100%;min-width:1040px;display:block}
-
-/* ── 提示框 ─────────────────────────── */
-.box{border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:18px 0;
-     background:#fff;box-shadow:var(--sh)}
-.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
-.box.warn{border-color:var(--warn-line);background:var(--warn-bg);box-shadow:none}
-.box.ok{border-color:var(--ok-line);background:var(--ok-bg);box-shadow:none}
-.box.plain{background:var(--alt);box-shadow:none}
-.box h4{margin-top:0}
-.box.warn h4{color:var(--warn)}
-.box.ok h4{color:var(--ok)}
-
-/* ── 表格 ───────────────────────────── */
-.tw{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:var(--r);
-    box-shadow:var(--sh);background:#fff}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-th{background:var(--alt);font-weight:600;white-space:nowrap;font-size:14px;color:var(--muted);
-   letter-spacing:.2px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.8 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:4px;align-items:center;height:58px;overflow-x:auto;scrollbar-width:none}
+header.top .brand{font-weight:700;color:var(--fg);text-decoration:none;margin-right:10px;white-space:nowrap}
+header.top a.nav{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap;font-size:16px}
+header.top a.nav.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
+.hero{padding:44px 0 18px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--pri);background:var(--pri-bg);padding:4px 12px;border-radius:999px}
+h1{font-size:38px;line-height:1.3;margin:14px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:21px;margin:0}
+.key{margin:22px 0 8px;background:var(--pri);color:#fff;border-radius:var(--r);padding:22px 24px;font-size:23px;line-height:1.65;box-shadow:var(--sh)}
+.key b{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (prefers-color-scheme:dark){.key{background:var(--pri-bg);color:var(--fg)}.key b{color:var(--pri-d)}}
+section{margin:42px 0}
+h2{font-size:27px;margin:0 0 14px;display:flex;align-items:center;gap:12px;line-height:1.35}
+h2 .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid .card h3{margin:0 0 8px;font-size:21px}
+.grid .card p{margin:0;color:var(--muted);font-size:18.5px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.t-good{background:var(--pri-bg);color:var(--pri-d)}.t-warn{background:var(--warn-bg);color:var(--warn)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:14px 18px 14px 66px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--pri-bg);color:var(--pri-d);font-weight:700;display:flex;align-items:center;justify-content:center}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{position:relative;padding:8px 0 8px 34px}
+.ticks li::before{content:"✓";position:absolute;left:4px;top:8px;color:var(--pri);font-weight:700}
+.ticks.no li::before{content:"✕";color:var(--bad)}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r);padding:18px 22px}
+.warn h3{margin:0 0 6px;color:var(--warn);font-size:19px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (max-width:560px){.months{grid-template-columns:repeat(3,1fr)}}
+.m{border-radius:12px;padding:10px 6px;text-align:center;font-weight:700;line-height:1.35}
+.m small{display:block;font-weight:600;font-size:15px;opacity:.85}
+.e1{background:var(--c1-bg);color:var(--c1)}.e2{background:var(--c2-bg);color:var(--c2)}.e3{background:var(--c3-bg);color:var(--c3)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:16px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.legend .e1,.legend .e2,.legend .e3{background:none}
+table{width:100%;border-collapse:collapse;font-size:19px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:16px;color:var(--muted);font-weight:600}
 tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#fbfcfd}
-td.nw{white-space:nowrap}
-td.k{font-weight:600;white-space:nowrap}
-.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.3px;padding:2px 9px;
-      border-radius:20px;white-space:nowrap}
-.pill.a{color:var(--pri-d);background:var(--pri-bg);border:1px solid var(--pri-line)}
-.pill.b{color:#7a3ea8;background:#f5eefd;border:1px solid #ddc6f2}
-.pill.both{color:var(--muted);background:var(--alt);border:1px solid var(--line2)}
-.pill.soft{color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line)}
-.pill.stop{color:var(--bad);background:var(--bad-bg);border:1px solid var(--bad-line)}
-.req{color:var(--bad);font-weight:600;font-size:13px}
-.opt{color:var(--faint);font-size:13px}
-
-/* ── 程式碼區塊 + 複製 ──────────────── */
-.codebox{position:relative;margin:14px 0 20px}
-.codebox>.hd{display:flex;align-items:center;gap:10px;background:var(--alt);
-   border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;padding:8px 14px;
-   font-size:13.5px;color:var(--muted)}
-.codebox>.hd b{color:var(--fg);font-size:14px}
-.codebox>.hd .sp{flex:1}
-.codebox pre{border-radius:0 0 var(--r) var(--r)}
-button.cp{border:1px solid var(--line2);background:#fff;border-radius:7px;cursor:pointer;
-          padding:4px 13px;font:inherit;font-size:13px;white-space:nowrap;transition:.13s;color:var(--muted)}
-button.cp:hover{background:var(--pri-bg);border-color:var(--pri);color:var(--pri-d)}
-button.cp.done{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
-.urlrow{display:flex;gap:9px;align-items:stretch}
-.urlrow code{flex:1;background:var(--code);border:1px solid var(--line);border-radius:7px;
-             padding:9px 11px;overflow-x:auto;display:block;font-size:13px;white-space:nowrap;
-             font-weight:600;color:var(--fg)}
-.note{font-size:13.8px;color:var(--muted);margin:13px 0 0;line-height:1.75}
-.note b{color:var(--warn)}
-
-/* ── 卡片 ───────────────────────────── */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:18px 0 6px}
-.card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:#fff;
-      box-shadow:var(--sh);transition:.16s}
-.card:hover{border-color:var(--pri-line);box-shadow:var(--sh2)}
-.card h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding-bottom:11px;
-         border-bottom:1px solid var(--line);font-size:16.5px;color:var(--fg)}
-.card h4 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.dot.ok{background:var(--ok)}.dot.pri{background:var(--pri)}.dot.warn{background:#d99400}
-.card ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.75}
-.card li{margin:7px 0}
-.card li code{font-size:12.5px}
-/* 問題導向卡片（PART 1 給查資料的人） */
-.qcard .q{font-weight:600;font-size:16.5px;margin:0 0 7px;line-height:1.55}
-.qcard .d{color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.72}
-.qcard .go{display:inline-block;background:var(--pri);color:#fff;text-decoration:none;
-           padding:8px 17px;border-radius:7px;font-size:14.5px;font-weight:500}
-.qcard .go:hover{background:var(--pri-d)}
-
-/* ── 端點區塊（API 文件用） ─────────── */
-.ep{border:1px solid var(--line);border-radius:var(--r);margin:16px 0;overflow:hidden;
-    background:#fff;box-shadow:var(--sh);scroll-margin-top:74px}
-.ep>header{background:var(--alt);padding:12px 18px;border-bottom:1px solid var(--line);
-           display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-.ep>header b{font-size:15.5px;font-family:"Cascadia Mono",Consolas,monospace;color:var(--pri-d)}
-.ep>header span{color:var(--muted);font-size:14px}
-.ep .body{padding:14px 18px 18px}
-.ep .tw{margin:0 0 14px;box-shadow:none}
-
-/* ── 問答 ───────────────────────────── */
-.qa{border-bottom:1px solid var(--line);padding:18px 0}
-.qa:last-child{border-bottom:0}
-.qa .q{font-weight:600;margin:0 0 6px;font-size:16.5px}
-.qa .a{margin:0;color:#2c333c}
-
-ul.tight{margin:12px 0;padding-left:22px;color:var(--muted)}
-ul.tight li{margin:7px 0}
-ul.tight b{color:var(--fg)}
-footer{border-top:1px solid var(--line);margin-top:60px;background:var(--alt)}
-footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
-             justify-content:space-between;gap:12px;flex-wrap:wrap}
-#top{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;
-     background:#fff;border:1px solid var(--line2);box-shadow:var(--sh2);cursor:pointer;
-     display:none;align-items:center;justify-content:center;font-size:19px;color:var(--muted)}
-#top:hover{color:var(--pri);border-color:var(--pri)}
-
-/* ── SVG 內文字（diagram-design 產的圖，字型改系統字） ── */
-.t-name { font: 600 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #2d3142; }
-.t-sub  { font: 400 9px 'Cascadia Mono',Consolas,monospace; fill: #4f5d75; }
-.t-subc { font: 400 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
-.t-tag  { font: 400 7px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.08em; }
-.t-lbl  { font: 400 8px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.06em; fill: #7a8399; }
-.t-lblc { font: 400 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #7a8399; }
-.t-zonec{ font: 500 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
-.t-leg  { font: 400 9px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
-.t-legh { font: 500 8px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.14em; fill: #4f5d75; }
-.t-field{ font: 400 9px 'Cascadia Mono',Consolas,monospace; fill: #4f5d75; }
-
-@media (max-width:820px){
-  .cards{grid-template-columns:1fr}
-  .hero h1{font-size:27px}.part h2{font-size:22px}
-}
-@media print{
-  nav,#top,.jump,button.cp{display:none}
-  body{font-size:10.5pt}
-  .card,.box,.tw,.fig,.codebox,.ep{box-shadow:none;break-inside:avoid}
-  .plate svg{min-width:0}
-  .hero{background:none}
-}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.tbl.num td{white-space:nowrap}@media (max-width:560px){th,td{padding:10px 8px}}
+.big{font-size:28px;font-weight:800;color:var(--pri-d)}
+.note{font-size:17px;color:var(--muted);margin:10px 0 0}
+.pagecards{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}@media (max-width:640px){.pagecards{grid-template-columns:1fr}header.top .brand{display:none}}
+a.pc{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+a.pc:hover,a.pc:focus-visible{transform:translateY(-2px);border-color:var(--pri);outline:none}
+a.pc .ic{font-size:34px;line-height:1}
+a.pc h3{margin:10px 0 6px;font-size:23px}
+a.pc p{margin:0;color:var(--muted);font-size:18.5px}
+a.pc .go{display:inline-block;margin-top:12px;color:var(--pri);font-weight:700;font-size:16px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:17px}
+footer p{margin:6px 0}
+@media (max-width:560px){body{font-size:19px}h1{font-size:31px}h2{font-size:24px}.key{font-size:21px;padding:18px}}
 </style>
-<style>@media (max-width:820px){td.k{white-space:normal;min-width:6.5em}table{min-width:560px}}</style>
-<style>details.more{border:1px solid var(--line);border-radius:var(--r);padding:2px 20px;margin:14px 0 8px;background:var(--alt)}details.more>summary{cursor:pointer;font-weight:600;color:var(--pri-d);padding:12px 0}details.more[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px}details.more .tw{background:#fff}.tw.plain table{min-width:0}</style>
 </head>
 <body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">閒錢投資研究</a><a class="nav" href="index.html">首頁</a><a class="nav" href="life_65plus.html">退休族</a><a class="nav" href="life_25_65.html">上班族</a><a class="nav" href="life_0_18.html">幫小孩存</a><a class="nav" href="basics.html">閒錢怎麼投</a><a class="nav on" href="qa_counterview.html">要小心的說法</a></div></header>
+<main class="wrap">
+<div class="hero"><span class="kicker">要小心的說法</span><h1>哪些說法要小心</h1><p class="lead">大方向站得住，但有些說法只在特定情況成立。</p></div>
+<div class="key">大方向不變：<b>錢早點投、不要等大跌</b>。下面 9 個說法，聽到時要多想一下。</div>
 
-<div class="hero">
-  <div class="wrap">
-    <span class="eyebrow">PORTFOLIO STUDY · 反方觀點 · 2026-11-28</span>
-    <h1>研究問答的另一面：哪些結論要小心</h1>
-    <p class="lead">把完整研究裡的 34 個問答，每題都找反對意見。大方向站得住；下面是需要小心的 9 個。完整 34 題收在最下面。</p>
-  </div>
-</div>
-
-<nav>
-  <div class="wrap">
-    <a href="#s-one" data-s="s-one">一句話</a>
-    <a href="#s-must" data-s="s-must">最要小心的</a>
-    <a href="#s-cond" data-s="s-cond">要加條件的</a>
-    <span class="sep"></span>
-    <a href="#s-detail" data-s="s-detail">34 題完整內容</a>
-  </div>
-</nav>
-
-<div class="wrap">
 <section>
-<h3 id="s-one"><span class="num">1</span>一句話</h3>
-<div class="box ok"><p style="font-size:18px">大方向不變：<b>錢早點投、不要等大跌</b>。但有 1 個數字可能算得太好，8 個結論只在特定情況成立。</p></div>
-
-<h3 id="s-must"><span class="num">2</span>最要小心的一個</h3>
-<div class="box warn"><p><b>「跌了多買（階梯加碼），每年多賺 2.5%」可能算得太好。</b>它多投了錢、又剛好都在低點投，算法會讓它看起來比較好。要用「兩邊放一樣多的錢」重新比過，才知道是不是真的比較好。</p></div>
-
-<h3 id="s-cond"><span class="num">3</span>要加條件的 8 個</h3>
-<ul class="tight">
-<li><b>沒投的錢算 1% 利息</b>：現在定存其實約 1.7%，以前更高；等待的代價可能算得太大一點。</li>
-<li><b>「跌兩成後投，3 年沒虧過」</b>：大多來自 2008 年同一次，不能當成不會虧。</li>
-<li><b>過去 20 多年台股很強</b>：以後每年賺的可能少一些。</li>
-<li><b>「存 18 年約 361 萬」</b>：只是一段好行情；規劃用保守一點的數字。</li>
-<li><b>要在固定時間用的錢，前 1 年才轉定存</b>：太晚，碰到大跌救不回來，要更早開始。</li>
-<li><b>建議的分批比例</b>：是看完資料才訂的，沒有證據比一次投好。</li>
-<li><b>「早點投比較好」</b>：只在長期會漲的市場驗證過。</li>
-<li><b>「最久 3 年多就回本」</b>：只是這段歷史最久，不是最壞。</li>
-</ul>
-
-<h3 id="s-detail"><span class="num">4</span>34 題完整內容與待補算清單</h3>
-<details class="more"><summary>點這裡展開</summary>
-<p class="intro">逐題檢查報告 <code>dip_research_report.html</code>：報告第 4 節「常見狀況」3 題、報告第 10 節「Know How Q&A」31 題：每題先寫原結論，再寫反方或不同看法，最後判斷會不會推翻原結論。<b>結論：34 題裡 1 題可能推翻（階梯加碼的 +2.5 個百分點用的是 XIRR 差，正是報告第 5 節點名的陷阱）、8 題要加條件、25 題不會推翻。</b>反方是推論，沒有重跑回測；要驗證的列在最後的待回測清單。</p>
-
-<h4 id="d-s-sum">總表：哪些題目的結論要改</h4>
-<p class="intro">「可能推翻」＝原結論的數字或比法本身有問題；「要加條件」＝方向不變，但適用範圍要寫清楚；「不會」＝反方站不住，或只是補充。</p>
-<div class="tw"><table>
-  <thead><tr><th style="width:15%">判斷</th><th style="width:9%">題數</th><th>題號與一句話</th></tr></thead>
-  <tbody>
-  <tr><td><span class="pill stop">可能推翻</span></td><td>1</td><td><b>Q13</b> 階梯加碼「0050 3 年年化多 2.5 個百分點」是帳戶 XIRR 減只定額 XIRR；兩邊投入的總金額和時點不同，報告第 5 節自己說這種比法有度量偏誤</td></tr>
-  <tr><td><span class="pill soft">要加條件</span></td><td>8</td><td><b>Q4</b> 現金 1% 低於台銀一年期定存約 1.70%；<b>Q10</b>「0% 虧錢」只來自 2008～2012 同一波；<b>Q16</b> 起點估值高時未來報酬可能較低；<b>Q20</b> 361 萬是名目、單一段歷史；<b>Q23</b> 最後 12 個月轉現金保護不到最差 10%；<b>Q26</b> 切兩半不是樣本外；<b>Q28</b> 長期停滯市場沒驗證；<b>Q31</b>「最久 3.2 年」不能當上限</td></tr>
-  <tr><td><span class="pill both">不會</span></td><td>25</td><td>其餘各題；多數是補一個指標或一句適用範圍</td></tr>
-  </tbody>
-</table></div>
-<div class="box warn"><h4>Q13 為什麼可能推翻</h4>
-<p>報告第 5 節「陷阱」列了兩個：<b>只看投入部分的報酬率或 IRR</b>（分母變小，看起來比較好），和<b>跌時多買等於曝險變大</b>。階梯加碼正好兩個都踩到：觸發時才多投 6 個月的額度，總投入比「只定期定額」多，又集中在低點投入，XIRR 自然比較高。公平的比法跟報告第 8 節成對比較一樣：兩邊準備同樣的總金額，沒投的錢算現金 1%，比同一天的終值。這件事還沒重算，所以只寫「可能」。</p>
-<p class="note">受影響的地方：<code>portfolio_opt.html</code> 各標的「階梯加碼點位」的「回測 3 年：整個帳戶年化平均多 1.9／2.5／3.6 個百分點」、<code>eli5_conclusion.html</code> 卡 9「+2.5 百分點／年」、報告第 10 節補充問答第 4 題。2026-11-27 公開版起。</p>
+<h2><span class="n">1</span>最要小心的一個</h2>
+<div class="warn">
+<h3>「跌了多買，每年多賺 2.5%」可能算得太好</h3>
+<p>跌了才多買，等於多投了錢、又剛好都在低點投，算法會讓它看起來比較好。要用「兩邊放一樣多的錢」重新比過，才知道是不是真的比較好。</p>
 </div>
-
-<h4 id="d-s-r0">報告第 4 節 常見狀況（3 題）</h4>
-
-<div class="qa"><p class="q">Q1　Maggiulli 說「完美抓谷底也輸」，是不是代表分批加碼都沒用？</p>
-<p class="a"><b>原結論：</b>Maggiulli 比的是每月存的錢；已有一筆錢時研究支持早投，分批的好處是下檔小、後悔少。<br>
-<b>反方：</b>Maggiulli 的「等谷底」是把每月的錢全部攢著，幾年才投一次；你的「階梯加碼」是定期定額照扣，跌了才另外多扣，兩者不是同一種策略，不能直接用 Maggiulli 否定。但反過來，階梯要多扣的錢在觸發前放在哪裡？如果是平常攢著等觸發，那就是 Maggiulli 說會輸的做法；如果是觸發時才從生活費擠出來，回測就要把「多投的錢」算進比較基準（見 Q13）。<br>
-<span class="pill both">不會推翻</span>　但要把階梯加碼的資金來源寫清楚。</p></div>
-
-<div class="qa"><p class="q">Q2　表上 -10% 全押平均最高，為什麼不直接選它？</p>
-<p class="a"><b>原結論：</b>舊算法偏誤；成對比較後全押 -10% 在大盤贏、0050 輸，分不出。<br>
-<b>反方：</b>成對比較的基準是「建議範例」，而建議範例是看完同一份資料才定的（Q26）。換成以「立刻全投」為基準，-10% 的排名可能不同。另一個角度：既然 -10%、-15%、建議範例、立刻全投都分不出，最省事的選擇是「立刻全投」或「全押 -10%」這種一個規則就能執行的做法，不必維持 5 檔分配。<br>
-<span class="pill both">不會推翻</span>　反而支持把建議簡化成一個規則。</p></div>
-
-<div class="qa"><p class="q">Q3　報告建議卡的「贏 58%」算贏嗎？</p>
-<p class="a"><b>原結論：</b>不算；重抽後 44～60%，跟擲銅板分不開。<br>
-<b>反方：</b>勝率接近 50% 不代表兩個做法一樣；要看贏的時候贏多少、輸的時候輸多少。差距分布不對稱時（贏小輸大，或贏大輸小），勝率 50% 也可能有一邊明顯較好。另外 44～60% 是現金 2% 時算的，改成 1% 之後沒有重算。<br>
-<span class="pill both">不會推翻</span>　建議補「差距最差 10%」和 1% 版本的重抽區間。</p></div>
-
-<h4 id="d-s-r1">報告第 10 節 第一輪（6 題）</h4>
-
-<div class="qa"><p class="q">Q4　沒投的錢算現金年利 2%，現在利率只有 1%，是不是高估了？</p>
-<p class="a"><b>原結論：</b>改成 1%；利率越低等跌越吃虧，結論不變。<br>
-<b>反方：</b>1% 反而偏低。台灣銀行 2026-11 牌告一年期定期存款約 1.70%、一年期定期儲蓄存款 1.715～1.725%（搜尋結果引述牌告，待到官網核對）。更大的問題是整段回測都用固定利率：2000 年代初定存利率比現在高很多，2009 年後才降到 1% 左右（推論，未查歷史序列）。固定 1% 會高估 2000～2002 那幾段的等待成本，而等深跌唯一贏的期間就在那附近。<br>
-<span class="pill soft">要加條件</span>　方向不變；數字應介於 1% 與 2% 版本之間，最好改用歷史實際定存利率序列。</p></div>
-
-<div class="qa"><p class="q">Q5　等深跌會輸，是因為機率太低、資金利用率太差嗎？</p>
-<p class="a"><b>原結論：</b>對；0050 23 年跌破 -30% 只有 2 波，留給深檔的錢多半閒著。<br>
-<b>反方：</b>「會輸」只在 3～10 年的窗口驗證過；15／20 年樣本不足（報告自己也寫了）。另外回測假設深檔一到就照規則投，但行為研究常指出，留著現金的人在深跌時反而不敢投（推論，未引用特定研究），所以實際執行可能比回測更差。這是反方向的補充：等深跌在現實裡可能輸更多。<br>
-<span class="pill both">不會推翻</span>　補一句「只驗證 3～10 年」。</p></div>
-
-<div class="qa"><p class="q">Q6　-10% 和 -15% 怎麼分，真的沒差嗎？</p>
-<p class="a"><b>原結論：</b>沒差；差距中位數 ±0.9 萬。<br>
-<b>反方：</b>報酬沒差，但執行面有差：大盤 -10% 約 1.1 年碰一次、-15% 約 1.4 年一次，檔位越多，要盯盤和下單的次數越多，漏做或猶豫的機會也越多。<br>
-<span class="pill both">不會推翻</span>　支持只留一個檔位。</p></div>
-
-<div class="qa"><p class="q">Q7　分批要不要設期限、設多長？是不是看個人耐受度和現金流自己決定？</p>
-<p class="a"><b>原結論：</b>是；6～24 個月都差不多。<br>
-<b>反方：</b>期限版跟立刻全投分不出高下，那期限版的價值只剩「後悔管理」，但後悔沒有被量化。而且期限版的最差情境是：第 11 個月把剩下的錢全投，隔月剛好大跌，結果跟在高點立刻全投差不多。<br>
-<span class="pill both">不會推翻</span>　期限版的好處應寫成「心理上比較好執行」，不是報酬。</p></div>
-
-<div class="qa"><p class="q">Q8　為什麼 -35%、-40% 進場的報酬比 -45%、-50% 高？不是跌越深越好買嗎？</p>
-<p class="a"><b>原結論：</b>主要是樣本太少。<br>
-<b>反方：</b>除了樣本，還有結構原因：跌到 -45% 以下通常是在熊市中段，價格還在往下的動能裡（報告第 5 節引用 AQR：趨勢會延續幾週到幾個月）。所以「越深越好買」本來就不是一個該成立的規律，不全是雜訊。<br>
-<span class="pill both">不會推翻</span>　補上動能這個機制。</p></div>
-
-<div class="qa"><p class="q">Q9　那有更客觀、通用的分析方法嗎？</p>
-<p class="a"><b>原結論：</b>(A) 每個交易日都算＋區塊重抽，已做；(B) 多市場，未做。<br>
-<b>反方：</b>(A) 仍是單一市場、期間重疊，只是把切檔位的主觀性拿掉。最能補強的是 (B)：台股只有 2 次大熊市，多市場才有更多獨立的大崩盤。另一個做法是「事前寫好規則」：建議範例和門檻先訂好，只用之後的新資料檢查，避免看完資料再挑。<br>
-<span class="pill both">不會推翻</span>　(B) 的優先序應該高於再加更多台股指標。</p></div>
-
-<h4 id="d-s-r2">補充問答（7 題）</h4>
-
-<div class="qa"><p class="q">Q10　現在 0050 已經跌了 20% 左右，手上的閒錢該怎麼做？</p>
-<p class="a"><b>原結論：</b>起點已跌 15～25% 時，立刻全投最好；0050 3 年 40 個期間沒有一次虧錢。<br>
-<b>反方：</b>40 個起點有 23 個來自 2008～2012 同一波，等於只有幾段獨立經驗；大盤同條件就有 9% 的期間虧錢。2000 年大盤從高點跌兩成後，還一路跌到約 -67%（報告引用的最深值），那種情況 3 年內是虧的。「0% 虧錢」只能讀成「方向支持早投」，不能讀成「跌兩成後投 3 年不會虧」。<br>
-<span class="pill soft">要加條件</span>　卡 9 的大字「0%」容易被誤讀，應補「樣本多來自同一波」。</p></div>
-
-<div class="qa"><p class="q">Q11　拿掉 2008 這一波，結論還成立嗎？</p>
-<p class="a"><b>原結論：</b>成立，而且更明顯。<br>
-<b>反方：</b>2008 是 0050 唯一的深熊，也是等深跌唯一能贏的時候。拿掉它，等深跌的成績變更差是一定的，所以這不算穩健性證據。真正的考驗是反過來：加入更多深熊（其他市場，或 2000 年以前的台股），看等深跌是不是仍然輸。<br>
-<span class="pill both">不會推翻</span>　但這題的論證力比看起來弱。</p></div>
-
-<div class="qa"><p class="q">Q12　如果這筆錢 1～3 年內可能要用，能投嗎？</p>
-<p class="a"><b>原結論：</b>短期要用的錢不算閒錢，3 年內確定要用的先留現金。<br>
-<b>反方：</b>「確定要用」和「可能要用」是兩件事。可能要用的錢，可以依用到的機率分開：確定的放定存，可能的放短天期債或定存單，不必全部是零利率的活存。<br>
-<span class="pill both">不會推翻</span>　補「現金」不一定是活存。</p></div>
-
-<div class="qa"><p class="q">Q13　「定期定額＋跌了才多扣（階梯）」跟「閒錢一次投完」怎麼選？</p>
-<p class="a"><b>原結論：</b>兩個是不同的錢；階梯讓 0050 3 年帳戶年化比只定期定額多 2.5 個百分點。<br>
-<b>反方：</b>這個 +2.5 是「帳戶 XIRR 減只定額 XIRR」。階梯版多投了錢，而且多投的錢都在低點投入；XIRR 是金額加權的報酬率，低點多投的那幾筆權重大，年化自然被拉高，但這不代表同樣的總金額會變多。報告第 5 節引用 Money 錢 2026：報酬率 67.0% 對 52.6%，總獲利反而少約 15%，就是這個陷阱。還有一個沒交代的地方：多扣的錢在觸發前放在哪裡？如果是攢著等觸發，等於留現金等跌，又回到 Q5 說會輸的做法。<br>
-<span class="pill stop">可能推翻</span>　要用 Q8 成對比較的口徑重算：兩邊準備同樣的總金額，沒投的錢算現金 1%，比同一天的終值。</p></div>
-
-<div class="qa"><p class="q">Q14　盲點：台股只有 2000～2002、2008 兩次大熊市，換成其他市場結論會反過來嗎？</p>
-<p class="a"><b>原結論：</b>方向不會反；Vanguard、PWL 用更長、更多市場的資料，方向一樣。<br>
-<b>反方：</b>Vanguard 2012 的三個市場（美、英、澳）都是長期表現好的市場，本身就有倖存者偏差。在長期停滯的市場，起點常常就是泡沫頂，「等跌＋有期限」可能比「立刻全投」好（推論，未驗證）。<br>
-<span class="pill both">不會推翻</span>　台股的情況下方向可信；換到長期停滯的市場還沒驗證（見 Q28）。</p></div>
-
-<div class="qa"><p class="q">Q15　盲點：009816 才上市不到 1 年，能直接套 0050 的結論嗎？</p>
-<p class="a"><b>原結論：</b>方向可以套，數字不行；相關係數 0.985。<br>
-<b>反方：</b>0.985 是在 9.5 個月、一段多頭加一次回檔裡量的，換一種行情不一定維持。另外文件之間不一致：這題說 009816 借 0050，<code>portfolio_opt.html</code> 的 009816 卡卻寫「由大盤同門檻的統計補上」，所以那張卡建議 -25%，跟 0050 卡的 -20% 不同。<br>
-<span class="pill both">不會推翻</span>　但兩份文件要統一借哪一檔。</p></div>
-
-<div class="qa"><p class="q">Q16　盲點：過去 23 年能代表未來嗎？</p>
-<p class="a"><b>原結論：</b>（推論）靠兩個前提：股票長期報酬高於現金、深跌很少發生。<br>
-<b>反方：</b>還有第三個前提：起點的估值。過去 23 年 0050 年化約 13.9%，是台股很強的一段；起點估值高的時候，未來報酬通常比較低（推論）。Morningstar 也是因為估值偏高，才把 30 年安全提領率從 4.0% 下修到 3.7%（2025 年版）。未來報酬變低時，早投跟等跌的差距也會縮小。<br>
-<span class="pill soft">要加條件</span>　方向不變，但「每年差幾個百分點」這類數字要打折看。</p></div>
-
-<h4 id="d-s-r3">第三輪（5 題）</h4>
-
-<div class="qa"><p class="q">Q17　0050、006208、009816 選哪一檔？</p>
-<p class="a"><b>原結論：</b>0050 和 006208 長期幾乎一樣；009816 還看不出來。<br>
-<b>反方：</b>報酬分不出時，該比的是費用率、券商定期定額的最低扣款金額和手續費優惠、能不能用小孩的帳戶買，這些題目都沒比。另外「任一年報酬差八成落在 ±1.2 個百分點」不算小，單一年度差 1 個百分點以上很常見。<br>
-<span class="pill both">不會推翻</span>　補費用與執行面的比較。</p></div>
-
-<div class="qa"><p class="q">Q18　配息要再投入，還是領出來花掉？差多少？</p>
-<p class="a"><b>原結論：</b>要再投入；20 年期末多約 50%。<br>
-<b>反方：</b>「領出來花掉」等於少投資，終值差很多是定義上就會發生的事，這個比較本身沒有回答到選擇題。實際的選擇是「配息型 vs 不配息（或配息自動再投入）」：配息再投入前要先付稅和二代健保補充保費（單筆配息 2 萬元以上扣 2.11%，轉述，待驗），所以 50% 會再往下修一點。放在小孩名下時，股利所得的稅負通常較低（推論）。<br>
-<span class="pill both">不會推翻</span>　補稅與補充保費。</p></div>
-
-<div class="qa"><p class="q">Q19　定期定額扣款日選哪一天有差嗎？</p>
-<p class="a"><b>原結論：</b>沒差，最多差 0.4 個百分點。<br>
-<b>反方：</b>沒有實質反方。唯一要注意的是扣款日和發薪日的距離：扣款失敗會被收手續費或中斷，這比 0.4 個百分點重要。<br>
-<span class="pill both">不會推翻</span></p></div>
-
-<div class="qa"><p class="q">Q20　每月扣 5,000、扣滿 18 年，小孩長大時大概會有多少？</p>
-<p class="a"><b>原結論：</b>期末中位約 361 萬（246～927 萬），只有一段歷史。<br>
-<b>反方：</b>361 萬隱含年化約 12%，來自 2003～2008 起點、台股很強的一段。若未來年化 6%，18 年約 190 萬；8% 約 233 萬；10% 約 286 萬（固定年化、每月月底扣款的公式值，不是回測）。而且 361 萬是名目值，通膨 2% 時，換算成今天的購買力約 253 萬。<br>
-<span class="pill soft">要加條件</span>　規劃時不要用 361 萬，用 6～8% 的區間比較保守。</p></div>
-
-<div class="qa"><p class="q">Q21　盲點：「贏 63%」這類勝率，實際上能信到什麼程度？</p>
-<p class="a"><b>原結論：</b>範圍很寬，多數跟 50% 分不開；只有「等深跌 3 年會輸」比較確定。<br>
-<b>反方：</b>區塊重抽仍然假設過去的漲跌型態會重複出現，結構改變（例如台積電權重越來越高）不在區間裡，真實的不確定性比區間更大。反過來說，既然只有一個結論確定，報告和卡片上其他的「贏 X%」都可以改寫成「分不出」，避免讀者去比數字大小。<br>
-<span class="pill both">不會推翻</span>　支持減少數字、增加「分不出」的標示。</p></div>
-
-<h4 id="d-s-r4">第四輪（8 題）</h4>
-
-<div class="qa"><p class="q">Q22　大跌時撐不住，乾脆賣掉、等漲回來再買，會差多少？</p>
-<p class="a"><b>原結論：</b>-30% 賣、回到高點 5% 內買回，10 年中位少 17%。<br>
-<b>反方：</b>「回到高點 5% 內才買回」是最晚的買回點，結果當然差；換成其他買回規則，差距會不同（但大多仍輸，推論）。更重要的是，撐不住的人真正該比的替代方案是「事先降低股票比例」，例如股債七三或六四，這個沒有比。<br>
-<span class="pill both">不會推翻</span>　但比較對象不完整；資產配置是撐不住的人的正解，這題沒涵蓋。</p></div>
-
-<div class="qa"><p class="q">Q23　小孩上大學要用錢，最後 1～2 年要不要先慢慢換成現金？</p>
-<p class="a"><b>原結論：</b>拿報酬換確定性；最後 12 個月轉現金，中位少約 25 萬，最差從 246 萬升到 268 萬。<br>
-<b>反方：</b>報告自己寫了「最差 10% 的水準沒有變好」，代表 12 個月的保護效果有限：大跌常在前 2～3 年就已經發生。另外學費是 4 年分開付，不是 18 歲一次用完；滑降應該配合 4 年的付款時間，從較早開始，而且只轉當年要用的那部分。<br>
-<span class="pill soft">要加條件</span>　12 個月太短；要回測 3～5 年滑降、分 4 年付款的情境（只適用於要在固定時間用的錢；小孩的長期投資那頁不轉定存）。</p></div>
-
-<div class="qa"><p class="q">Q24　0050 跟大盤（加權報酬指數）比，差多少？</p>
-<p class="a"><b>原結論：</b>長期差不多，0050 每年多約 0.6 個百分點。<br>
-<b>反方：</b>報酬指數沒有費用、也不能直接買，所以這題比的不是兩個可選擇的商品。0050 多出來的部分很可能來自大型股（尤其台積電）這段表現較好，未來不保證；權重越集中，跟大盤的差距就越可能變大，正負都有。<br>
-<span class="pill both">不會推翻</span></p></div>
-
-<div class="qa"><p class="q">Q25　每月只扣 5,000，手續費會吃掉很多嗎？</p>
-<p class="a"><b>原結論：</b>幾乎沒影響，18 年差不到 1 萬。<br>
-<b>反方：</b>手續費確實小，但 ETF 的內扣費用每年都從淨值扣，18 年累積的影響通常比買進手續費大（推論，各檔費用率待查）。比較 0050 和 006208 時，應該比內扣費用而不是手續費。<br>
-<span class="pill both">不會推翻</span></p></div>
-
-<div class="qa"><p class="q">Q26　盲點：建議範例的分配是看完同一份資料才定的，會不會只是剛好適合這段歷史？</p>
-<p class="a"><b>原結論：</b>切成前後兩半，「等深跌會輸、加期限較穩」兩半都成立。<br>
-<b>反方：</b>前後兩半都是拿來訂建議範例的那份資料，所以這不是樣本外測試，只是把同一份資料切開看。真正的樣本外只有兩種：用 2026-11 之後的新資料，或用其他市場。而且後半段「全押 -10%」只贏 32%，比前半差。<br>
-<span class="pill soft">要加條件</span>　方向可信；建議範例的具體金額分配沒有證據比「立刻全投」好。</p></div>
-
-<div class="qa"><p class="q">Q27　盲點：「高點附近」的定義換掉，結論會變嗎？</p>
-<p class="a"><b>原結論：</b>-5%／-10%／-15% 結果都一樣。<br>
-<b>反方：</b>三個門檻都還算「高點附近」，只是寬窄不同。更大的問題是：現在已經是 -20% 的情境，高點附近的結論不能直接拿來用，要看 Q10 那種「起點已跌」的分析，而那邊的樣本更少。<br>
-<span class="pill both">不會推翻</span></p></div>
-
-<div class="qa"><p class="q">Q28　盲點：台股過去 20 多年表現好，會不會有倖存者偏差？</p>
-<p class="a"><b>原結論：</b>（推論）會；但影響的是「要不要投」，不太影響「早投還是等跌」。<br>
-<b>反方：</b>「不太影響早投還是等跌」這句也沒驗證。在長期停滯的市場（例如日本 1990 年以後），起點常落在泡沫附近，立刻全投會一直套著；有期限的分批反而可能比較好。這會影響早投對等跌的比較，不只影響要不要投。<br>
-<span class="pill soft">要加條件</span>　「早投較好」只在長期上漲的市場驗證過。</p></div>
-
-<div class="qa"><p class="q">Q29　盲點：這一波（2026-10 開始）還沒結束，它的結果不在任何統計裡，代表什麼？</p>
-<p class="a"><b>原結論：</b>這一波不會改變方法，只會在之後的重跑裡慢慢反映。<br>
-<b>反方：</b>方法不變是對的，但人做決定剛好就在這一波裡。回測沒辦法回答「這次跟以前像不像」，例如現在的利率、估值、權重集中度都跟 2008 不同（推論）。這題只能誠實寫「不知道」，不能用歷史中位數去猜這一波。<br>
-<span class="pill both">不會推翻</span></p></div>
-
-<h4 id="d-s-r5">第五輪（5 題）</h4>
-
-<div class="qa"><p class="q">Q30　漲多了（一年漲超過 30%）要不要先賣一部分，等跌回來再買？</p>
-<p class="a"><b>原結論：</b>平均沒好處，最差少約 23%。<br>
-<b>反方：</b>回測的是擇時版的停利。研究支持的「賣漲」是再平衡：固定股債比例，每年或偏離時調回來，不必等跌回來才買。只持有 0050 一個資產時沒有東西可以再平衡，所以這題的答案只適用於單一資產。<br>
-<span class="pill both">不會推翻</span>　擇時停利沒好處；再平衡是另一題，沒比。</p></div>
-
-<div class="qa"><p class="q">Q31　買在高點，最久要被套多久才回本？</p>
-<p class="a"><b>原結論：</b>0050 最久 3.2 年，大盤最久 7.4 年。<br>
-<b>反方：</b>這是含息、名目的回本時間；扣掉通膨後的實質回本更久。0050 沒經歷 2000 年泡沫，所以 3.2 年是「這段歷史裡最久」，不是上限。日經指數從 1989 年高點到 2024 年才回到原價（價格指數，轉述）；含息會短一些，但仍是十幾年以上。<br>
-<span class="pill soft">要加條件</span>　「最久 3.2 年」不能當成最壞情況。</p></div>
-
-<div class="qa"><p class="q">Q32　每月扣款要不要每年跟著加薪調高？</p>
-<p class="a"><b>原結論：</b>有餘裕就調高，這是多存不是多賺。<br>
-<b>反方：</b>沒有實質反方。要注意的是調高的時間點常常跟房貸、學費增加同時發生，現金流排序見 25～65 歲那份。<br>
-<span class="pill both">不會推翻</span></p></div>
-
-<div class="qa"><p class="q">Q33　盲點：結論會不會被少數極端的期間撐起來？</p>
-<p class="a"><b>原結論：</b>拿掉最好、最差各 5% 後結論一樣。<br>
-<b>反方：</b>期間互相重疊，「最好 5%」可能只是同一波裡相鄰的幾十個起點，沒有真的拿掉一整段經驗。更嚴格的檢查是一次拿掉一整個波段，例如 Q11 拿掉 2008，然後每個波段輪流拿掉一次。<br>
-<span class="pill both">不會推翻</span>　補「輪流拿掉一整個波段」。</p></div>
-
-<div class="qa"><p class="q">Q34　盲點：價格和配息都只來自 FinMind 一個來源，資料錯了會不會沒發現？</p>
-<p class="a"><b>原結論：</b>有部分防護，不是完整的第二來源核對。<br>
-<b>反方：</b>大盤含息其實有官方第二來源：台灣指數公司的發行量加權股價報酬指數（2003 年起），可以逐日比對 FinMind 的大盤含息序列。0050 可以用元大投信公告的淨值和配息紀錄核對。<br>
-<span class="pill both">不會推翻</span>　有現成的第二來源可以用。</p></div>
-
-<h4 id="d-s-todo">待回測清單（之後在本機 portfolio_study 跑）</h4>
-<div class="tw"><table>
-  <thead><tr><th style="width:6%">#</th><th style="width:34%">要算什麼</th><th style="width:16%">對應題目</th><th>為什麼</th></tr></thead>
-  <tbody>
-  <tr><td>1</td><td>階梯加碼改用成對比較：同樣總金額、沒投的錢算現金 1%、比同一天終值</td><td>Q13、Q1</td><td>唯一可能推翻原結論的題目</td></tr>
-  <tr><td>2</td><td>現金利率改用歷史實際定存利率序列</td><td>Q4</td><td>固定 1% 會高估 2000～2002 的等待成本</td></tr>
-  <tr><td>3</td><td>重抽區間用 1% 重算，並補「差距最差 10%」</td><td>Q3、Q21</td><td>現在的 44～60% 是 2% 時算的</td></tr>
-  <tr><td>4</td><td>輪流拿掉一整個波段</td><td>Q11、Q33</td><td>重疊期間下，拿掉 5% 不等於拿掉一段經驗</td></tr>
-  <tr><td>5</td><td>大盤含息對台灣指數公司報酬指數逐日比對</td><td>Q34</td><td>現成的第二來源</td></tr>
-  <tr><td>6</td><td>固定時間要用的錢：3～5 年滑降、分 4 年付款</td><td>Q23、Q20</td><td>12 個月滑降保護不到最差 10%</td></tr>
-  <tr><td>7</td><td>多市場（至少日本、美國）重算等跌 vs 早投</td><td>Q9、Q14、Q28</td><td>台股只有 2 次大熊市，資料來源待查</td></tr>
-  </tbody>
-</table></div>
-<p class="note">外部數字出處：台灣銀行牌告利率（rate.bot.com.tw，搜尋結果引述 2026-11-10 掛牌）；Morningstar「What's a Safe Retirement Spending Rate for 2025?」（3.7%）。二代健保 2.11%、日經回本年份為轉述，未核對原文。</p>
-
-</details>
-
 </section>
+
+<section>
+<h2><span class="n">2</span>只在特定情況成立的 8 個</h2>
+<div class="grid">
+<div class="card"><h3>沒投的錢算 1% 利息</h3><p>現在定存其實約 1.7%，以前更高；等待的代價可能算得太大一點。</p></div>
+<div class="card"><h3>跌兩成後投，3 年沒虧過</h3><p>大多來自 2008 年同一次，不能當成不會虧。</p></div>
+<div class="card"><h3>過去 20 多年台股很強</h3><p>以後每年賺的可能少一些。</p></div>
+<div class="card"><h3>存 18 年約 361 萬</h3><p>只是一段好行情；規劃時用保守一點的數字。</p></div>
+<div class="card"><h3>要用錢前 1 年才轉定存</h3><p>如果錢要在固定時間用，前 1 年才轉太晚，碰到大跌救不回來。</p></div>
+<div class="card"><h3>建議的分批比例</h3><p>是看完資料才訂的，沒有證據比一次投好。</p></div>
+<div class="card"><h3>早點投比較好</h3><p>只在長期會漲的市場驗證過。</p></div>
+<div class="card"><h3>最久 3 年多就回本</h3><p>只是這段歷史最久，不是最壞的情況。</p></div>
 </div>
+</section>
 
+</main>
 <footer><div class="wrap">
-  <span>研究問答的另一面：哪些結論要小心</span>
-  <span>2026-11-28 · Claude 協助整理 · 反方為推論，未重跑回測</span>
+<p>這裡是整理給家人看的一般觀念，不是投資建議；買什麼、買多少，請自己決定。</p>
+<p>數字以 2026-11 為準；ETF 配息月份與金額以各投信公告為準。</p>
 </div></footer>
-
-<div id="top" title="回到最上面">↑</div>
-<script>
-/* 複製鈕：data-sel 複製指定元素文字；data-pre 複製同一個 .codebox 裡的 pre */
-document.addEventListener("click", ev => {
-  const b = ev.target.closest("button.cp"); if (!b) return;
-  let t = "";
-  if (b.dataset.sel) t = document.querySelector(b.dataset.sel).textContent;
-  else if (b.dataset.pre) t = b.closest(".codebox").querySelector("pre").innerText;
-  if (!t) return;
-  const done = () => { b.textContent="已複製"; b.classList.add("done");
-                       setTimeout(()=>{b.textContent="複製";b.classList.remove("done");},1400); };
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
-  function fb(){
-    const ta=document.createElement("textarea");
-    ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
-    document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); done(); }catch(_){ b.textContent="請手動複製"; }
-    document.body.removeChild(ta);
-  }
-});
-/* 導覽高亮 + 回到頂端 */
-const navLinks = [...document.querySelectorAll("nav a")];
-const targets  = navLinks.map(a => document.getElementById(a.dataset.s)).filter(Boolean);
-const topBtn   = document.getElementById("top");
-function onScroll(){
-  const y = window.scrollY + 90;
-  let cur = null;
-  for (const t of targets) if (t.offsetTop <= y) cur = t.id;
-  navLinks.forEach(a => a.classList.toggle("on", a.dataset.s === cur));
-  topBtn.style.display = window.scrollY > 700 ? "flex" : "none";
-}
-window.addEventListener("scroll", onScroll, {passive:true});
-onScroll();
-topBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
-</script>
 </body>
 </html>

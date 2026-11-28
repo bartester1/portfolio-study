@@ -3,383 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>0～18 歲投資</title>
+<title>幫小孩存一筆長期的錢</title>
 <style>
-/* ═══════════════════════════════════════════════════════════════
-   Ops Doc 樣式 · 抽自 CpWebServices/api.html 與 RetestProbeMap_SPEC.html
-   單一 HTML、零外部依賴（不載字型、不載 CDN）、可直接列印成 PDF
-   ═══════════════════════════════════════════════════════════════ */
-:root{
-  --bg:#ffffff; --alt:#f7f9fb;
-  --fg:#16191d; --muted:#5f6b7a; --faint:#8b95a3;
-  --line:#e3e8ee; --line2:#cfd7e0;
-  --pri:#0b6bcb; --pri-d:#075099; --pri-bg:#eef5fd; --pri-line:#bcd8f5;
-  --warn:#8a5a00; --warn-bg:#fff8e8; --warn-line:#f2d08a;
-  --ok:#146c43; --ok-bg:#eefaf3; --ok-line:#b7e2c9;
-  --bad:#b42318; --bad-bg:#fef3f2; --bad-line:#f4c4c0;
-  --code:#f2f5f8; --paper:#f5f5f5;
-  --r:10px;
-  --sh:0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
-  --sh2:0 4px 12px rgba(16,24,40,.09);
-}
+:root{--bg:#f6f5f1;--card:#ffffff;--fg:#1d2320;--muted:#5d6762;--line:#e4e2da;
+--pri:#1f7a5c;--pri-d:#155c45;--pri-bg:#e7f3ee;--warn:#9a5b00;--warn-bg:#fff6e5;--warn-line:#f1d29a;
+--bad:#b3261e;--bad-bg:#fdecea;--c1:#2f6fb3;--c1-bg:#e8f0fa;--c2:#1f7a5c;--c2-bg:#e7f3ee;--c3:#b4572b;--c3-bg:#fbeee6;
+--sh:0 1px 2px rgba(20,30,25,.05),0 4px 14px rgba(20,30,25,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2220;--fg:#e9ece9;--muted:#a3ada7;--line:#2e3532;
+--pri:#5cc59d;--pri-d:#7fd6b3;--pri-bg:#1d3029;--warn:#f0b75a;--warn-bg:#2d2618;--warn-line:#5a4a26;--bad:#ff8a80;--bad-bg:#3a2220;
+--c1:#7fb0e6;--c1-bg:#1c2a3a;--c2:#5cc59d;--c2-bg:#1d3029;--c3:#eb9a72;--c3-bg:#3a261d;--sh:none}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:74px}
-body{margin:0;background:var(--bg);color:var(--fg);
-     font:16px/1.8 "Segoe UI","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
-     -webkit-font-smoothing:antialiased}
-.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
-code,pre{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace}
-code{font-size:13.5px;background:var(--code);padding:2px 6px;border-radius:4px;
-     border:1px solid rgba(0,0,0,.04);white-space:nowrap}
-pre{background:var(--code);border:1px solid var(--line);border-radius:var(--r);
-    padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.7;margin:0}
-pre code{background:none;border:0;padding:0;white-space:pre}
-pre b{color:var(--pri-d)}
-pre .cm{color:var(--muted)}
-a{color:var(--pri);text-underline-offset:2px}
-strong,b{font-weight:600}
-
-/* ── 頁首 ───────────────────────────── */
-.hero{background:linear-gradient(180deg,var(--pri-bg),var(--bg));border-bottom:1px solid var(--line)}
-.hero .wrap{padding-top:52px;padding-bottom:36px}
-.hero .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:1.4px;color:var(--pri);
-               background:#fff;border:1px solid var(--pri-line);display:inline-block;
-               padding:4px 11px;border-radius:20px}
-.hero h1{font-size:34px;line-height:1.3;margin:14px 0 10px;letter-spacing:-.4px}
-.hero p.lead{font-size:17.5px;color:var(--muted);margin:0;max-width:900px}
-.entry{margin-top:26px;background:#fff;border:1px solid var(--line2);border-left:4px solid var(--pri);
-       border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh)}
-.entry .lbl{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--pri);margin-bottom:7px}
-.entry .cnt{font-size:13.5px;color:var(--muted);margin-top:11px}
-.entry .cnt code{font-size:12.5px;white-space:normal}
-.jump{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
-.jump a{flex:1 1 260px;display:block;text-decoration:none;color:inherit;background:#fff;
-        border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px;
-        box-shadow:var(--sh);transition:.16s}
-.jump a:hover{border-color:var(--pri);box-shadow:var(--sh2);transform:translateY(-2px)}
-.jump .ic{font-size:26px;line-height:1}
-.jump b{display:block;font-size:17px;margin:8px 0 3px;color:var(--pri)}
-.jump span{font-size:14.5px;color:var(--muted);line-height:1.65;display:block}
-
-/* ── 固定導覽 ───────────────────────── */
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
-    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;align-items:center;height:54px;overflow-x:auto}
-nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:7px 12px;
-      border-radius:7px;white-space:nowrap;transition:.13s}
-nav a:hover{background:var(--alt);color:var(--fg)}
-nav a.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
-nav .sep{width:1px;height:22px;background:var(--line2);margin:0 8px;flex:none}
-
-/* ── 區段 ───────────────────────────── */
-.part{border-top:1px solid var(--line);background:var(--alt)}
-.part .wrap{padding:34px 26px}
-.part .tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:1.4px;
-           color:var(--pri);background:var(--pri-bg);border:1px solid var(--pri-line);
-           padding:4px 11px;border-radius:20px}
-.part h2{font-size:27px;margin:14px 0 6px;letter-spacing:-.3px}
-.part p{margin:0;color:var(--muted);font-size:16px;max-width:900px}
-section{padding:8px 0 4px}
-h3{font-size:21px;margin:44px 0 12px;padding-bottom:9px;border-bottom:2px solid var(--line);
-   scroll-margin-top:74px}
-h3 .num{color:var(--faint);font-weight:400;margin-right:10px;font-size:18px}
-h4{font-size:17px;margin:30px 0 10px;color:var(--pri-d)}
-p{margin:12px 0}
-p.intro{color:var(--muted);font-size:15.5px;max-width:940px}
-
-/* ── 步驟 ───────────────────────────── */
-.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
-.steps li{counter-increment:s;position:relative;padding:11px 0 11px 50px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:13px;width:32px;height:32px;
-  border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;
-  justify-content:center;font-weight:600;font-size:15px;box-shadow:var(--sh)}
-
-/* ── 圖 ─────────────────────────────── */
-.fig{margin:18px 0 34px}
-.figcap{font-size:17.5px;font-weight:600;margin:0 0 5px;display:flex;gap:11px;align-items:baseline;flex-wrap:wrap}
-.figcap .n{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--pri);
-           background:var(--pri-bg);border:1px solid var(--pri-line);padding:3px 10px;border-radius:20px}
-.plate{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
-       box-shadow:var(--sh);overflow-x:auto}
-.plate svg{width:100%;min-width:1040px;display:block}
-
-/* ── 提示框 ─────────────────────────── */
-.box{border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:18px 0;
-     background:#fff;box-shadow:var(--sh)}
-.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
-.box.warn{border-color:var(--warn-line);background:var(--warn-bg);box-shadow:none}
-.box.ok{border-color:var(--ok-line);background:var(--ok-bg);box-shadow:none}
-.box.plain{background:var(--alt);box-shadow:none}
-.box h4{margin-top:0}
-.box.warn h4{color:var(--warn)}
-.box.ok h4{color:var(--ok)}
-
-/* ── 表格 ───────────────────────────── */
-.tw{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:var(--r);
-    box-shadow:var(--sh);background:#fff}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-th{background:var(--alt);font-weight:600;white-space:nowrap;font-size:14px;color:var(--muted);
-   letter-spacing:.2px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.8 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:4px;align-items:center;height:58px;overflow-x:auto;scrollbar-width:none}
+header.top .brand{font-weight:700;color:var(--fg);text-decoration:none;margin-right:10px;white-space:nowrap}
+header.top a.nav{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap;font-size:16px}
+header.top a.nav.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
+.hero{padding:44px 0 18px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--pri);background:var(--pri-bg);padding:4px 12px;border-radius:999px}
+h1{font-size:38px;line-height:1.3;margin:14px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:21px;margin:0}
+.key{margin:22px 0 8px;background:var(--pri);color:#fff;border-radius:var(--r);padding:22px 24px;font-size:23px;line-height:1.65;box-shadow:var(--sh)}
+.key b{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (prefers-color-scheme:dark){.key{background:var(--pri-bg);color:var(--fg)}.key b{color:var(--pri-d)}}
+section{margin:42px 0}
+h2{font-size:27px;margin:0 0 14px;display:flex;align-items:center;gap:12px;line-height:1.35}
+h2 .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid .card h3{margin:0 0 8px;font-size:21px}
+.grid .card p{margin:0;color:var(--muted);font-size:18.5px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.t-good{background:var(--pri-bg);color:var(--pri-d)}.t-warn{background:var(--warn-bg);color:var(--warn)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:14px 18px 14px 66px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--pri-bg);color:var(--pri-d);font-weight:700;display:flex;align-items:center;justify-content:center}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{position:relative;padding:8px 0 8px 34px}
+.ticks li::before{content:"✓";position:absolute;left:4px;top:8px;color:var(--pri);font-weight:700}
+.ticks.no li::before{content:"✕";color:var(--bad)}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r);padding:18px 22px}
+.warn h3{margin:0 0 6px;color:var(--warn);font-size:19px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (max-width:560px){.months{grid-template-columns:repeat(3,1fr)}}
+.m{border-radius:12px;padding:10px 6px;text-align:center;font-weight:700;line-height:1.35}
+.m small{display:block;font-weight:600;font-size:15px;opacity:.85}
+.e1{background:var(--c1-bg);color:var(--c1)}.e2{background:var(--c2-bg);color:var(--c2)}.e3{background:var(--c3-bg);color:var(--c3)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:16px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.legend .e1,.legend .e2,.legend .e3{background:none}
+table{width:100%;border-collapse:collapse;font-size:19px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:16px;color:var(--muted);font-weight:600}
 tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#fbfcfd}
-td.nw{white-space:nowrap}
-td.k{font-weight:600;white-space:nowrap}
-.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.3px;padding:2px 9px;
-      border-radius:20px;white-space:nowrap}
-.pill.a{color:var(--pri-d);background:var(--pri-bg);border:1px solid var(--pri-line)}
-.pill.b{color:#7a3ea8;background:#f5eefd;border:1px solid #ddc6f2}
-.pill.both{color:var(--muted);background:var(--alt);border:1px solid var(--line2)}
-.pill.soft{color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line)}
-.pill.stop{color:var(--bad);background:var(--bad-bg);border:1px solid var(--bad-line)}
-.req{color:var(--bad);font-weight:600;font-size:13px}
-.opt{color:var(--faint);font-size:13px}
-
-/* ── 程式碼區塊 + 複製 ──────────────── */
-.codebox{position:relative;margin:14px 0 20px}
-.codebox>.hd{display:flex;align-items:center;gap:10px;background:var(--alt);
-   border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;padding:8px 14px;
-   font-size:13.5px;color:var(--muted)}
-.codebox>.hd b{color:var(--fg);font-size:14px}
-.codebox>.hd .sp{flex:1}
-.codebox pre{border-radius:0 0 var(--r) var(--r)}
-button.cp{border:1px solid var(--line2);background:#fff;border-radius:7px;cursor:pointer;
-          padding:4px 13px;font:inherit;font-size:13px;white-space:nowrap;transition:.13s;color:var(--muted)}
-button.cp:hover{background:var(--pri-bg);border-color:var(--pri);color:var(--pri-d)}
-button.cp.done{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
-.urlrow{display:flex;gap:9px;align-items:stretch}
-.urlrow code{flex:1;background:var(--code);border:1px solid var(--line);border-radius:7px;
-             padding:9px 11px;overflow-x:auto;display:block;font-size:13px;white-space:nowrap;
-             font-weight:600;color:var(--fg)}
-.note{font-size:13.8px;color:var(--muted);margin:13px 0 0;line-height:1.75}
-.note b{color:var(--warn)}
-
-/* ── 卡片 ───────────────────────────── */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:18px 0 6px}
-.card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:#fff;
-      box-shadow:var(--sh);transition:.16s}
-.card:hover{border-color:var(--pri-line);box-shadow:var(--sh2)}
-.card h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding-bottom:11px;
-         border-bottom:1px solid var(--line);font-size:16.5px;color:var(--fg)}
-.card h4 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.dot.ok{background:var(--ok)}.dot.pri{background:var(--pri)}.dot.warn{background:#d99400}
-.card ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.75}
-.card li{margin:7px 0}
-.card li code{font-size:12.5px}
-/* 問題導向卡片（PART 1 給查資料的人） */
-.qcard .q{font-weight:600;font-size:16.5px;margin:0 0 7px;line-height:1.55}
-.qcard .d{color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.72}
-.qcard .go{display:inline-block;background:var(--pri);color:#fff;text-decoration:none;
-           padding:8px 17px;border-radius:7px;font-size:14.5px;font-weight:500}
-.qcard .go:hover{background:var(--pri-d)}
-
-/* ── 端點區塊（API 文件用） ─────────── */
-.ep{border:1px solid var(--line);border-radius:var(--r);margin:16px 0;overflow:hidden;
-    background:#fff;box-shadow:var(--sh);scroll-margin-top:74px}
-.ep>header{background:var(--alt);padding:12px 18px;border-bottom:1px solid var(--line);
-           display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-.ep>header b{font-size:15.5px;font-family:"Cascadia Mono",Consolas,monospace;color:var(--pri-d)}
-.ep>header span{color:var(--muted);font-size:14px}
-.ep .body{padding:14px 18px 18px}
-.ep .tw{margin:0 0 14px;box-shadow:none}
-
-/* ── 問答 ───────────────────────────── */
-.qa{border-bottom:1px solid var(--line);padding:18px 0}
-.qa:last-child{border-bottom:0}
-.qa .q{font-weight:600;margin:0 0 6px;font-size:16.5px}
-.qa .a{margin:0;color:#2c333c}
-
-ul.tight{margin:12px 0;padding-left:22px;color:var(--muted)}
-ul.tight li{margin:7px 0}
-ul.tight b{color:var(--fg)}
-footer{border-top:1px solid var(--line);margin-top:60px;background:var(--alt)}
-footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
-             justify-content:space-between;gap:12px;flex-wrap:wrap}
-#top{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;
-     background:#fff;border:1px solid var(--line2);box-shadow:var(--sh2);cursor:pointer;
-     display:none;align-items:center;justify-content:center;font-size:19px;color:var(--muted)}
-#top:hover{color:var(--pri);border-color:var(--pri)}
-
-/* ── SVG 內文字（diagram-design 產的圖，字型改系統字） ── */
-.t-name { font: 600 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #2d3142; }
-.t-sub  { font: 400 9px 'Cascadia Mono',Consolas,monospace; fill: #4f5d75; }
-.t-subc { font: 400 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
-.t-tag  { font: 400 7px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.08em; }
-.t-lbl  { font: 400 8px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.06em; fill: #7a8399; }
-.t-lblc { font: 400 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #7a8399; }
-.t-zonec{ font: 500 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
-.t-leg  { font: 400 9px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
-.t-legh { font: 500 8px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.14em; fill: #4f5d75; }
-.t-field{ font: 400 9px 'Cascadia Mono',Consolas,monospace; fill: #4f5d75; }
-
-@media (max-width:820px){
-  .cards{grid-template-columns:1fr}
-  .hero h1{font-size:27px}.part h2{font-size:22px}
-}
-@media print{
-  nav,#top,.jump,button.cp{display:none}
-  body{font-size:10.5pt}
-  .card,.box,.tw,.fig,.codebox,.ep{box-shadow:none;break-inside:avoid}
-  .plate svg{min-width:0}
-  .hero{background:none}
-}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.tbl.num td{white-space:nowrap}@media (max-width:560px){th,td{padding:10px 8px}}
+.big{font-size:28px;font-weight:800;color:var(--pri-d)}
+.note{font-size:17px;color:var(--muted);margin:10px 0 0}
+.pagecards{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}@media (max-width:640px){.pagecards{grid-template-columns:1fr}header.top .brand{display:none}}
+a.pc{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+a.pc:hover,a.pc:focus-visible{transform:translateY(-2px);border-color:var(--pri);outline:none}
+a.pc .ic{font-size:34px;line-height:1}
+a.pc h3{margin:10px 0 6px;font-size:23px}
+a.pc p{margin:0;color:var(--muted);font-size:18.5px}
+a.pc .go{display:inline-block;margin-top:12px;color:var(--pri);font-weight:700;font-size:16px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:17px}
+footer p{margin:6px 0}
+@media (max-width:560px){body{font-size:19px}h1{font-size:31px}h2{font-size:24px}.key{font-size:21px;padding:18px}}
 </style>
-<style>@media (max-width:820px){td.k{white-space:normal;min-width:6.5em}table{min-width:560px}}</style>
-<style>details.more{border:1px solid var(--line);border-radius:var(--r);padding:2px 20px;margin:14px 0 8px;background:var(--alt)}details.more>summary{cursor:pointer;font-weight:600;color:var(--pri-d);padding:12px 0}details.more[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px}details.more .tw{background:#fff}.tw.plain table{min-width:0}</style>
 </head>
 <body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">閒錢投資研究</a><a class="nav" href="index.html">首頁</a><a class="nav" href="life_65plus.html">退休族</a><a class="nav" href="life_25_65.html">上班族</a><a class="nav on" href="life_0_18.html">幫小孩存</a><a class="nav" href="basics.html">閒錢怎麼投</a><a class="nav" href="qa_counterview.html">要小心的說法</a></div></header>
+<main class="wrap">
+<div class="hero"><span class="kicker">幫小孩存 · 0～18 歲</span><h1>幫小孩存一筆長期的錢</h1><p class="lead">從出生起每月扣 5,000，現在小孩 5 歲。這筆是小孩自己的長期投資，不是學費（學費父母另外負擔）。</p></div>
+<div class="key">每月照扣、<b>跌了也照扣</b>、股息自動再買回去。這筆不是學費，<b>不用在 18 歲前轉定存</b>，放越久越好。</div>
 
-<div class="hero">
-  <div class="wrap">
-    <span class="eyebrow">PORTFOLIO STUDY · 人生階段 1／3 · 2026-11-28</span>
-    <h1>小孩 5 歲、每月存 5,000：幫小孩長期投資</h1>
-    <p class="lead">從出生起每個月扣 5,000，現在小孩 5 歲。這筆是<b>小孩自己的長期投資</b>，不是學費（學費父母另外負擔），18 歲也不是終點：讀大學、研究所、當兵這幾年錢繼續放著，等小孩自己開始工作，再接著他自己的投資。上面只講怎麼做；數字和出處收在最下面。</p>
-  </div>
-</div>
-
-<nav>
-  <div class="wrap">
-    <a href="#s-one" data-s="s-one">一句話</a>
-    <a href="#s-amount" data-s="s-amount">能存多少</a>
-    <a href="#s-after" data-s="s-after">18 歲之後</a>
-    <a href="#s-do" data-s="s-do">要做的事</a>
-    <a href="#s-dont" data-s="s-dont">不要做的事</a>
-    <a href="#s-late" data-s="s-late">晚開始怎麼辦</a>
-    <span class="sep"></span>
-    <a href="#s-detail" data-s="s-detail">細節</a>
-  </div>
-</nav>
-
-<div class="wrap">
 <section>
-<h3 id="s-one"><span class="num">1</span>一句話</h3>
-<div class="box ok"><p style="font-size:18px">每個月照扣、<b>跌了也照扣</b>、股息自動再買回去；這筆錢不是要拿來繳學費，所以<b>不用在 18 歲前轉定存</b>，放越久越好。</p></div>
-
-<h3 id="s-amount"><span class="num">2</span>大概能存多少</h3>
-<div class="tw plain"><table>
-  <thead><tr><th style="width:34%">情況</th><th style="width:22%">18 歲</th><th style="width:22%">25 歲</th><th>30 歲</th></tr></thead>
-  <tbody>
-  <tr><td class="k">總共放進去的錢</td><td>108 萬</td><td>108 萬</td><td>108 萬</td></tr>
-  <tr><td class="k">每年平均賺 6%</td><td>約 191 萬</td><td>約 286 萬</td><td>約 383 萬</td></tr>
-  <tr><td class="k">每年平均賺 8%</td><td>約 233 萬</td><td>約 399 萬</td><td>約 586 萬</td></tr>
-  </tbody>
-</table></div>
-<p>25 歲、30 歲是 18 歲以後<b>不再扣款</b>、錢繼續放著的估計，<b>不是保證</b>。錢放越久越多，這就是不要太早拿出來用的原因。</p>
-
-<h3 id="s-after"><span class="num">3</span>18 歲之後：一路接到自己工作</h3>
-<div class="tw plain"><table>
-  <thead><tr><th style="width:24%">年紀</th><th style="width:40%">這筆錢怎麼辦</th><th>誰在存</th></tr></thead>
-  <tbody>
-  <tr><td class="k">0～18 歲</td><td>每月扣 5,000，股息再買回去</td><td>父母</td></tr>
-  <tr><td class="k">18～25 歲左右</td><td>讀大學、研究所、當兵；<b>不再扣，但也不要動</b>，讓它繼續滾</td><td>沒人存，錢自己長</td></tr>
-  <tr><td class="k">開始工作以後</td><td>小孩自己每月扣，接著看「<a href="life_25_65.html">上班族才開始投資</a>」那頁；<b>小時候這筆照樣不要動</b></td><td>小孩自己</td></tr>
-  </tbody>
-</table></div>
-<p>小時候這筆放到 65 歲會變多少、加上自己工作後存的會有多少，寫在上班族那頁的「小時候已經有一筆的話」。</p>
-
-<h3 id="s-do"><span class="num">4</span>現在要做的事</h3>
-<ol class="steps">
-<li>每月 6 號扣 5,000，買一檔大盤型的 ETF（0050 或 006208）。</li>
-<li>股息設定<b>自動再買回去</b>，不要領出來花。</li>
-<li>股市大跌<b>照扣、不要停</b>；這筆錢要放十幾年以上，跌了有時間漲回來。</li>
-<li>加薪或手頭寬裕時，每年把扣款調高一點。</li>
-<li>先決定放<b>父母名下還是小孩名下</b>（差別在最下面的細節），18 歲後怎麼交給小孩也先想好。</li>
-</ol>
-
-<h3 id="s-dont"><span class="num">5</span>不要做的事</h3>
-<ul class="tight">
-<li>拿這筆錢繳學費、補習費：學費是父母另外負擔的，這筆讓它一直滾。</li>
-<li>買儲蓄險當投資：錢被綁住，報酬通常不高。</li>
-<li>買個股、買槓桿 ETF：一家公司出事，錢就少一大塊。</li>
-<li>大跌就停扣或賣掉：會錯過後面的反彈。</li>
-</ul>
-
-<h3 id="s-late"><span class="num">6</span>如果晚一點才開始</h3>
-<p>因為這筆錢不會在 18 歲用掉，晚開始也一樣可以放股票 ETF，只是能滾的時間比較短、存到的錢比較少。<b>越早開始越好，但晚開始也不用改成放定存。</b></p>
-
-<h3 id="s-detail"><span class="num">7</span>細節（數字與出處）</h3>
-<details class="more"><summary>點這裡展開</summary>
-<h4 id="d-calc">數字怎麼算的</h4>
-<ul class="tight">
-<li>每月 5,000、月底扣款、固定年化 4%／6%／8%／10% 的公式值，<b>不是回測</b>。18 歲時：157／191／233／286 萬；現在 5 歲（已扣 60 個月、本金 30 萬）：約 33／35／37／38 萬，實際以帳戶為準。</li>
-<li>「放到 25／30 歲」是 18 歲的金額不再加錢、照同樣年化繼續滾 7／12 年。</li>
-<li>本機回測：0050 定期定額 6 年以上的期間都賺，年化中位 9～13%（白話圖解卡 6）；每月 5,000、扣 18 年的期末中位約 361 萬（完整研究 Q20），但起點只有 2003～2008、只有一段強勢歷史，所以這頁用 6～8% 估計。</li>
-<li>已扣的 5 年碰過 2022 年（0050 距含息高點最深約 -34%）和這一波（2026-11 最深 -27.5%）；照扣不停就是研究支持的做法（完整研究 Q5、Q29）。</li>
-<li>大跌：0050 買在最高點，這段歷史最久 3.2 年回本（完整研究 Q31），那不是上限；這筆錢放十幾年以上，時間比較夠。</li>
-</ul>
-<h4 id="d-s-tool">台灣的制度與工具</h4>
-<div class="tw"><table>
-  <thead><tr><th style="width:22%">工具</th><th style="width:44%">內容</th><th style="width:14%">狀態</th><th>跟投資的關係</th></tr></thead>
-  <tbody>
-  <tr><td class="k">贈與稅免稅額</td><td>每位贈與人每年 244 萬（2026）；父母各自算，合計 488 萬。2027 年可能依物價調到約 272～273 萬，以財政部年底公告為準</td><td><span class="pill a">搜尋摘要</span></td><td>每月 5,000 一年 6 萬，遠低於免稅額；一次大額轉給小孩時才需要注意</td></tr>
-  <tr><td class="k">兒童未來教育與發展帳戶</td><td>限低收、中低收入戶等兒少；家長每月存 500／1,000／1,250 元，政府 1:1 相對提撥，每年最高 1.5 萬；18 歲後用於升學、職訓、就業、創業</td><td><span class="pill a">搜尋摘要</span></td><td>符合資格的話，相對提撥等於報酬率 100%，比任何投資都好，優先存滿</td></tr>
-  <tr><td class="k">0～18 歲成長津貼</td><td>行政院規劃每月 5,000，6～18 歲其中 2,500 存入 TISA 兒少專戶、18 歲才能動用；預定 2027 年實施，立法院另通過不同版本的條例</td><td><span class="pill soft">未定案</span></td><td>若實施，專戶能買什麼商品、能不能自己選，決定它算「現金」還是「投資」；辦法公布前不要算進規劃</td></tr>
-  <tr><td class="k">未成年證券戶</td><td>由法定代理人（父母）同意開戶、代為下單（轉述，各券商規定不同）</td><td><span class="pill soft">待驗</span></td><td>要放小孩名下時才需要</td></tr>
-  </tbody>
-</table></div>
-
-<h4 id="d-s-name">放在誰的名下</h4>
-<div class="tw"><table>
-  <thead><tr><th style="width:18%">做法</th><th style="width:30%">好處</th><th style="width:30%">代價</th><th>適合</th></tr></thead>
-  <tbody>
-  <tr><td class="k">父母名下</td><td>完全掌控；小孩 18 歲後要不要給、給多少由父母決定</td><td>配息算父母的所得，稅率可能較高；之後要轉給小孩時要算贈與</td><td>還不確定小孩成年後的狀況</td></tr>
-  <tr><td class="k">小孩名下</td><td>配息算小孩的所得，通常稅負較低（推論）；資產跟父母的債務分開</td><td>18 歲成年後錢在法律上屬於小孩，父母不能再管；每年匯入要留意贈與</td><td>確定要給小孩、而且金額不大</td></tr>
-  </tbody>
-</table></div>
-<p class="note">稅負高低要看家庭的所得級距，這裡沒有試算。股利所得的課稅方式與二代健保補充保費（單筆 2 萬元以上扣 2.11%）都是轉述，待驗。</p>
-
-<h4 id="d-lim">限制</h4>
-<ul class="tight">
-<li>本機的 18 年數字只有 2003～2008 起點，等於一段歷史；年化約 12% 是台股很強的一段。</li>
-<li>只看台股；單一市場、權重集中在少數大型股的風險沒有處理。</li>
-<li>18 歲後要怎麼交給小孩（一次給、分次給、繼續由父母管）這頁沒有討論，牽涉贈與與控制權，見上面「放在誰的名下」。</li>
-<li>政策類（成長津貼、兒少帳戶、TISA）會變動，以主管機關公告為準。</li>
-</ul>
-<p class="note">外部出處：贈與稅免稅額、兒少帳戶、成長津貼都來自 2026-11-28 的網路搜尋結果（新聞與政府網站摘要），沒有逐份打開原文核對。</p>
-</details>
-
+<h2><span class="n">1</span>大概能存多少</h2>
+<div class="tbl num"><table>
+<thead><tr><th style="width:34%">每年平均賺</th><th>18 歲</th><th>25 歲</th><th>30 歲</th></tr></thead>
+<tbody>
+<tr><td><b>放進去</b></td><td>108 萬</td><td>108 萬</td><td>108 萬</td></tr>
+<tr><td><b>6%</b></td><td>191 萬</td><td>286 萬</td><td>383 萬</td></tr>
+<tr><td><b>8%</b></td><td>233 萬</td><td>399 萬</td><td>586 萬</td></tr>
+</tbody></table></div>
+<p class="note">25 歲、30 歲是 18 歲以後不再扣款、錢繼續放著的估計，不是保證。放越久越多，所以不要太早拿出來用。</p>
 </section>
+
+<section>
+<h2><span class="n">2</span>一路接到他自己工作</h2>
+<div class="grid">
+<div class="card"><span class="tag t-good">0～18 歲</span><h3>父母每月扣</h3><p>每月 5,000，股息再買回去。</p></div>
+<div class="card"><span class="tag t-good">18～25 歲左右</span><h3>不扣，也不動</h3><p>讀大學、研究所、當兵這幾年，讓錢自己繼續長。</p></div>
+<div class="card"><span class="tag t-good">開始工作以後</span><h3>他自己接著存</h3><p>看 <a href="life_25_65.html">上班族</a> 那頁；小時候這筆照樣不要動。</p></div>
 </div>
+</section>
 
+<section>
+<h2><span class="n">3</span>現在要做的事</h2>
+<ol class="steps">
+<li>每月 6 號扣 5,000，買一檔大盤型 ETF（<b>0050 或 006208</b>）。</li>
+<li>股息設定<b>自動再買回去</b>，不要領出來花。</li>
+<li>股市大跌<b>照扣、不要停</b>；這筆要放十幾年以上，有時間漲回來。</li>
+<li>加薪或手頭寬裕時，每年把扣款<b>調高一點</b>。</li>
+<li>先決定放<b>父母名下還是小孩名下</b>，18 歲後怎麼交給他也先想好。</li>
+</ol>
+</section>
+
+<section>
+<h2><span class="n">4</span>放誰的名下</h2>
+<div class="grid">
+<div class="card"><h3>👪 父母名下</h3><p>父母完全掌控，小孩成年後要不要給、給多少由父母決定；股息算父母的所得。</p></div>
+<div class="card"><h3>🧒 小孩名下</h3><p>股息算小孩的所得，稅通常較少；18 歲成年後錢就是他的，父母不能再管。</p></div>
+</div>
+<p class="note">每位父母每年可以贈與 244 萬免稅（2026 年），每月 5,000 遠低於這個額度。</p>
+</section>
+
+<section>
+<h2><span class="n">5</span>不要做的事</h2>
+<div class="card">
+<ul class="ticks no">
+<li>拿這筆錢繳<b>學費、補習費</b>：學費是父母另外負擔的</li>
+<li>買<b>儲蓄險</b>當投資：錢被綁住，報酬通常不高</li>
+<li>買<b>個股、槓桿 ETF</b>：一家公司出事，錢就少一大塊</li>
+<li>大跌就<b>停扣或賣掉</b>：會錯過後面的反彈</li>
+</ul>
+</div>
+<p class="note">晚一點才開始也一樣可以放股票 ETF，只是能滾的時間短、存得比較少。越早越好。</p>
+</section>
+
+</main>
 <footer><div class="wrap">
-  <span>小孩 5 歲、每月存 5,000：幫小孩長期投資</span>
-  <span>2026-11-28 · Claude 協助整理 · 公式估計＋既有回測，不是保證</span>
+<p>這裡是整理給家人看的一般觀念，不是投資建議；買什麼、買多少，請自己決定。</p>
+<p>數字以 2026-11 為準；ETF 配息月份與金額以各投信公告為準。</p>
 </div></footer>
-
-<div id="top" title="回到最上面">↑</div>
-<script>
-/* 複製鈕：data-sel 複製指定元素文字；data-pre 複製同一個 .codebox 裡的 pre */
-document.addEventListener("click", ev => {
-  const b = ev.target.closest("button.cp"); if (!b) return;
-  let t = "";
-  if (b.dataset.sel) t = document.querySelector(b.dataset.sel).textContent;
-  else if (b.dataset.pre) t = b.closest(".codebox").querySelector("pre").innerText;
-  if (!t) return;
-  const done = () => { b.textContent="已複製"; b.classList.add("done");
-                       setTimeout(()=>{b.textContent="複製";b.classList.remove("done");},1400); };
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
-  function fb(){
-    const ta=document.createElement("textarea");
-    ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
-    document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); done(); }catch(_){ b.textContent="請手動複製"; }
-    document.body.removeChild(ta);
-  }
-});
-/* 導覽高亮 + 回到頂端 */
-const navLinks = [...document.querySelectorAll("nav a")];
-const targets  = navLinks.map(a => document.getElementById(a.dataset.s)).filter(Boolean);
-const topBtn   = document.getElementById("top");
-function onScroll(){
-  const y = window.scrollY + 90;
-  let cur = null;
-  for (const t of targets) if (t.offsetTop <= y) cur = t.id;
-  navLinks.forEach(a => a.classList.toggle("on", a.dataset.s === cur));
-  topBtn.style.display = window.scrollY > 700 ? "flex" : "none";
-}
-window.addEventListener("scroll", onScroll, {passive:true});
-onScroll();
-topBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
-</script>
 </body>
 </html>

@@ -70,13 +70,25 @@ a.pc .ic{font-size:34px;line-height:1}
 a.pc h3{margin:10px 0 6px;font-size:23px}
 a.pc p{margin:0;color:var(--muted);font-size:18.5px}
 a.pc .go{display:inline-block;margin-top:12px;color:var(--pri);font-weight:700;font-size:16px}
+.entries{display:flex;flex-direction:column;gap:14px}
+a.entry{display:flex;align-items:center;gap:18px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+a.entry:hover,a.entry:focus-visible{transform:translateY(-2px);border-color:var(--pri);outline:none}
+a.entry .age{flex:none;width:104px;text-align:center;border-radius:14px;padding:12px 4px;font-weight:800;font-size:24px;line-height:1.2;white-space:nowrap}
+a.entry .age small{display:block;font-size:13.5px;font-weight:600;opacity:.85;margin-top:2px}
+a.entry .tx{flex:1;min-width:0}
+a.entry h3{margin:0 0 4px;font-size:22px}
+a.entry p{margin:0;color:var(--muted);font-size:17.5px;line-height:1.6}
+a.entry .arr{flex:none;font-size:26px;color:var(--pri)}
+.a1{background:var(--c1-bg);color:var(--c1)}.a2{background:var(--c2-bg);color:var(--c2)}.a3{background:var(--c3-bg);color:var(--c3)}.a0{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.sub{font-size:18px;color:var(--muted);font-weight:700;margin:30px 0 12px}
+@media (max-width:560px){a.entry{gap:14px;padding:16px}a.entry .age{width:92px;font-size:21px}a.entry h3{font-size:20px}a.entry .arr{display:none}}
 footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:17px}
 footer p{margin:6px 0}
 @media (max-width:560px){body{font-size:19px}h1{font-size:31px}h2{font-size:24px}.key{font-size:21px;padding:18px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">閒錢投資研究</a><a class="nav" href="index.html">首頁</a><a class="nav" href="life_65plus.html">退休族</a><a class="nav" href="life_25_65.html">上班族</a><a class="nav" href="life_0_18.html">幫小孩存</a><a class="nav" href="basics.html">閒錢怎麼投</a><a class="nav on" href="qa_counterview.html">要小心的說法</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">閒錢投資研究</a><a class="nav" href="index.html">首頁</a><a class="nav" href="life_0_18.html">0～18 歲</a><a class="nav" href="life_25_65.html">25～65 歲</a><a class="nav" href="life_65plus.html">65 歲以上</a><a class="nav" href="basics.html">閒錢怎麼投</a><a class="nav on" href="qa_counterview.html">要小心的說法</a></div></header>
 <main class="wrap">
 <div class="hero"><span class="kicker">要小心的說法</span><h1>哪些說法要小心</h1><p class="lead">大方向站得住，但有些說法只在特定情況成立。</p></div>
 <div class="key">大方向不變：<b>錢早點投、不要等大跌</b>。下面 9 個說法，聽到時要多想一下。</div>

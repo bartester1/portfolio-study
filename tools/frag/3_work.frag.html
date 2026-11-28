@@ -1,0 +1,124 @@
+{"out":"life_25_65.html","title":"上班族投資策略","eyebrow":"PORTFOLIO STUDY · 人生階段 2／3 · 2026-11-28","h1":"25～65 歲才開始：有小孩、有房貸的上班族投資策略","lead":"對象是 25～65 歲之間才第一次開始投資、手上沒有累積部位的上班族；錢同時要顧生活、房貸、小孩、自己的退休。<b>結論：越晚開始，靠報酬追不回時間，要靠提高存的金額和勞退自提；不要為了追趕去買高風險商品。研究支持的順序是先顧現金流不斷（預備金、保險、房貸寬限期結束後的月付），再談報酬；房貸利率約 2.3% 時，長期股票報酬高於房貸利率，推論不必優先把閒錢拿去提前還款，但寬限期到期、收入跟台股同漲同跌的人，流動性比報酬重要。55 歲才開始，剩 10 年，本機回測 10 年定期定額的期間都賺，但金額主要來自本金。</b>本份是文獻整理加上既有回測數字，不是投資建議。","nav":[["s-ans","結論"],["s-start","幾歲開始"],["s-order","錢的順序"],["s-loan","房貸 vs 投資"],["s-human","工作收入"],["s-alloc","配置"],["s-pension","勞保勞退"],["|",""],["s-todo","待回測"],["s-lim","限制"]],"foot":"2026-11-28 · Claude 協助整理 · 文獻＋既有回測，新的回測待本機執行"}
+
+<h3 id="s-ans"><span class="num">1</span>結論</h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:28%">問題</th><th style="width:36%">研究與回測支持的做法</th><th>根據</th></tr></thead>
+  <tbody>
+  <tr><td class="k">每月多出來的錢</td><td>定期定額照扣，加薪就調高扣款；不留著等跌</td><td>本機與 Maggiulli 2019（報告第 2 節、Q32）</td></tr>
+  <tr><td class="k">閒錢要先還房貸嗎</td><td>利率約 2.3%、月付不吃緊時，推論可以優先投資；<b>寬限期快到期、或收入不穩時，先保留現金</b></td><td>{{ref:s-loan}}</td></tr>
+  <tr><td class="k">股票比例</td><td>年輕時高、隨年齡降低；收入跟台股越相關，台股要越少</td><td>Vanguard 滑降路徑；工作收入研究（{{ref:s-human}}）</td></tr>
+  <tr><td class="k">勞退自提</td><td>有所得稅的人值得考慮；錢鎖到 60 歲</td><td>自提可從薪資所得扣除；收益保證不低於兩年期定存（{{ref:s-pension}}）</td></tr>
+  <tr><td class="k">勞保年金</td><td>算進退休收入，但不要當成 100% 確定</td><td>最新精算預估 2031 年基金用罄，靠政府撥補（{{ref:s-pension}}）</td></tr>
+  <tr><td class="k">小孩的錢</td><td>另開一桶，期限看用途</td><td>見 0～18 歲那份</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s-start"><span class="num">2</span>幾歲才開始：剩下的年數決定能累積多少</h3>
+<p class="intro">每月 1 萬、存到 65 歲。期末是固定年化 4%／6%／8% 的公式值（每月月底扣款），不是回測。</p>
+<div class="tw"><table>
+  <thead><tr><th style="width:11%">幾歲開始</th><th style="width:9%">剩幾年</th><th style="width:10%">總投入</th><th style="width:22%">年化 4%／6%／8% 期末</th><th style="width:18%">期末是本金的幾倍（6%）</th><th>晚開始的重點</th></tr></thead>
+  <tbody>
+  <tr><td class="k">25 歲</td><td>40</td><td>480 萬</td><td>1,161／1,908／3,221 萬</td><td>4.0 倍</td><td>時間最多，報酬佔大部分</td></tr>
+  <tr><td class="k">35 歲</td><td>30</td><td>360 萬</td><td>685／975／1,409 萬</td><td>2.7 倍</td><td>勞退自提、加薪就調高扣款</td></tr>
+  <tr><td class="k">45 歲</td><td>20</td><td>240 萬</td><td>364／453／569 萬</td><td>1.9 倍</td><td>要追上 35 歲開始的人，每月要存約 2.2 倍（6% 時）</td></tr>
+  <tr><td class="k">55 歲</td><td>10</td><td>120 萬</td><td>147／162／180 萬</td><td>1.35 倍</td><td>期末主要是本金；房貸、小孩支出先處理，退休前別帶高風險部位</td></tr>
+  </tbody>
+</table></div>
+<div class="box plain"><h4>晚開始時研究與回測支持什麼</h4>
+<ul class="tight">
+<li><b>手上已有一筆錢：</b>早點投，或分批但 12～24 個月內投完（報告第 1、2 節）；不要拆成每月多扣 1 萬、投好幾年，那是回測最差的做法之一。</li>
+<li><b>剩 10 年也能投股票 ETF：</b>本機 0050、大盤定期定額 10 年的期間都賺，10 年年化中位 0050 10.6%、大盤 9.1%，最差 10% 約 6%（報告第 3 節）。但 10 年內大跌一次很常見，接近 65 歲要用的錢要先轉出來。</li>
+<li><b>不要追趕：</b>槓桿 ETF、個股、「保證高配息」的商品，晚開始的人最容易被吸引，也最承受不起虧損（推論）。</li>
+<li><b>65 歲以後要月月領息：</b>見 65 歲那份；55 歲才開始的人，可以提早把部分部位換成那份的配息組合。</li>
+</ul></div>
+
+<h3 id="s-order"><span class="num">3</span>錢的順序：先顧不斷線，再顧報酬</h3>
+<p class="intro">這個階段最大的風險，是同時碰到「股市大跌＋失業或減薪＋房貸月付變高」，被迫在低點賣股票。報告 Q22 已經算過：-30% 賣掉、回到高點附近再買回，10 年中位少 17%。所以順序的目的，是讓你在大跌時不必賣。</p>
+<ol class="steps">
+<li><b>緊急預備金</b>：放活存或定存。月數多少，看工作穩定度和家裡有幾份收入（外部慣例常見 3～6 個月支出，轉述；這裡不訂數字）。</li>
+<li><b>保險只買保障</b>：定期壽險、失能、醫療。主要收入的人倒下時，房貸和小孩的錢不能跟著斷。儲蓄型保單不在這一步。</li>
+<li><b>房貸月付</b>：特別注意寬限期結束後的月付，見{{ref:s-loan}}。</li>
+<li><b>勞退自提</b>：有節稅效果時優先，見{{ref:s-pension}}。</li>
+<li><b>定期定額</b>：自己的退休和小孩的錢分開兩桶。</li>
+<li><b>閒錢</b>：照報告結論，早點投或分批加期限；不要等深跌。</li>
+</ol>
+
+<h3 id="s-loan"><span class="num">4</span>房貸 vs 投資</h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:24%">項目</th><th style="width:40%">數字</th><th>來源</th></tr></thead>
+  <tbody>
+  <tr><td class="k">房貸利率</td><td>五大銀行新承做房貸 2026-07 為 2.29%；2026-01 為 2.327%，是 17 年新高</td><td>央行統計，經中央社等報導（搜尋摘要）</td></tr>
+  <tr><td class="k">新青安</td><td>2026-07-31 截止申請；寬限期最長 5 年，到期後要開始還本金（轉述，各銀行條件不同）</td><td>搜尋摘要</td></tr>
+  <tr><td class="k">提前還款的報酬</td><td>等於確定的、約 2.3% 的報酬，沒有波動</td><td>定義</td></tr>
+  <tr><td class="k">投資 0050 的報酬</td><td>定期定額 10 年年化中位 10.6%、最差 10% 是 6.1%；但 1 年期 21% 的期間虧錢</td><td>本機（報告第 3 節、eli5 卡 6）</td></tr>
+  </tbody>
+</table></div>
+<div class="tw"><table>
+  <thead><tr><th style="width:28%">情況</th><th style="width:36%">推論</th><th>為什麼</th></tr></thead>
+  <tbody>
+  <tr><td>利率約 2.3%、月付佔收入不高、工作穩定</td><td><span class="pill a">投資</span> 照扣，不提前還</td><td>長期股票報酬高於房貸利率；但這是期望值，不是保證</td></tr>
+  <tr><td>寬限期 1～2 年內到期、月付會大增</td><td><span class="pill soft">保留現金</span> 先存到能付得起到期後的月付</td><td>到期時要是剛好碰到大跌，就得賣股付房貸</td></tr>
+  <tr><td>收入跟台股同漲同跌（例：半導體、科技業）</td><td><span class="pill soft">保留現金或部分還款</span></td><td>景氣差時同時減薪、股票也跌，見{{ref:s-human}}</td></tr>
+  <tr><td>快退休、不想帶房貸進退休</td><td><span class="pill both">部分還款</span> 是合理的取捨</td><td>退休後沒有薪水付月付；用少一點期望報酬換確定性</td></tr>
+  </tbody>
+</table></div>
+<p class="note">房貸利息可列舉扣除（每戶上限 30 萬，且要先減儲蓄投資特別扣除額，轉述），實際稅後利率會略低於 2.3%；多數人用標準扣除額，這項不影響。提前還款 vs 投資的台股回測沒做，列在{{ref:s-todo}}。</p>
+
+<h3 id="s-human"><span class="num">5</span>工作收入也是一種資產</h3>
+<p class="intro">學術研究把「未來的薪水」當成一種資產，叫人力資本。它像債券還是像股票，會改變你該持有多少股票。</p>
+<div class="tw"><table>
+  <thead><tr><th style="width:22%">研究</th><th style="width:44%">說法</th><th>狀態</th></tr></thead>
+  <tbody>
+  <tr><td>Cocco、Gomes、Maenhout 2005</td><td>薪水穩定的人，未來薪水像一大筆債券，年輕時可以持有較多股票，隨年齡降低</td><td><span class="pill soft">轉述</span></td></tr>
+  <tr><td>Benzoni、Collin-Dufresne、Goldstein 2007</td><td>長期來看薪水和股市會一起走（共整合），年輕人的人力資本反而像股票，持股不一定要那麼高</td><td><span class="pill soft">轉述</span></td></tr>
+  </tbody>
+</table></div>
+<div class="tw"><table>
+  <thead><tr><th style="width:28%">你的工作</th><th style="width:36%">人力資本像什麼</th><th>對投資的意思（推論）</th></tr></thead>
+  <tbody>
+  <tr><td>公教、穩定的醫療或公用事業</td><td>債券</td><td>可以接受較高股票比例</td></tr>
+  <tr><td>一般製造、服務業</td><td>介於中間</td><td>照一般滑降路徑</td></tr>
+  <tr><td>半導體、電子、金融業</td><td>台股，尤其是台積電供應鏈</td><td>0050 權重集中在同一批公司，等於薪水和投資押在同一處；全球分散的價值比一般人高</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s-alloc"><span class="num">6</span>配置：股票比例看年齡，不看什麼時候開始</h3>
+<p class="intro">目標日期基金的股票比例是照「現在幾歲、離退休幾年」訂的，晚開始的人直接對到自己現在的年齡，不必從 90% 開始。</p>
+<div class="tw"><table>
+  <thead><tr><th style="width:22%">開始時的年齡</th><th style="width:26%">Vanguard 目標日期基金同年齡的股票比例</th><th>在台灣要注意的事</th></tr></thead>
+  <tbody>
+  <tr><td>25～40</td><td>約 90%</td><td>買房頭期款要另開一桶，期限短的錢不放股票（報告 Q12）</td></tr>
+  <tr><td>40～55</td><td>開始慢慢降</td><td>小孩教育支出高峰；收入也是高峰，扣款可以調高</td></tr>
+  <tr><td>55～65</td><td>65 歲約 50%</td><td>勞退可在 60 歲請領；房貸最好在退休前處理</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Vanguard 數字來自搜尋摘要引述 Vanguard 文件（25 歲 90%、65 歲 50%、約 72 歲 30%），沒有打開原文核對；那是美國的設計，股票部分是全球分散的。報告只研究台股，台股佔多少、全球佔多少不在本機回測範圍。</p>
+
+<h3 id="s-pension"><span class="num">7</span>勞保、勞退</h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:20%">制度</th><th style="width:46%">重點</th><th>對投資的意思</th></tr></thead>
+  <tbody>
+  <tr><td class="k">勞退新制</td><td>雇主提撥 6% 進個人專戶；自己可再自提最多 6%，自提部分可從當年薪資所得扣除；收益保證不低於兩年期定存。2025 年收益率約 15.6%，勞動部稱 20 年平均年化約 6%</td><td>有所得稅的人，自提等於先省一筆稅再投資；代價是錢鎖到 60 歲、不能自己選商品</td></tr>
+  <tr><td class="k">勞保老年年金</td><td>終身月領；最新精算（2023-12 基準）預估 2031 年基金用罄，潛藏負債 12～14 兆，政府每年撥補</td><td>算進退休收入，但要做「給付打折」的情境</td></tr>
+  </tbody>
+</table></div>
+<p class="note">勞退收益率與勞保精算數字來自新聞報導引述勞動部、勞動基金運用局（搜尋摘要），各報導數字略有出入，沒有核對原始報告。</p>
+
+<h3 id="s-todo"><span class="num">8</span>待回測清單（之後在本機 portfolio_study 跑）</h3>
+<div class="tw"><table>
+  <thead><tr><th style="width:6%">#</th><th style="width:44%">要算什麼</th><th>要回答的問題</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>同一筆錢：提前還房貸（2.3% 確定報酬）vs 投資 0050，3／5／10 年成對比較</td><td>贏的比例、差距中位數、最差情況</td></tr>
+  <tr><td>2</td><td>寬限期 5 年到期那年碰上 -30% 大跌的情境</td><td>要多少現金才不必賣股</td></tr>
+  <tr><td>3</td><td>勞退自提 6%（節稅後）vs 同樣金額自己扣 0050</td><td>要看所得稅級距；不同級距各算一次</td></tr>
+  <tr><td>4</td><td>股債比例 90／10、70／30、50／50 的台股＋債券回測</td><td>報告目前只有 100% 股票，沒有股債組合</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="s-lim"><span class="num">9</span>限制</h3>
+<ul class="tight">
+<li>本機只研究台股和 0050；股債組合、全球分散都沒有回測。</li>
+<li>外部研究多數是美國，薪資、稅制、退休制度都不同。</li>
+<li>房貸與勞保數字會隨政策變動；新青安的寬限期與補貼條件以承貸銀行為準。</li>
+<li>每個家庭的收入穩定度、小孩人數、房貸成數差很多，這裡只能給判斷的順序，不能給比例。</li>
+</ul>

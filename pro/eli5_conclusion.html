@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>閒錢該怎麼投</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* 數字全部抄自 portfolio_study/README.md（資料到 2026-11-26、現金年利 1%）；改數字要兩邊一起改 */
+:root {
+  --bg: #f4f4f6; --card: #ffffff; --fg: #1f2230; --muted: #60657a; --faint: #d5d8e0;
+  --a: #2f6fd6; --b: #e08a1e; --good: #1e9a5a; --bad: #d1433a; --cash: #8a8fa3;
+  --display: "Space Grotesk", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --body: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121318; --card: #1b1d25; --fg: #e8e9ef; --muted: #a0a5b6; --faint: #363a48;
+  --a: #6d9cf0; --b: #f0a84a; --good: #3cc47e; --bad: #f06a60; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #121318; --card: #1b1d25; --fg: #e8e9ef; --muted: #a0a5b6; --faint: #363a48;
+  --a: #6d9cf0; --b: #f0a84a; --good: #3cc47e; --bad: #f06a60; color-scheme: dark }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 40px 16px 56px; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-family: var(--display); font-size: clamp(30px, 6vw, 44px); margin: 0; }
+.lead { margin: 0; color: var(--muted); font-size: 18px; }
+.step { background: var(--card); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.step h2 { font-family: var(--display); font-size: 22px; margin: 0; display: flex; gap: 12px; align-items: baseline; }
+.step h2 .n { font-size: 15px; color: var(--muted); font-weight: 500; }
+.step p { margin: 0; color: var(--muted); }
+.big { font-family: var(--display); font-size: 24px; text-align: center; margin: 4px 0; }
+.big b.g { color: var(--good); } .big b.r { color: var(--bad); }
+svg { width: 100%; height: auto; display: block; }
+svg.narrow { display: none; }
+@media (max-width: 600px) { svg.wide { display: none; } svg.narrow { display: block; } }
+svg text { font-family: var(--body); fill: var(--fg); }
+svg .mut { fill: var(--muted); }
+svg .val { paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+.legend { display: flex; gap: 18px; justify-content: center; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.kh { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.kh li { display: flex; gap: 14px; align-items: center; }
+.kh .num { flex: 0 0 7.2em; font-family: var(--display); font-size: 20px; font-weight: 700; text-align: center;
+  color: var(--a); background: var(--bg); border-radius: 10px; padding: 8px 4px; line-height: 1.25; }
+.kh .num small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.kh .txt { font-size: 16px; }
+.kh .txt b { display: block; font-size: 17px; }
+@media (max-width: 600px) { .kh li { align-items: flex-start; gap: 10px; } .kh .num { flex-basis: 5.6em; font-size: 16px; padding: 6px 2px; } .kh .txt { font-size: 15px; } }
+.final { background: var(--fg); color: var(--bg); }
+.final h2, .final p { color: var(--bg); }
+.final ol { margin: 0; padding-left: 22px; font-size: 19px; display: flex; flex-direction: column; gap: 6px; }
+.foot { font-size: 13px; color: var(--muted); text-align: center; }
+</style>
+<div class="wrap">
+
+<h1>手上有 100 萬閒錢，怎麼投比較好？</h1>
+<p class="lead">每月定期定額照扣、不停。這裡只問「另外那筆閒錢」。用台股大盤（2000 起）和 0050（2003 起）的歷史回測算出來。</p>
+
+<section class="step">
+  <h2><span class="n">1</span>三種做法</h2>
+  <svg class="wide" viewBox="0 0 860 250" role="img" aria-label="三種做法示意">
+    <g transform="translate(20,20)">
+      <text x="120" y="0" text-anchor="middle" font-size="20" font-weight="700">立刻全投</text>
+      <rect x="40" y="20" width="160" height="150" rx="10" fill="var(--a)"/>
+      <text x="120" y="105" text-anchor="middle" font-size="26" font-weight="700" style="fill:#fff">100 萬</text>
+      <text x="120" y="205" text-anchor="middle" font-size="16" class="mut">今天一次買完</text>
+    </g>
+    <g transform="translate(300,20)">
+      <text x="120" y="0" text-anchor="middle" font-size="20" font-weight="700">等跌再分批</text>
+      <rect x="20" y="20" width="36" height="45" rx="5" fill="var(--b)"/>
+      <rect x="62" y="20" width="36" height="45" rx="5" fill="var(--b)"/>
+      <rect x="104" y="20" width="36" height="30" rx="5" fill="var(--b)"/>
+      <rect x="146" y="20" width="36" height="15" rx="5" fill="var(--b)"/>
+      <rect x="188" y="20" width="36" height="15" rx="5" fill="var(--b)"/>
+      <path d="M20 90 L60 110 L100 130 L140 150 L182 165 L224 172" stroke="var(--bad)" stroke-width="4" fill="none"/>
+      <text x="38" y="190" text-anchor="middle" font-size="13" class="mut">-10%</text>
+      <text x="80" y="190" text-anchor="middle" font-size="13" class="mut">-15%</text>
+      <text x="122" y="190" text-anchor="middle" font-size="13" class="mut">-20%</text>
+      <text x="164" y="190" text-anchor="middle" font-size="13" class="mut">-30%</text>
+      <text x="206" y="190" text-anchor="middle" font-size="13" class="mut">-40%</text>
+      <text x="120" y="215" text-anchor="middle" font-size="16" class="mut">跌到才買，沒跌到就放著</text>
+    </g>
+    <g transform="translate(590,20)">
+      <text x="125" y="0" text-anchor="middle" font-size="20" font-weight="700">每月慢慢投</text>
+      <g fill="var(--good)">
+        <rect x="10" y="140" width="14" height="30" rx="3"/><rect x="30" y="140" width="14" height="30" rx="3"/>
+        <rect x="50" y="140" width="14" height="30" rx="3"/><rect x="70" y="140" width="14" height="30" rx="3"/>
+        <rect x="90" y="140" width="14" height="30" rx="3"/><rect x="110" y="140" width="14" height="30" rx="3"/>
+        <rect x="130" y="140" width="14" height="30" rx="3"/><rect x="150" y="140" width="14" height="30" rx="3"/>
+        <rect x="170" y="140" width="14" height="30" rx="3"/><rect x="190" y="140" width="14" height="30" rx="3"/>
+      </g>
+      <text x="225" y="162" font-size="20" class="mut">…</text>
+      <text x="125" y="100" text-anchor="middle" font-size="16" class="mut">每月多扣一點</text>
+      <text x="125" y="205" text-anchor="middle" font-size="16" class="mut">分 12～100 個月投完</text>
+    </g>
+  </svg>
+  <svg class="narrow" viewBox="0 0 320 330" role="img" aria-label="三種做法示意（窄版）">
+    <text x="8" y="34" font-size="18" font-weight="700">立刻全投</text>
+    <text x="8" y="58" font-size="14" class="mut">今天一次買完</text>
+    <rect x="200" y="10" width="112" height="80" rx="10" fill="var(--a)"/>
+    <text x="256" y="57" text-anchor="middle" font-size="18" font-weight="700" style="fill:#fff">100 萬</text>
+    <text x="8" y="144" font-size="18" font-weight="700">等跌再分批</text>
+    <text x="8" y="168" font-size="14" class="mut">跌到才買，沒跌到就放著</text>
+    <text x="8" y="188" font-size="14" class="mut">（-10%～-40% 五檔）</text>
+    <g fill="var(--b)">
+      <rect x="200" y="120" width="20" height="30" rx="4"/><rect x="223" y="120" width="20" height="30" rx="4"/>
+      <rect x="246" y="120" width="20" height="20" rx="4"/><rect x="269" y="120" width="20" height="10" rx="4"/>
+      <rect x="292" y="120" width="20" height="10" rx="4"/>
+    </g>
+    <path d="M200 165 L223 175 L246 185 L269 195 L292 202 L312 205" stroke="var(--bad)" stroke-width="3" fill="none"/>
+    <text x="8" y="254" font-size="18" font-weight="700">每月慢慢投</text>
+    <text x="8" y="278" font-size="14" class="mut">每月多扣一點</text>
+    <text x="8" y="298" font-size="14" class="mut">分 12～100 個月投完</text>
+    <g fill="var(--good)">
+      <rect x="200" y="252" width="10" height="26" rx="2"/><rect x="214" y="252" width="10" height="26" rx="2"/>
+      <rect x="228" y="252" width="10" height="26" rx="2"/><rect x="242" y="252" width="10" height="26" rx="2"/>
+      <rect x="256" y="252" width="10" height="26" rx="2"/><rect x="270" y="252" width="10" height="26" rx="2"/>
+      <rect x="284" y="252" width="10" height="26" rx="2"/>
+    </g>
+    <text x="298" y="274" font-size="16" class="mut">…</text>
+  </svg>
+</section>
+
+<section class="step">
+  <h2><span class="n">2</span>怎麼比才公平</h2>
+  <svg class="wide" viewBox="0 0 860 210" role="img" aria-label="同一段期間成對比較">
+    <rect x="30" y="40" width="800" height="50" rx="10" fill="var(--faint)"/>
+    <text x="50" y="72" font-size="18" font-weight="700">A 做法　100 萬</text>
+    <rect x="30" y="110" width="800" height="50" rx="10" fill="var(--faint)"/>
+    <text x="50" y="142" font-size="18" font-weight="700">B 做法　100 萬</text>
+    <text x="430" y="25" text-anchor="middle" font-size="16" class="mut">同一段時間、同一個市場（漲跌兩邊一樣，相減就抵掉）</text>
+    <text x="430" y="195" text-anchor="middle" font-size="16" class="mut">還沒投的錢算定存 1%　→　最後 A 錢多算 A 贏</text>
+    <text x="790" y="72" text-anchor="end" font-size="26">🏁</text>
+    <text x="790" y="142" text-anchor="end" font-size="26">🏁</text>
+  </svg>
+  <svg class="narrow" viewBox="0 0 320 205" role="img" aria-label="同一段期間成對比較（窄版）">
+    <text x="160" y="18" text-anchor="middle" font-size="14" class="mut">同一段時間、同一個市場</text>
+    <text x="160" y="38" text-anchor="middle" font-size="14" class="mut">漲跌兩邊一樣，相減就抵掉</text>
+    <rect x="4" y="52" width="312" height="42" rx="10" fill="var(--faint)"/>
+    <text x="18" y="79" font-size="16" font-weight="700">A 做法　100 萬</text>
+    <text x="304" y="81" text-anchor="end" font-size="20">🏁</text>
+    <rect x="4" y="104" width="312" height="42" rx="10" fill="var(--faint)"/>
+    <text x="18" y="131" font-size="16" font-weight="700">B 做法　100 萬</text>
+    <text x="304" y="133" text-anchor="end" font-size="20">🏁</text>
+    <text x="160" y="172" text-anchor="middle" font-size="14" class="mut">還沒投的錢算定存 1%</text>
+    <text x="160" y="194" text-anchor="middle" font-size="14" class="mut">最後 A 錢多算 A 贏</text>
+  </svg>
+  <p class="big">換很多段時間比，看 A <b>贏幾次</b>。<br>50% ＝ 跟擲銅板一樣，分不出高下。</p>
+  <p>只算「錢在高點附近、還沒跌」的時候起跑（就是你現在想問的情況）。</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">3</span>等深跌才投：會輸</h2>
+  <div id="c1"></div>
+  <div class="legend"><span><i style="background:var(--a)"></i>大盤 3 年</span><span><i style="background:var(--b)"></i>0050 3 年</span><span>虛線＝擲銅板 50%</span></div>
+  <p class="big">十次裡只贏 <b class="r">1～3 次</b></p>
+  <p>深跌很少來（-30% 以上，26 年只有 2 次），錢大部分時間在等。這是所有比較裡唯一一致的結論。</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">4</span>早一點投的幾種：差不多</h2>
+  <div id="c2"></div>
+  <div class="legend"><span><i style="background:var(--a)"></i>大盤 3 年</span><span><i style="background:var(--b)"></i>0050 3 年</span><span>虛線＝擲銅板 50%</span></div>
+  <p class="big">都在 50% 附近 ＝ <b>擲銅板</b></p>
+  <p>比的對象是「建議範例」：-10% 30 萬、-15% 30 萬、-20% 20 萬、-30% 10 萬、-40% 10 萬。「＋12 個月期限」＝ 一年內沒跌到的錢也照買。大盤和 0050 方向還相反，差距中位數只有幾萬。</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">5</span>手上的 100 萬拆成每月慢慢投：拆越久越差</h2>
+  <div id="c3"></div>
+  <div class="legend"><span><i style="background:var(--a)"></i>大盤 3 年</span><span><i style="background:var(--b)"></i>0050 3 年</span><span>跟「立刻全投」比</span></div>
+  <p class="big">每月多扣 1 萬、100 個月投完：3 年少賺約 <b class="r">22 萬</b>（中位數）</p>
+  <p>3 年下來只投進約 36 萬，其餘一直是現金。注意：<b>每個月才會多出來的錢</b>照扣、提高扣款就好，這裡講的是已經在手上的那一筆。</p>
+  <p class="big">已經跌了 20% 才開始投呢？</p>
+  <div id="c3b"></div>
+  <div class="legend"><span><i style="background:var(--b)"></i>0050 3 年，起點距高點 -15%～-25%</span><span>跟「立刻全投」比</span></div>
+  <p>已跌 20% 起算時，四種做法都沒有虧錢的期間，分批只會少賺（3 年中位數少 9～22 萬）。但這些起點大多是 2008～2012 同一波，經驗很少（<code>raise_dca.py -25 -15</code>，資料到 2026-11-26）。</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">6</span>定期定額照扣本身：很穩</h2>
+  <div id="c4"></div>
+  <div class="legend"><span><i style="background:var(--a)"></i>大盤</span><span><i style="background:var(--b)"></i>0050</span><span>每月 6 號扣款、含息，放 1～20 年</span></div>
+  <p class="big">大盤放 10 年、0050 放 6 年以上：<b class="g">每次都賺錢</b></p>
+  <p>賺錢機率＝期末市值比總投入多的期間比例。年化報酬（中位數）一直在 9～13%；1 年的看起來最高，是因為每筆錢平均只放半年、年化被放大。20 年的起點只有 2000～2006 年，樣本少。這張卡的資料到 2026-11-26（<code>dca_1_20.py</code>）。</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">7</span>國外研究也是同一個方向</h2>
+  <div id="c5"></div>
+  <div class="legend"><span><i style="background:var(--cash)"></i>Vanguard（10 年期）</span><span><i style="background:var(--a)"></i>大盤 3 年</span><span><i style="background:var(--b)"></i>0050 3 年</span><span>「一次投入」對「分 12 個月投入」贏的比例</span></div>
+  <p>Vanguard、PWL、AQR、Estrada、Maggiulli 都說：等跌通常輸給早投。原因：股票平均比現金賺得多，等一個月就少賺一個月；創新高後很少馬上大跌。</p>
+</section>
+
+<section class="step">
+  <h2><span class="n">8</span>Know How：5 件要記住的事</h2>
+  <ul class="kh">
+    <li><div class="num">49%→63%<small>0050 5 年</small></div><div class="txt"><b>現金利率越低，等跌越吃虧</b>沒投的錢從年利 2% 改成 1%，「全押 -10%」比建議範例好的期間從 49% 變 63%。</div></li>
+    <li><div class="num">2 次<small>23 年裡</small></div><div class="txt"><b>等深跌會輸：機率太低、錢一直閒著</b>0050 上市 23 年，跌破 -30% 只有 2008、2022 兩次。</div></li>
+    <li><div class="num">±0.9 萬<small>差距中位數</small></div><div class="txt"><b>-10% 還是 -15%：沒差</b>0050 3／5 年「全押 -10%」對建議範例的差距中位數只在 -0.9～+0.9 萬之間。</div></li>
+    <li><div class="num">54～80%<small>贏的期間</small></div><div class="txt"><b>期限設多長：看你自己的耐受度和現金流</b>6～24 個月的期限都差不多，沒有明確最好的長度。</div></li>
+    <li><div class="num">1 波<small>0050 -35% 以下</small></div><div class="txt"><b>深跌的數字別當規律</b>0050 跌到 -35% 以下的資料只有 2008 一波，「越深越好買」只是那一次的故事。</div></li>
+  </ul>
+  <p>完整問答與「每個交易日都算」的連續曲線在研究報告第 10 節（<code>dip_research_report.html</code>）。資料到 2026-11-26，沒投的錢算現金年利 1%。</p>
+</section>
+
+<section class="step" id="kh-more">
+  <h2><span class="n">9</span>Know How 補充：4 個決策、3 個盲點</h2>
+  <ul class="kh">
+    <li><div class="num">0%<small>0050 3 年虧錢</small></div><div class="txt"><b>已經跌了 20% 才投：立刻全投最好</b>起點已跌 15～25% 時，立刻全投 3 年沒有虧過，分 12～36 個月投完只有 10～18% 的期間比較好（大盤同條件有 9% 虧）。<b>但 40 個起點有 23 個來自 2008～2012 同一波，不能讀成「跌兩成後投 3 年不會虧」。</b></div></li>
+    <li><div class="num">0%<small>等深跌 5 年贏</small></div><div class="txt"><b>拿掉 2008，結論更強</b>排除跨到 2008 的期間後，0050 等深跌的做法 5 年一次都沒贏過建議範例。</div></li>
+    <li><div class="num">31%<small>1 年虧錢機率</small></div><div class="txt"><b>1～3 年內要用的錢不算閒錢</b>在高點附近全投 0050，持有 1 年有 31% 的期間虧錢，最差少 46 萬。</div></li>
+    <li><div class="num">+2.5<small>百分點／年</small></div><div class="txt"><b>階梯加碼和一次投完是不同的錢</b>每月多出來的錢跌了多扣（比只定額多 2.5 個百分點；這是 XIRR 相減，兩邊投入金額不同，可能高估，待重算），手上已有的錢早點投。</div></li>
+    <li><div class="num">66～67%<small>國外一次投入勝</small></div><div class="txt"><b>盲點：台股只有兩次熊市</b>國外更長、更多市場的研究方向一樣；可以信方向，不能信到個位數。</div></li>
+    <li><div class="num">0.985<small>跟 0050 相關</small></div><div class="txt"><b>盲點：009816 只能借 0050 的方向</b>兩檔走勢幾乎一樣，但追蹤差異約 5～6%（週資料），不到 1 年的資料還不穩定。</div></li>
+    <li><div class="num">2 個<small>前提（推論）</small></div><div class="txt"><b>盲點：過去 23 年能代表未來嗎</b>結論靠「股票長期報酬高於現金」和「深跌很少」，這兩件事不成立時優勢會變小。</div></li>
+  </ul>
+  <p>完整回答在研究報告第 10 節「補充問答」；數字由 5 個獨立核對重算過。</p>
+</section>
+
+<section class="step" id="kh-r3">
+  <h2><span class="n">10</span>Know How 第三輪：選哪檔、配息、扣款日、18 年、能信多少</h2>
+  <ul class="kh">
+    <li><div class="num">±1.2<small>0050／006208 年差</small></div><div class="txt"><b>0050 和 006208 長期幾乎一樣</b>任一年報酬差中位只有 +0.14 個百分點，八成時間在 ±1.2 個百分點內；009816 太新、差異較大，還看不出好壞。</div></li>
+    <li><div class="num">+50%<small>20 年期末市值</small></div><div class="txt"><b>配息一定要再投入</b>0050 定期定額 20 年，配息買回比領出來花掉，期末市值多約 50%（年化多約 3.4 個百分點）。</div></li>
+    <li><div class="num">0.4<small>最多差幾個百分點</small></div><div class="txt"><b>扣款日選哪天都一樣</b>每月 1～26 號任一天扣款，10 年年化中位最多只差 0.4 個百分點。</div></li>
+    <li><div class="num">361 萬<small>18 年中位</small></div><div class="txt"><b>每月 5,000、扣 18 年</b>總投入 108 萬，歷史上期末中位約 361 萬（246～927 萬）；只有 2003～2008 起點的一段歷史，不是預測。</div></li>
+    <li><div class="num">42～87%<small>「贏 63%」的區間</small></div><div class="txt"><b>盲點：勝率範圍很寬</b>考慮期間重疊後，多數勝率的 90% 區間都包含 50%；只有「等深跌 3 年會輸」比較確定。</div></li>
+  </ul>
+  <p>完整回答在研究報告第 10 節「第三輪補充」；數字由 5 個獨立核對重算過（資料到 2026-11-26）。</p>
+</section>
+
+<section class="step" id="kh-r4">
+  <h2><span class="n">11</span>Know How 第四輪：撐住、收尾、成本、盲點</h2>
+  <ul class="kh">
+    <li><div class="num">-17%<small>跌 30% 就賣掉</small></div><div class="txt"><b>大跌時賣掉再買回，幾乎每次都輸</b>0050 定期定額 10 年，跌到 -30% 全賣、回到高點附近再買回，期末市值中位少 17%，只有 2% 的期間比較好。</div></li>
+    <li><div class="num">-25 萬<small>18 年中位少</small></div><div class="txt"><b>最後一年換現金：拿報酬換確定性</b>每月 5,000 扣 18 年，最後 12 個月慢慢轉現金，中位少約 25 萬，最差那段從 246 萬升到 268 萬；用錢時間不能延後才值得。</div></li>
+    <li><div class="num">+0.6<small>0050 比大盤／年</small></div><div class="txt"><b>0050 跟大盤長期差不多</b>2003 年起年化 13.88% 對 13.28%，但任一年可能差 -4.7～+7.5 個百分點。</div></li>
+    <li><div class="num">0.5 萬<small>18 年手續費影響</small></div><div class="txt"><b>小額手續費不用在意</b>每月 5,000、扣 18 年，原價手續費只讓期末中位少約 0.5 萬；配息有沒有再投入才重要。</div></li>
+    <li><div class="num">45%→11%<small>等深跌前後兩半</small></div><div class="txt"><b>盲點：建議範例是事後挑的</b>資料切兩半，等深跌在含 2008 的前半贏 45%、後半只贏 11%；加期限版兩半都約 55～59%，最穩。</div></li>
+    <li><div class="num">53～67%<small>期限版贏率</small></div><div class="txt"><b>盲點：「高點附近」換定義也一樣</b>門檻改成 -5%／-15%，期限版仍贏 53～67%、等深跌 21～29%。</div></li>
+    <li><div class="num">推論<small>倖存者偏差</small></div><div class="txt"><b>盲點：台股是事後看表現好的市場</b>換成長期停滯的市場，所有做法都會差很多，但等跌的錢一樣在等；要降這個風險得分散市場。</div></li>
+    <li><div class="num">-27.5%<small>這一波目前最深</small></div><div class="txt"><b>盲點：這一波還沒結束</b>它要一年後才進統計；若跌破 -30%，「只有 2 次」就會變 3 次。</div></li>
+  </ul>
+  <p>完整回答在研究報告第 10 節「第四輪補充」；數字由獨立核對重算過（資料到 2026-11-26）。</p>
+</section>
+
+<section class="step" id="kh-r5">
+  <h2><span class="n">12</span>Know How 第五輪：停利、被套、加碼、穩不穩</h2>
+  <ul class="kh">
+    <li><div class="num">約 4 成<small>停利比照抱好</small></div><div class="txt"><b>漲多先賣一部分，平均沒好處</b>一年漲超過 30% 就賣 20%、跌 10% 再買回：期末中位少約 1～2%，最差少約 23%。</div></li>
+    <li><div class="num">3.2 年<small>0050 最久回本</small></div><div class="txt"><b>買在最高點，最久被套 3 年多</b>0050 碰上 2008 要 3.2 年；大盤碰上 2000 年要 7.4 年。定期定額帳戶低於本金最長 15 個月。</div></li>
+    <li><div class="num">12.6%<small>每年 +5% 的年化</small></div><div class="txt"><b>扣款跟著加薪調高：是多存，不是多賺</b>18 年期末中位 361 萬→約 510 萬，但總投入也從 108 萬變 169 萬，年化只差 0.5 個百分點。</div></li>
+    <li><div class="num">20%<small>等深跌 3 年贏</small></div><div class="txt"><b>盲點：拿掉最好最壞各 5% 也一樣</b>去掉極端期間後，等深跌 3 年仍只贏 20%、期限版 59%，結論不是少數期間撐起來的。</div></li>
+    <li><div class="num">±10.5%<small>單日異常就中斷</small></div><div class="txt"><b>盲點：只有一個資料來源</b>程式會擋明顯的錯，但小額配息漏記擋不到；006208 和 0050 互相比對、0050 和大盤比對都合理。</div></li>
+  </ul>
+  <p>完整回答在研究報告第 10 節「第五輪補充」；數字由獨立核對重算過（停利那題兩種實作有差、寫成範圍），資料到 2026-11-26。</p>
+</section>
+
+<section class="step final">
+  <h2>一句話</h2>
+  <ol>
+    <li>定期定額照扣，不要停。</li>
+    <li>閒錢不要等大跌才投（-30% 以下那種）。</li>
+    <li>立刻全投，或分批但一年內一定投完，兩種都可以，分不出誰好。</li>
+    <li>手上的整筆錢，不要拆成好幾年每月慢慢投。</li>
+  </ol>
+</section>
+
+<p class="foot">限制：台股只有 2000～2002、2008 兩次大熊市，真正獨立的樣本只有 5～9 段；15／20 年的資料不夠，只能看到 10 年。數字是歷史回測，資料到 2026-11-26、沒投的錢算現金年利 1%，不會隨每天行情自動更新；不是投資建議。<br>出處：portfolio_study/README.md、paired_study.py、raise_dca.py、dca_irr.py、ls_vs_dca12.py。</p>
+
+</div>
+<script>
+/* 圖依容器實際寬度畫（viewBox 寬＝像素寬），字級就是螢幕上的 px；窄於 560 時標籤移到橫條上方。視窗寬度改變就重畫。
+   數字手抄自 README.md（資料到 2026-11-26、現金年利 1%）。 */
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+/* rows: [label, 大盤%, 0050%（null＝只有一條）, 第一條顏色（省略＝大盤藍）]；0～100%，50% 虛線 */
+function winChart(box, rows, w) {
+  const narrow = w < 560;
+  const L = narrow ? 4 : 250, W = w - L - (narrow ? 52 : 50), top = 24;
+  const lab = narrow ? 24 : 0, barH = narrow ? 20 : 22, gap = narrow ? 26 : 28;
+  const rowH = narrow ? lab + 2 * gap + 12 : 70;
+  const H = top + rows.length * rowH + 10;
+  const s = el("svg", { viewBox: `0 0 ${w} ${H}`, role: "img" });
+  [0, 50, 100].forEach(v => {
+    const anchor = narrow && v === 0 ? "start" : "middle";
+    s.appendChild(el("text", { x: L + W * v / 100, y: 16, "text-anchor": anchor, "font-size": 13, class: "mut" }, v + "%"));
+  });
+  const bars = (r, y) => [[r[1], r[3] || "var(--a)"], [r[2], "var(--b)"]]
+    .filter(([v]) => v !== null)
+    .map(([v, c], j) => ({ v, c, by: y + lab + 8 + j * gap }));
+  rows.forEach((r, i) => {
+    const y = top + i * rowH;
+    if (!narrow) s.appendChild(el("text", { x: L - 14, y: y + 36, "text-anchor": "end", "font-size": 17, "font-weight": 700 }, r[0]));
+    bars(r, y).forEach(b => {
+      s.appendChild(el("rect", { x: L, y: b.by, width: W, height: barH, rx: 4, fill: "var(--faint)", opacity: .45 }));
+      s.appendChild(el("rect", { x: L, y: b.by, width: W * b.v / 100, height: barH, rx: 4, fill: b.c }));
+    });
+  });
+  const mx = L + W / 2;
+  s.appendChild(el("line", { x1: mx, x2: mx, y1: top, y2: H - 6, stroke: "var(--fg)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
+  /* 窄版標籤與數字最後畫、加底色描邊，壓在 50% 虛線上也看得清楚 */
+  if (narrow) rows.forEach((r, i) => s.appendChild(el("text", { x: L, y: top + i * rowH + 20, "font-size": 15, "font-weight": 700, class: "val" }, r[0])));
+  rows.forEach((r, i) => bars(r, top + i * rowH).forEach(b => {
+    s.appendChild(el("text", { x: L + W * b.v / 100 + 6, y: b.by + barH - 5, "font-size": narrow ? 14 : 15, "font-weight": 700, class: "val" }, b.v + "%"));
+  }));
+  box.appendChild(s);
+}
+/* 定期定額照扣 1～20 年（dca_1_20.py，資料到 2026-11-26）：賺錢機率、年化中位；上下兩張折線圖 */
+const DCA_WIN = { a: [75, 81, 92, 97, 97, 97, 98, 98, 99, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
+                  b: [79, 83, 92, 97, 97, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100] };
+const DCA_IRR = { a: [13.0, 12.3, 11.0, 10.5, 10.4, 10.5, 10.1, 9.3, 9.3, 9.1, 9.1, 8.9, 8.9, 9.0, 9.6, 10.2, 10.5, 10.6, 10.9, 11.1],
+                  b: [13.4, 12.6, 11.5, 10.5, 10.2, 10.4, 10.4, 10.1, 10.5, 10.6, 10.9, 11.3, 11.3, 11.4, 11.8, 12.2, 12.4, 12.1, 12.4, 12.8] };
+function linePanel(s, y0, w, title, data, lo, hi, ticks, fmt, marks, markFmt = fmt) {
+  /* in：折線從刻度右邊再內縮，第 1 年的數字才不會壓到左側刻度 */
+  const padL = 44, padR = 30, inn = 22, top = y0 + 30, ph = 150, x = h => padL + inn + (h - 1) / 19 * (w - padL - inn - padR);
+  const y = v => top + (hi - v) / (hi - lo) * ph;
+  s.appendChild(el("text", { x: 4, y: y0 + 16, "font-size": 15, "font-weight": 700 }, title));
+  ticks.forEach(t => {
+    s.appendChild(el("line", { x1: padL, x2: w - padR, y1: y(t), y2: y(t), stroke: "var(--faint)", "stroke-width": 1 }));
+    s.appendChild(el("text", { x: padL - 6, y: y(t) + 4, "text-anchor": "end", "font-size": 13, class: "mut" }, fmt(t)));
+  });
+  [1, 5, 10, 15, 20].forEach(h => s.appendChild(el("text", { x: x(h), y: top + ph + 20, "text-anchor": "middle", "font-size": 13, class: "mut" }, h + " 年")));
+  [["a", "var(--a)", 18], ["b", "var(--b)", -9]].forEach(([k, c]) => {
+    s.appendChild(el("polyline", { points: data[k].map((v, i) => `${x(i + 1)},${y(v)}`).join(" "), fill: "none", stroke: c, "stroke-width": 3 }));
+  });
+  /* 數字：大盤標在線下方、0050 標在線上方，最後畫、加底色描邊 */
+  [["a", "var(--a)", 19], ["b", "var(--b)", -9]].forEach(([k, c, dy]) => marks.forEach(h => {
+    const v = data[k][h - 1];
+    s.appendChild(el("circle", { cx: x(h), cy: y(v), r: 4, fill: c }));
+    s.appendChild(el("text", { x: x(h), y: y(v) + dy, "text-anchor": "middle", "font-size": 13, "font-weight": 700, class: "val", style: `fill:${c}` }, markFmt(v)));
+  }));
+  return top + ph + 30;
+}
+function dcaChart(box, w) {
+  const marks = w < 560 ? [1, 5, 10, 20] : [1, 3, 6, 10, 15, 20];
+  const s = el("svg", { role: "img" });
+  let yb = linePanel(s, 0, w, "賺錢機率", DCA_WIN, 70, 100, [70, 80, 90, 100], v => v + "%", marks);
+  yb = linePanel(s, yb + 14, w, "年化報酬（中位數）", DCA_IRR, 8, 14, [8, 10, 12, 14], v => v + "%", marks, v => v.toFixed(1) + "%");
+  s.setAttribute("viewBox", `0 0 ${w} ${yb + 4}`);
+  box.appendChild(s);
+}
+const CHARTS = {
+  c1: [["加重深檔", 13, 26], ["9 檔平均分", 12, 22], ["等 -30% 以下才投", 12, 23]],
+  c2: [["立刻全投", 52, 58], ["建議範例＋12 個月期限", 56, 58], ["全押 -10%", 73, 37]],
+  c3: [["12 個月投完", 38, 32], ["36 個月投完", 23, 25], ["100 個月投完", 11, 13]],
+  /* 起點已跌約 20%（raise_dca.py -25 -15，0050 3 年 40 個期間） */
+  c3b: [["12 個月投完", 18, null, "var(--b)"], ["24 個月投完", 10, null, "var(--b)"], ["36 個月投完", 10, null, "var(--b)"]],
+  c5: [["Vanguard 美國", 67, null, "var(--cash)"], ["Vanguard 英國", 67, null, "var(--cash)"], ["本機 台股", 68, 71]],
+};
+let lastW = 0;
+function renderAll() {
+  const w0 = document.getElementById("c1").clientWidth;
+  if (!w0 || w0 === lastW) return;
+  lastW = w0;
+  for (const id in CHARTS) {
+    const box = document.getElementById(id);
+    box.innerHTML = "";
+    winChart(box, CHARTS[id], box.clientWidth);
+  }
+  const c4 = document.getElementById("c4");
+  c4.innerHTML = "";
+  dcaChart(c4, c4.clientWidth);
+}
+renderAll();
+let rt;
+window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
+</script>
+</html>

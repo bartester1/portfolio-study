@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高股息 ETF 怎麼選</title>
+<style>
+:root{--bg:#f6f5f1;--card:#ffffff;--fg:#1d2320;--muted:#5d6762;--line:#e4e2da;
+--pri:#1f7a5c;--pri-d:#155c45;--pri-bg:#e7f3ee;--warn:#9a5b00;--warn-bg:#fff6e5;--warn-line:#f1d29a;
+--bad:#b3261e;--bad-bg:#fdecea;--c1:#2f6fb3;--c1-bg:#e8f0fa;--c2:#1f7a5c;--c2-bg:#e7f3ee;--c3:#b4572b;--c3-bg:#fbeee6;
+--sh:0 1px 2px rgba(20,30,25,.05),0 4px 14px rgba(20,30,25,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2220;--fg:#e9ece9;--muted:#a3ada7;--line:#2e3532;
+--pri:#5cc59d;--pri-d:#7fd6b3;--pri-bg:#1d3029;--warn:#f0b75a;--warn-bg:#2d2618;--warn-line:#5a4a26;--bad:#ff8a80;--bad-bg:#3a2220;
+--c1:#7fb0e6;--c1-bg:#1c2a3a;--c2:#5cc59d;--c2-bg:#1d3029;--c3:#eb9a72;--c3-bg:#3a261d;--sh:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.8 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:4px;align-items:center;height:58px;overflow-x:auto;scrollbar-width:none}
+header.top .brand{font-weight:700;color:var(--fg);text-decoration:none;margin-right:10px;white-space:nowrap}
+header.top a.nav{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap;font-size:16px}
+header.top a.nav.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
+.hero{padding:30px 0 18px}
+a.back{display:inline-block;margin-top:22px;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--pri-d);text-decoration:none;font-weight:700;font-size:18px}
+a.back:hover,a.back:focus-visible{border-color:var(--pri);outline:none}
+.kicker{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--pri);background:var(--pri-bg);padding:4px 12px;border-radius:999px}
+h1{font-size:38px;line-height:1.3;margin:14px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:21px;margin:0}
+.key{margin:22px 0 8px;background:var(--pri);color:#fff;border-radius:var(--r);padding:22px 24px;font-size:23px;line-height:1.65;box-shadow:var(--sh)}
+.key b{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (prefers-color-scheme:dark){.key{background:var(--pri-bg);color:var(--fg)}.key b{color:var(--pri-d)}}
+section{margin:42px 0}
+h2{font-size:27px;margin:0 0 14px;display:flex;align-items:center;gap:12px;line-height:1.35}
+h2 .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid .card h3{margin:0 0 8px;font-size:21px}
+.grid .card p{margin:0;color:var(--muted);font-size:18.5px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.t-good{background:var(--pri-bg);color:var(--pri-d)}.t-warn{background:var(--warn-bg);color:var(--warn)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:14px 18px 14px 66px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--pri-bg);color:var(--pri-d);font-weight:700;display:flex;align-items:center;justify-content:center}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{position:relative;padding:8px 0 8px 34px}
+.ticks li::before{content:"✓";position:absolute;left:4px;top:8px;color:var(--pri);font-weight:700}
+.ticks.no li::before{content:"✕";color:var(--bad)}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r);padding:18px 22px}
+.warn h3{margin:0 0 6px;color:var(--warn);font-size:19px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (max-width:560px){.months{grid-template-columns:repeat(3,1fr)}}
+.m{border-radius:12px;padding:10px 6px;text-align:center;font-weight:700;line-height:1.35}
+.m small{display:block;font-weight:600;font-size:15px;opacity:.85}
+.e1{background:var(--c1-bg);color:var(--c1)}.e2{background:var(--c2-bg);color:var(--c2)}.e3{background:var(--c3-bg);color:var(--c3)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:16px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.legend .e1,.legend .e2,.legend .e3{background:none}
+table{width:100%;border-collapse:collapse;font-size:19px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:16px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.tbl.num td{white-space:nowrap}@media (max-width:560px){th,td{padding:10px 8px}}
+.big{font-size:28px;font-weight:800;color:var(--pri-d)}
+.note{font-size:17px;color:var(--muted);margin:10px 0 0}
+.pagecards{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}@media (max-width:640px){.pagecards{grid-template-columns:1fr}header.top .brand{display:none}}
+a.pc{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+a.pc:hover,a.pc:focus-visible{transform:translateY(-2px);border-color:var(--pri);outline:none}
+a.pc .ic{font-size:34px;line-height:1}
+a.pc h3{margin:10px 0 6px;font-size:23px}
+a.pc p{margin:0;color:var(--muted);font-size:18.5px}
+a.pc .go{display:inline-block;margin-top:12px;color:var(--pri);font-weight:700;font-size:16px}
+.entries{display:flex;flex-direction:column;gap:14px}
+a.entry{display:flex;align-items:center;gap:18px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+a.entry:hover,a.entry:focus-visible{transform:translateY(-2px);border-color:var(--pri);outline:none}
+a.entry .age{flex:none;width:104px;text-align:center;border-radius:14px;padding:12px 4px;font-weight:800;font-size:24px;line-height:1.2;white-space:nowrap}
+a.entry .age small{display:block;font-size:13.5px;font-weight:600;opacity:.85;margin-top:2px}
+a.entry .tx{flex:1;min-width:0}
+a.entry h3{margin:0 0 4px;font-size:22px}
+a.entry p{margin:0;color:var(--muted);font-size:17.5px;line-height:1.6}
+a.entry .arr{flex:none;font-size:26px;color:var(--pri)}
+.a1{background:var(--c1-bg);color:var(--c1)}.a2{background:var(--c2-bg);color:var(--c2)}.a3{background:var(--c3-bg);color:var(--c3)}.a0{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.sub{font-size:18px;color:var(--muted);font-weight:700;margin:30px 0 12px}
+@media (max-width:560px){a.entry{gap:14px;padding:16px}a.entry .age{width:92px;font-size:21px}a.entry h3{font-size:20px}a.entry .arr{display:none}}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:17px}
+footer p{margin:6px 0}
+@media (max-width:560px){body{font-size:19px}h1{font-size:31px}h2{font-size:24px}.key{font-size:21px;padding:18px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="index.html">‹ 回首頁</a>
+<div class="hero"><span class="kicker">退休族 · 高股息 ETF</span><h1>0056、00878、00919、00713、00731 怎麼選</h1><p class="lead">給長輩看的白話比較：每檔一句話、好處、要小心的地方。</p></div>
+<div class="key">怕跌就以 <b>00713</b> 為主；想每個月都有錢，再配 <b>0056、00878、00919</b>。<b>00731</b> 跟 00713 很像，但規模小、買賣的人少，當備胎就好。</div>
+
+<section>
+<h2><span class="n">1</span>先看一張表</h2>
+<div class="tbl"><table>
+<thead><tr><th style="width:36%">ETF・幾月發錢</th><th>一句話・適合誰</th></tr></thead>
+<tbody>
+<tr><td><span class="big" style="font-size:24px">0056</span><br><span style="color:var(--muted);font-size:16px">1、4、7、10 月</span></td><td>最老牌、最多人買<br><span style="color:var(--muted)">👉 想要「名牌」、安心的長輩</span></td></tr>
+<tr><td><span class="big" style="font-size:24px">00878</span><br><span style="color:var(--muted);font-size:16px">2、5、8、11 月</span></td><td>規模最大，波動比 0056 小<br><span style="color:var(--muted)">👉 大部分長輩</span></td></tr>
+<tr><td><span class="big" style="font-size:24px">00919</span><br><span style="color:var(--muted);font-size:16px">3、6、9、12 月</span></td><td>配得多，但起伏也比較大<br><span style="color:var(--muted)">👉 想多領一點、跌了不會慌的人</span></td></tr>
+<tr><td><span class="big" style="font-size:24px">00713</span><br><span style="color:var(--muted);font-size:16px">3、6、9、12 月</span></td><td>專挑「不太會跳」的股票，最穩<br><span style="color:var(--muted)">👉 <b>心臟不強、最怕跌的長輩</b></span></td></tr>
+<tr><td><span class="big" style="font-size:24px">00731</span><br><span style="color:var(--muted);font-size:16px">季配（月份要再確認）</span></td><td>跟 00713 一樣走「穩」路線<br><span style="color:var(--muted)">👉 已經有 00713、想多一檔分散的人</span></td></tr>
+</tbody></table></div>
+<p class="note">四檔（0056、00878、00919、00713）一起買，每個月都有一檔發錢。</p>
+</section>
+
+<section>
+<h2><span class="n">2</span>每一檔的好處和要小心的地方</h2>
+<div class="grid">
+<div class="card"><span class="tag t-good">0056 元大高股息</span><h3>最老牌的名牌</h3><p>👍 最多人持有，長輩最熟悉；1、4、7、10 月發錢。<br>⚠️ 2008 年跟大盤一樣跌了一半，沒有比較抗跌；近幾年起伏比 00878、00713 大。</p></div>
+<div class="card"><span class="tag t-good">00878 國泰永續高股息</span><h3>規模最大、比較穩</h3><p>👍 台灣規模最大的高股息 ETF，近幾年最大跌幅約 2 成，比 0056 小；2、5、8、11 月發錢。<br>⚠️ 2020 年才上市，沒經歷過大金融海嘯。</p></div>
+<div class="card"><span class="tag t-warn">00919 群益台灣精選高息</span><h3>配得多，起伏也大</h3><p>👍 近一年配息率最高（約 12%），3、6、9、12 月發錢。<br>⚠️ 2022 年才上市，資料最短；一年內最多曾跌約 2 成；配得多不等於賺得多。</p></div>
+<div class="card"><span class="tag t-good">00713 元大台灣高息低波</span><h3>最穩，最適合怕跌的人</h3><p>👍 專挑波動小的高股息股；近幾年最大跌幅約 1 成 5～1 成 8，是這幾檔裡最小的；3、6、9、12 月發錢。<br>⚠️ 配息率比其他幾檔低（約 6%）；股市大漲時漲得比較少。</p></div>
+<div class="card"><span class="tag t-warn">00731 復華富時高息低波</span><h3>穩，但規模小</h3><p>👍 一樣走「高息低波」，一半左右是金融股和電信，跟 00713 可以互相分散。<br>⚠️ 規模小（約 20 億）、一天成交只有幾十張，想賣時不一定賣得到好價錢；除息月份各網站寫法不一樣，要先問營業員。</p></div>
+</div>
+</section>
+
+<section>
+<h2><span class="n">3</span>為什麼這些適合長輩</h2>
+<ol class="steps">
+<li><b>每個月有錢進帳</b>：除息月份錯開，像自己發薪水給自己。</li>
+<li><b>不用自己判斷買賣</b>：設定好自動買，之後只要領錢。</li>
+<li><b>跌了不用賣</b>：生活費靠配息和定存，股價跌了也不必賣股票換錢。</li>
+<li><b>一檔就有幾十家公司</b>：比只買一兩檔名牌股票安全。</li>
+</ol>
+</section>
+
+<section>
+<h2><span class="n">4</span>要誠實說的一件事</h2>
+<div class="warn">
+<h3>高股息的總報酬，其實比 0050 少</h3>
+<p>過去十幾年，0050（台灣前 50 大公司）連配息一起算，每年賺得比 0056 多約 4 個百分點。換成高股息，是用<b>少賺一點</b>，換來<b>每個月有錢、跌了不用賣、比較睡得著</b>。會照紀律、跌了不慌的人，留在 0050 每月賣一點，歷史上錢會更多。</p>
+</div>
+</section>
+
+<section>
+<h2><span class="n">5</span>建議怎麼搭</h2>
+<div class="grid">
+<div class="card"><h3>🛡️ 最怕跌</h3><p>00713 放最多，再配 0056、00878，每個月都有錢。</p></div>
+<div class="card"><h3>💰 想多領一點</h3><p>0056、00878、00919、00713 四檔各買一些。</p></div>
+<div class="card"><h3>🧩 想再多分散</h3><p>3、6、9、12 月那組，可以把 00713 分一點到 00731；先跟營業員確認它的除息月份。</p></div>
+</div>
+<p class="note">這是一般觀念整理，不是投資建議；買什麼、買多少請自己決定。配息月份與金額以各投信公告為準。</p>
+</section>
+
+</main>
+<footer><div class="wrap">
+<p>這裡是整理給家人看的一般觀念，不是投資建議；買什麼、買多少，請自己決定。</p>
+<p>數字以 2026-11 為準；ETF 配息月份與金額以各投信公告為準。</p>
+</div></footer>
+</body>
+</html>

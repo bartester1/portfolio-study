@@ -6,7 +6,7 @@
 import json, pathlib, re, sys
 
 SITE_NAV = [("index.html", "首頁"), ("life_0_18.html", "0～18 歲"), ("life_25_65.html", "25～65 歲"),
-            ("life_65plus.html", "65 歲以上"), ("basics.html", "閒錢怎麼投"), ("qa_counterview.html", "要小心的說法")]
+            ("life_65plus.html", "65 歲以上"), ("basics.html", "閒錢怎麼投"), ("qa_counterview.html", "要小心的說法"), ("etf_pick.html", "高股息 ETF 怎麼選")]
 
 CSS = """
 :root{--bg:#f6f5f1;--card:#ffffff;--fg:#1d2320;--muted:#5d6762;--line:#e4e2da;

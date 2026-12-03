@@ -31,6 +31,11 @@ svg .m{fill:var(--mut)}
 .lg{font-size:14px;color:var(--mut);margin-top:4px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 .note{font-size:14px;color:var(--mut);border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
+.mx{border-collapse:collapse;width:100%;max-width:440px;margin-top:12px;font-size:15px}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx th{font-weight:600;color:var(--mut);font-size:13.5px}
+.mx td.t{font-weight:700}
 </style>
 </head>
 <body>
@@ -88,6 +93,13 @@ svg .m{fill:var(--mut)}
     <text x="149" y="172" class="m">今天物價 14.8</text>
     </g></svg>
   <div class="lg"><span class="sw" style="background:var(--a)"></span>當年的錢　<span class="sw" style="background:var(--a2)"></span>換成今天的物價（每年通膨 2%）</div>
+  <table class="mx">
+    <tr><th>每月（萬）</th><th>配息<br>（稅後）</th><th>勞保</th><th>勞退</th><th>合計</th></tr>
+    <tr><td>65 歲</td><td>22.1</td><td>2.8</td><td>2.5</td><td class="t">27.3</td></tr>
+    <tr><td>73 歲</td><td>26.0</td><td>5.8</td><td>5.2</td><td class="t">37.0</td></tr>
+    <tr><td>85 歲</td><td>26.8</td><td>5.8</td><td>2.7</td><td class="t">35.3</td></tr>
+  </table>
+  <div class="lg">一般情況、當年的錢。65 歲只有先生的勞保、勞退；73 歲起加上太太的。85 歲時先生的勞退已領完（84 歲），只剩太太的 2.7。配息已扣二代健保和股利稅（73 歲以後有退稅）。四捨五入，合計可能差 0.1。</div>
 </div>
 
 <div class="qa">

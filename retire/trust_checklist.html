@@ -233,7 +233,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 <p class="lead">這份清單用來和律師、信託銀行討論。目標是<b>夫妻都過世後，財產由銀行信託每月照顧女兒，錢與人分開管</b>：監護人照顧生活，信託負責付錢，信託監察人負責查核。<b>「我們的決定」欄先空白，現場和律師一起填</b>；金額、人選由我們夫妻決定，請律師把機制寫進條款。</p>
 <div class="jump">
 <a href="#p1"><div class="ic">📁</div><b>帶去前準備</b><span>要帶的資料、已查證的稅務數字。</span></a>
-<a href="#p2"><div class="ic">📜</div><b>條款清單</b><span>遺囑、遺囑信託、保險金信託、夫妻都走後。</span></a>
+<a href="#p2"><div class="ic">📜</div><b>條款清單</b><span>遺囑、信託、夫妻都走後、高股息信託架構。</span></a>
 <a href="#s-status"><div class="ic">❓</div><b>要問律師的</b><span>還沒決定、要律師判斷的事。</span></a>
 </div>
 </div></div>
@@ -249,6 +249,10 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 <a href="#s-trust" data-s="s-trust">遺囑信託</a>
 <a href="#s-ins" data-s="s-ins">保險金信託</a>
 <a href="#s-both" data-s="s-both">夫妻都走後</a>
+<a href="#s-arch" data-s="s-arch">信託架構</a>
+<a href="#s-flow" data-s="s-flow">股息流向</a>
+<a href="#s-need" data-s="s-need">本金</a>
+<a href="#s-cost" data-s="s-cost">成本</a>
 <a href="#s-status" data-s="s-status">要問律師</a>
 </div></nav>
 
@@ -259,9 +263,9 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 
 <h3 id="s-steps"><span class="num">1</span>怎麼用這份清單</h3>
 <ol class="steps">
-<li><b>出發前</b> —— 照第 2 節備資料，夫妻先討論第 4～7 節「我們的決定」欄。</li>
-<li><b>見律師</b> —— 逐列確認條款寫法，不確定的打勾留到第 8 節。</li>
-<li><b>見銀行</b> —— 拿第 5、6 節問 2～3 家信託銀行的收費與可接受的條款。</li>
+<li><b>出發前</b> —— 照第 2 節備資料，夫妻先討論第 4～11 節「我們的決定」欄。</li>
+<li><b>見律師</b> —— 逐列確認條款寫法，不確定的打勾留到第 12 節。</li>
+<li><b>見銀行</b> —— 拿第 5、6、11 節問 2～3 家信託銀行的收費與可接受的條款。</li>
 </ol>
 
 <h3 id="s-docs"><span class="num">2</span>要帶的資料</h3>
@@ -293,18 +297,33 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 <div class="wrap"><section>
 
 <h3 id="s-will"><span class="num">4</span>遺囑（夫妻各一份、公證）</h3>
-<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>互相對應</td><td>兩份內容互為鏡像；寫明先後過世、同時過世各怎麼處理</td><td>同時過世時沒寫清楚，財產可能走法定繼承</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>先過世一方的財產</td><td>全給配偶，或一部分直接進女兒的信託</td><td>影響特留分、剩餘財產差額分配與遺產稅</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>未成年期間監護人</td><td>指定監護人＋備位（民法 1093）</td><td>沒指定就依法定順序或由法院選</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>成年後監護人偏好</td><td>寫希望由誰當監護人，供法院參考</td><td>成年後監護人由法院選定，遺囑只能表達意願</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>遺囑執行人</td><td>指定執行人＋備位，負責交付遺囑信託</td><td>遺囑信託要靠執行人辦理移轉</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr></tbody></table></div>
+<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>互相對應</td><td>兩份內容互為鏡像；寫明先後過世、同時過世各怎麼處理</td><td>同時過世時沒寫清楚，財產可能走法定繼承</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>先過世一方的財產</td><td>全給配偶，或一部分直接進女兒的信託</td><td>影響特留分、剩餘財產差額分配與遺產稅</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>未成年期間監護人</td><td>指定監護人＋備位（民法 1093）</td><td>沒指定就依法定順序或由法院選</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>成年後監護人偏好</td><td>寫希望由誰當監護人，供法院參考</td><td>成年後監護人由法院選定，遺囑只能表達意願</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>遺囑執行人</td><td>指定執行人＋備位，負責交付遺囑信託</td><td>遺囑信託要靠執行人辦理移轉</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr></tbody></table></div>
 
 <h3 id="s-trust"><span class="num">5</span>遺囑信託條款</h3>
-<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>受託人</td><td>哪家銀行；銀行不續任時的接手方式</td><td>信託存續數十年，要能換受託人</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>信託財產</td><td>股票要賣掉或保留 ETF、可投資的標的；房子要賣、出租或留著住；現金</td><td>財產若直接給受監護人，監護人只能買公債、可轉讓定存單等，房子處分要法院許可（民法 1101）</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>每月給付</td><td>金額、每年依物價調整的方式、匯入哪個帳戶、能否直接付給機構</td><td>固定生活費＋防通膨</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>額外支出</td><td>醫療、安置、輔具實報實銷；超過多少錢要信託監察人同意</td><td>大額支出要有人把關</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>信託監察人</td><td>人選＋備位；權限：同意大額支出、查帳、更換受託人；報酬</td><td>錢由第三方查核，不只靠銀行</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>和監護人的分工</td><td>監護人負責照顧生活，錢由信託支付；監護人報酬由信託支付</td><td>人與錢分開，避免挪用</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>社會補助</td><td>給付方式會不會影響補助的資產審查</td><td>財產直接登記在她名下，可能失去補助資格</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>費用與報告</td><td>簽約費、每年管理費率、多久提出一次報告</td><td>長期成本與透明度</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>期間與剩餘財產</td><td>存續到女兒終身；她過世後剩下的財產歸誰（親屬或公益）</td><td>沒寫清楚會變成她的遺產，走法定繼承</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr></tbody></table></div>
+<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>受託人</td><td>哪家銀行；銀行不續任時的接手方式</td><td>信託存續數十年，要能換受託人</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>信託財產</td><td>股票要賣掉或保留 ETF、可投資的標的；房子要賣、出租或留著住；現金</td><td>財產若直接給受監護人，監護人只能買公債、可轉讓定存單等，房子處分要法院許可（民法 1101）</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>每月給付</td><td>金額、每年依物價調整的方式、匯入哪個帳戶、能否直接付給機構</td><td>固定生活費＋防通膨</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>額外支出</td><td>醫療、安置、輔具實報實銷；超過多少錢要信託監察人同意</td><td>大額支出要有人把關</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>信託監察人</td><td>人選＋備位；權限：同意大額支出、查帳、更換受託人；報酬</td><td>錢由第三方查核，不只靠銀行</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>和監護人的分工</td><td>監護人負責照顧生活，錢由信託支付；監護人報酬由信託支付</td><td>人與錢分開，避免挪用</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>社會補助</td><td>給付方式會不會影響補助的資產審查</td><td>財產直接登記在她名下，可能失去補助資格</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>費用與報告</td><td>簽約費、每年管理費率、多久提出一次報告</td><td>長期成本與透明度</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>期間與剩餘財產</td><td>存續到女兒終身；她過世後剩下的財產歸誰（親屬或公益）</td><td>沒寫清楚會變成她的遺產，走法定繼承</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr></tbody></table></div>
 
 <h3 id="s-ins"><span class="num">6</span>保險金信託</h3>
-<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>保單設定</td><td>要保人、被保險人、受益人；理賠金直接進信託</td><td>理賠金不經監護人之手</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>和遺囑信託合併</td><td>同一家銀行、同一套給付條款</td><td>合併管理、少一份費用</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>保額</td><td>要補多大的終身生活費缺口</td><td>金額由夫妻決定，律師或保險顧問協助試算</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>稅務</td><td>指定受益人的保險金是否計入遺產；實質課稅的風險</td><td>避免被國稅局認定為規避遺產稅</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr></tbody></table></div>
+<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>保單設定</td><td>要保人、被保險人、受益人；理賠金直接進信託</td><td>理賠金不經監護人之手</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>和遺囑信託合併</td><td>同一家銀行、同一套給付條款</td><td>合併管理、少一份費用</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>保額</td><td>要補多大的終身生活費缺口</td><td>金額由夫妻決定，律師或保險顧問協助試算</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>稅務</td><td>指定受益人的保險金是否計入遺產；實質課稅的風險</td><td>避免被國稅局認定為規避遺產稅</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr></tbody></table></div>
 
 <h3 id="s-both"><span class="num">7</span>夫妻都過世之後</h3>
-<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>財產歸屬</td><td>全部財產進遺囑信託；房子依第 5 節的方式處理</td><td>確保集中在同一個信託管理</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>監護人</td><td>法院選定；遺囑寫明偏好的人選</td><td>監護人管生活，信託監察人管錢</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>住處與安置</td><td>住哪裡、機構選擇、緊急聯絡人</td><td>沒寫清楚時，監護人難以決定</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>同時過世</td><td>兩份遺囑都適用同一套安排</td><td>避免兩份遺囑互相矛盾</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr></tbody></table></div>
+<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>財產歸屬</td><td>全部財產進遺囑信託；房子依第 5 節的方式處理</td><td>確保集中在同一個信託管理</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>監護人</td><td>法院選定；遺囑寫明偏好的人選</td><td>監護人管生活，信託監察人管錢</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>住處與安置</td><td>住哪裡、機構選擇、緊急聯絡人</td><td>沒寫清楚時，監護人難以決定</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>同時過世</td><td>兩份遺囑都適用同一套安排</td><td>避免兩份遺囑互相矛盾</td><td style='min-width:150px'><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr></tbody></table></div>
 
-<h3 id="s-status"><span class="num">8</span>要問律師的</h3>
+<h3 id="s-arch"><span class="num">8</span>高股息信託架構：角色</h3>
+<p class="intro">高股息 ETF 交給銀行信託，由股息支付女兒的生活費；<b>錢與人分開管</b>，不靠親友擔任監護人。</p>
+<div class='tw'><table><thead><tr><th>角色</th><th>由誰擔任</th><th>負責什麼／為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>受託人</td><td>銀行</td><td>持有 ETF、收股息、每月給付；專業保管、可以長期存續</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>信託監察人</td><td>律師事務所、會計師或社福財團法人</td><td>查帳、同意大額支出、必要時更換受託銀行；受託銀行不能兼任，否則等於自己監督自己</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>監護人（成年後）</td><td>由法院選定；遺囑寫明希望的社福機構或主管機關（民法 1111）</td><td>照顧生活、醫療、安置；法人人選要先確認對方願意承接</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>諮詢單位</td><td>新竹苗栗地區的身障家長協會、社福財團法人</td><td>安置資源；也可以請它們當監察人或監護人人選</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr></tbody></table></div>
+
+<h3 id="s-flow"><span class="num">9</span>股息流向（信託契約的給付規則）</h3>
+<div class='tw'><table><thead><tr><th>順序</th><th>規則</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>① 每月給付</td><td>每月 5～6 萬（以簽約當年幣值計，每年依 CPI 調整），匯入生活帳戶或直接付給機構</td><td>生活費固定、不被通膨吃掉</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>② 準備金</td><td>信託內維持 2～3 年生活費，存定存或貨幣型基金，由受託銀行保管</td><td>股息被砍時有緩衝；放在信託裡，不受民法 1101 投資限制，也不會讓她名下資產變多而影響補助</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>③ 再投入</td><td>準備金滿了以後，多出來的股息再買回 ETF</td><td>高股息 ETF 價格長期大致持平；不再投入，本金的實際購買力每年會被通膨吃掉約 2%</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>④ ETF 清單</td><td>寫一份可投資清單，例如 0056、00878、00919 分散持有；某一檔下市或合併時由受託人轉換</td><td>避免單一 ETF 出問題就中斷</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>⑤ 準備金不足時</td><td>準備金低於多少時要減少給付，還是可以賣 ETF</td><td>規則要先寫清楚，受託人才有依據</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr></tbody></table></div>
+
+<h3 id="s-need"><span class="num">10</span>要多少本金才能永續（模型估算）</h3>
+<p class="intro">本金 ＝ 每年支出 ÷（殖利率 − 通膨 2%），以今天幣值計；<b>準備金另外算</b>（每月 5 萬時 120～180 萬、6 萬時 144～216 萬）。這張表還沒扣信託管理費和監察人報酬。</p>
+<div class='tw'><table><thead><tr><th>殖利率</th><th>每月 5 萬</th><th>每月 6 萬</th><th>為什麼</th></tr></thead><tbody><tr><td class='k'>5%</td><td>2,000 萬</td><td>2,400 萬</td><td>殖利率低時，要更多本金才夠</td></tr><tr><td class='k'>6%（中情境）</td><td>1,500 萬</td><td>1,800 萬</td><td>前面退休試算的中情境假設</td></tr><tr><td class='k'>7%</td><td>1,200 萬</td><td>1,440 萬</td><td>殖利率高時要的本金少，但股息被砍的風險也比較大</td></tr></tbody></table></div>
+<p class="note">房子沒有算進去：賣掉後放進信託，或出租收租金，都可以補足不夠的部分。<b>以上是模型估算，不是投資建議。</b></p>
+
+<h3 id="s-cost"><span class="num">11</span>還沒算到、要問清楚的成本</h3>
+<div class='tw'><table><thead><tr><th>項目</th><th>要問誰</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>信託管理費（每年按資產的 %）</td><td>2～3 家銀行</td><td>要從殖利率裡扣掉，直接影響第 10 節要多少本金</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>監察人／法人監護人的報酬</td><td>律師事務所、財團法人</td><td>每月固定支出</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>安置機構費用</td><td>當地協會、社會局</td><td>5～6 萬夠不夠，要看是住在家裡還是住機構</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr><tr><td class='k'>股息的稅與二代健保</td><td>律師或會計師</td><td>信託收益由受益人申報；單筆股息超過 2 萬元要扣 2.11% 補充保費</td><td><span style='white-space:nowrap'>☐ ＿＿＿＿</span></td></tr></tbody></table></div>
+
+<h3 id="s-status"><span class="num">12</span>要問律師的</h3>
 <div class="cards">
 <div class="card"><h4><span class="dot ok"></span>已查證</h4><ul>
 <li>2027 年免稅額與各項扣除額（第 3 節）</li>
@@ -327,7 +346,7 @@ footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
 
 </section></div>
 
-<footer><div class="wrap"><span>遺囑信託＋保險金信託律師清單 · 8 節</span><span>2026-12-04</span></div></footer>
+<footer><div class="wrap"><span>遺囑信託＋保險金信託律師清單 · 12 節</span><span>2026-12-04</span></div></footer>
 <div id="top" title="回到最上面">↑</div>
 <script>
 /* 複製鈕：data-sel 複製指定元素文字；data-pre 複製同一個 .codebox 裡的 pre */

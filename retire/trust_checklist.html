@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遺囑信託律師清單</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   Ops Doc 樣式 · 抽自 CpWebServices/api.html 與 RetestProbeMap_SPEC.html
+   單一 HTML、零外部依賴（不載字型、不載 CDN）、可直接列印成 PDF
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#ffffff; --alt:#f7f9fb;
+  --fg:#16191d; --muted:#5f6b7a; --faint:#8b95a3;
+  --line:#e3e8ee; --line2:#cfd7e0;
+  --pri:#0b6bcb; --pri-d:#075099; --pri-bg:#eef5fd; --pri-line:#bcd8f5;
+  --warn:#8a5a00; --warn-bg:#fff8e8; --warn-line:#f2d08a;
+  --ok:#146c43; --ok-bg:#eefaf3; --ok-line:#b7e2c9;
+  --bad:#b42318; --bad-bg:#fef3f2; --bad-line:#f4c4c0;
+  --code:#f2f5f8; --paper:#f5f5f5;
+  --r:10px;
+  --sh:0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+  --sh2:0 4px 12px rgba(16,24,40,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--fg);
+     font:16px/1.8 "Segoe UI","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+     -webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+code,pre{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace}
+code{font-size:13.5px;background:var(--code);padding:2px 6px;border-radius:4px;
+     border:1px solid rgba(0,0,0,.04);white-space:nowrap}
+pre{background:var(--code);border:1px solid var(--line);border-radius:var(--r);
+    padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.7;margin:0}
+pre code{background:none;border:0;padding:0;white-space:pre}
+pre b{color:var(--pri-d)}
+pre .cm{color:var(--muted)}
+a{color:var(--pri);text-underline-offset:2px}
+strong,b{font-weight:600}
+
+/* ── 頁首 ───────────────────────────── */
+.hero{background:linear-gradient(180deg,var(--pri-bg),var(--bg));border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:52px;padding-bottom:36px}
+.hero .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:1.4px;color:var(--pri);
+               background:#fff;border:1px solid var(--pri-line);display:inline-block;
+               padding:4px 11px;border-radius:20px}
+.hero h1{font-size:34px;line-height:1.3;margin:14px 0 10px;letter-spacing:-.4px}
+.hero p.lead{font-size:17.5px;color:var(--muted);margin:0;max-width:900px}
+.entry{margin-top:26px;background:#fff;border:1px solid var(--line2);border-left:4px solid var(--pri);
+       border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh)}
+.entry .lbl{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--pri);margin-bottom:7px}
+.entry .cnt{font-size:13.5px;color:var(--muted);margin-top:11px}
+.entry .cnt code{font-size:12.5px;white-space:normal}
+.jump{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.jump a{flex:1 1 260px;display:block;text-decoration:none;color:inherit;background:#fff;
+        border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px;
+        box-shadow:var(--sh);transition:.16s}
+.jump a:hover{border-color:var(--pri);box-shadow:var(--sh2);transform:translateY(-2px)}
+.jump .ic{font-size:26px;line-height:1}
+.jump b{display:block;font-size:17px;margin:8px 0 3px;color:var(--pri)}
+.jump span{font-size:14.5px;color:var(--muted);line-height:1.65;display:block}
+
+/* ── 固定導覽 ───────────────────────── */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;align-items:center;height:54px;overflow-x:auto}
+nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:7px 12px;
+      border-radius:7px;white-space:nowrap;transition:.13s}
+nav a:hover{background:var(--alt);color:var(--fg)}
+nav a.on{background:var(--pri-bg);color:var(--pri-d);font-weight:600}
+nav .sep{width:1px;height:22px;background:var(--line2);margin:0 8px;flex:none}
+
+/* ── 區段 ───────────────────────────── */
+.part{border-top:1px solid var(--line);background:var(--alt)}
+.part .wrap{padding:34px 26px}
+.part .tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:1.4px;
+           color:var(--pri);background:var(--pri-bg);border:1px solid var(--pri-line);
+           padding:4px 11px;border-radius:20px}
+.part h2{font-size:27px;margin:14px 0 6px;letter-spacing:-.3px}
+.part p{margin:0;color:var(--muted);font-size:16px;max-width:900px}
+section{padding:8px 0 4px}
+h3{font-size:21px;margin:44px 0 12px;padding-bottom:9px;border-bottom:2px solid var(--line);
+   scroll-margin-top:74px}
+h3 .num{color:var(--faint);font-weight:400;margin-right:10px;font-size:18px}
+h4{font-size:17px;margin:30px 0 10px;color:var(--pri-d)}
+p{margin:12px 0}
+p.intro{color:var(--muted);font-size:15.5px;max-width:940px}
+
+/* ── 步驟 ───────────────────────────── */
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:11px 0 11px 50px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:13px;width:32px;height:32px;
+  border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-weight:600;font-size:15px;box-shadow:var(--sh)}
+
+/* ── 圖 ─────────────────────────────── */
+.fig{margin:18px 0 34px}
+.figcap{font-size:17.5px;font-weight:600;margin:0 0 5px;display:flex;gap:11px;align-items:baseline;flex-wrap:wrap}
+.figcap .n{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:var(--pri);
+           background:var(--pri-bg);border:1px solid var(--pri-line);padding:3px 10px;border-radius:20px}
+.plate{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+       box-shadow:var(--sh);overflow-x:auto}
+.plate svg{width:100%;min-width:1040px;display:block}
+
+/* ── 提示框 ─────────────────────────── */
+.box{border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:18px 0;
+     background:#fff;box-shadow:var(--sh)}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.box.warn{border-color:var(--warn-line);background:var(--warn-bg);box-shadow:none}
+.box.ok{border-color:var(--ok-line);background:var(--ok-bg);box-shadow:none}
+.box.plain{background:var(--alt);box-shadow:none}
+.box h4{margin-top:0}
+.box.warn h4{color:var(--warn)}
+.box.ok h4{color:var(--ok)}
+
+/* ── 表格 ───────────────────────────── */
+.tw{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--sh);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--alt);font-weight:600;white-space:nowrap;font-size:14px;color:var(--muted);
+   letter-spacing:.2px}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfcfd}
+td.nw{white-space:nowrap}
+td.k{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.3px;padding:2px 9px;
+      border-radius:20px;white-space:nowrap}
+.pill.a{color:var(--pri-d);background:var(--pri-bg);border:1px solid var(--pri-line)}
+.pill.b{color:#7a3ea8;background:#f5eefd;border:1px solid #ddc6f2}
+.pill.both{color:var(--muted);background:var(--alt);border:1px solid var(--line2)}
+.pill.soft{color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line)}
+.pill.stop{color:var(--bad);background:var(--bad-bg);border:1px solid var(--bad-line)}
+.req{color:var(--bad);font-weight:600;font-size:13px}
+.opt{color:var(--faint);font-size:13px}
+
+/* ── 程式碼區塊 + 複製 ──────────────── */
+.codebox{position:relative;margin:14px 0 20px}
+.codebox>.hd{display:flex;align-items:center;gap:10px;background:var(--alt);
+   border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;padding:8px 14px;
+   font-size:13.5px;color:var(--muted)}
+.codebox>.hd b{color:var(--fg);font-size:14px}
+.codebox>.hd .sp{flex:1}
+.codebox pre{border-radius:0 0 var(--r) var(--r)}
+button.cp{border:1px solid var(--line2);background:#fff;border-radius:7px;cursor:pointer;
+          padding:4px 13px;font:inherit;font-size:13px;white-space:nowrap;transition:.13s;color:var(--muted)}
+button.cp:hover{background:var(--pri-bg);border-color:var(--pri);color:var(--pri-d)}
+button.cp.done{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.urlrow{display:flex;gap:9px;align-items:stretch}
+.urlrow code{flex:1;background:var(--code);border:1px solid var(--line);border-radius:7px;
+             padding:9px 11px;overflow-x:auto;display:block;font-size:13px;white-space:nowrap;
+             font-weight:600;color:var(--fg)}
+.note{font-size:13.8px;color:var(--muted);margin:13px 0 0;line-height:1.75}
+.note b{color:var(--warn)}
+
+/* ── 卡片 ───────────────────────────── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin:18px 0 6px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:#fff;
+      box-shadow:var(--sh);transition:.16s}
+.card:hover{border-color:var(--pri-line);box-shadow:var(--sh2)}
+.card h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding-bottom:11px;
+         border-bottom:1px solid var(--line);font-size:16.5px;color:var(--fg)}
+.card h4 .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok)}.dot.pri{background:var(--pri)}.dot.warn{background:#d99400}
+.card ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.75}
+.card li{margin:7px 0}
+.card li code{font-size:12.5px}
+/* 問題導向卡片（PART 1 給查資料的人） */
+.qcard .q{font-weight:600;font-size:16.5px;margin:0 0 7px;line-height:1.55}
+.qcard .d{color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.72}
+.qcard .go{display:inline-block;background:var(--pri);color:#fff;text-decoration:none;
+           padding:8px 17px;border-radius:7px;font-size:14.5px;font-weight:500}
+.qcard .go:hover{background:var(--pri-d)}
+
+/* ── 端點區塊（API 文件用） ─────────── */
+.ep{border:1px solid var(--line);border-radius:var(--r);margin:16px 0;overflow:hidden;
+    background:#fff;box-shadow:var(--sh);scroll-margin-top:74px}
+.ep>header{background:var(--alt);padding:12px 18px;border-bottom:1px solid var(--line);
+           display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.ep>header b{font-size:15.5px;font-family:"Cascadia Mono",Consolas,monospace;color:var(--pri-d)}
+.ep>header span{color:var(--muted);font-size:14px}
+.ep .body{padding:14px 18px 18px}
+.ep .tw{margin:0 0 14px;box-shadow:none}
+
+/* ── 問答 ───────────────────────────── */
+.qa{border-bottom:1px solid var(--line);padding:18px 0}
+.qa:last-child{border-bottom:0}
+.qa .q{font-weight:600;margin:0 0 6px;font-size:16.5px}
+.qa .a{margin:0;color:#2c333c}
+
+ul.tight{margin:12px 0;padding-left:22px;color:var(--muted)}
+ul.tight li{margin:7px 0}
+ul.tight b{color:var(--fg)}
+footer{border-top:1px solid var(--line);margin-top:60px;background:var(--alt)}
+footer .wrap{padding:28px 26px;font-size:14px;color:var(--muted);display:flex;
+             justify-content:space-between;gap:12px;flex-wrap:wrap}
+#top{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;
+     background:#fff;border:1px solid var(--line2);box-shadow:var(--sh2);cursor:pointer;
+     display:none;align-items:center;justify-content:center;font-size:19px;color:var(--muted)}
+#top:hover{color:var(--pri);border-color:var(--pri)}
+
+/* ── SVG 內文字（diagram-design 產的圖，字型改系統字） ── */
+.t-name { font: 600 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #2d3142; }
+.t-sub  { font: 400 9px 'Cascadia Mono',Consolas,monospace; fill: #4f5d75; }
+.t-subc { font: 400 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
+.t-tag  { font: 400 7px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.08em; }
+.t-lbl  { font: 400 8px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.06em; fill: #7a8399; }
+.t-lblc { font: 400 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #7a8399; }
+.t-zonec{ font: 500 12px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
+.t-leg  { font: 400 9px 'Segoe UI','Microsoft JhengHei',sans-serif; fill: #4f5d75; }
+.t-legh { font: 500 8px 'Cascadia Mono',Consolas,monospace; letter-spacing: 0.14em; fill: #4f5d75; }
+.t-field{ font: 400 9px 'Cascadia Mono',Consolas,monospace; fill: #4f5d75; }
+
+@media (max-width:820px){
+  .cards{grid-template-columns:1fr}
+  .hero h1{font-size:27px}.part h2{font-size:22px}
+}
+@media print{
+  nav,#top,.jump,button.cp{display:none}
+  body{font-size:10.5pt}
+  .card,.box,.tw,.fig,.codebox,.ep{box-shadow:none;break-inside:avoid}
+  .plate svg{min-width:0}
+  .hero{background:none}
+}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<span class="eyebrow">家庭規劃 · 給律師的清單 · 2026-12-04</span>
+<h1>遺囑信託＋保險金信託：給律師的清單</h1>
+<p class="lead">這份清單用來和律師、信託銀行討論。目標是<b>夫妻都過世後，財產由銀行信託每月照顧女兒，錢與人分開管</b>：監護人照顧生活，信託負責付錢，信託監察人負責查核。<b>「我們的決定」欄先空白，現場和律師一起填</b>；金額、人選由我們夫妻決定，請律師把機制寫進條款。</p>
+<div class="jump">
+<a href="#p1"><div class="ic">📁</div><b>帶去前準備</b><span>要帶的資料、已查證的稅務數字。</span></a>
+<a href="#p2"><div class="ic">📜</div><b>條款清單</b><span>遺囑、遺囑信託、保險金信託、夫妻都走後。</span></a>
+<a href="#s-status"><div class="ic">❓</div><b>要問律師的</b><span>還沒決定、要律師判斷的事。</span></a>
+</div>
+</div></div>
+
+<nav><div class="wrap">
+<a href="#p1" data-s="p1">📁 準備</a>
+<a href="#s-steps" data-s="s-steps">怎麼用</a>
+<a href="#s-docs" data-s="s-docs">帶去的資料</a>
+<a href="#s-tax" data-s="s-tax">稅務數字</a>
+<span class="sep"></span>
+<a href="#p2" data-s="p2">📜 條款</a>
+<a href="#s-will" data-s="s-will">遺囑</a>
+<a href="#s-trust" data-s="s-trust">遺囑信託</a>
+<a href="#s-ins" data-s="s-ins">保險金信託</a>
+<a href="#s-both" data-s="s-both">夫妻都走後</a>
+<a href="#s-status" data-s="s-status">要問律師</a>
+</div></nav>
+
+<div class="part" id="p1"><div class="wrap">
+<span class="tag">PART 1</span><h2>帶去前準備</h2><p>先備齊資料，律師才能直接談條款。</p>
+</div></div>
+<div class="wrap"><section>
+
+<h3 id="s-steps"><span class="num">1</span>怎麼用這份清單</h3>
+<ol class="steps">
+<li><b>出發前</b> —— 照第 2 節備資料，夫妻先討論第 4～7 節「我們的決定」欄。</li>
+<li><b>見律師</b> —— 逐列確認條款寫法，不確定的打勾留到第 8 節。</li>
+<li><b>見銀行</b> —— 拿第 5、6 節問 2～3 家信託銀行的收費與可接受的條款。</li>
+</ol>
+
+<h3 id="s-docs"><span class="num">2</span>要帶的資料</h3>
+<div class="tw"><table><thead><tr><th>資料</th><th>內容</th><th>為什麼</th><th>備妥</th></tr></thead><tbody>
+<tr><td class="k">資產清單</td><td>股票／ETF 帳戶與市值、兩棟房子（地址、貸款餘額）、存款、保單</td><td>決定信託財產範圍、估遺產稅</td><td>☐</td></tr>
+<tr><td class="k">家族成員</td><td>戶籍謄本、親屬系統表</td><td>確認繼承人與特留分</td><td>☐</td></tr>
+<tr><td class="k">人選名單</td><td>未成年期間監護人＋備位、成年後希望的監護人、信託監察人＋備位、遺囑執行人＋備位</td><td>每個角色都要有備位，避免人選過世或拒絕時卡住</td><td>☐</td></tr>
+<tr><td class="k">候選銀行</td><td>2～3 家信託銀行的簽約費、管理費率</td><td>信託存續很長，費率差距會累積</td><td>☐</td></tr>
+<tr><td class="k">女兒證明文件</td><td>證明影本（只給律師看，不放進契約本文）</td><td>判斷監護宣告與稅務扣除是否適用</td><td>☐</td></tr>
+</tbody></table></div>
+
+<h3 id="s-tax"><span class="num">3</span>已查證的稅務數字（2027 年起發生的繼承）</h3>
+<div class="tw"><table><thead><tr><th>項目</th><th>金額</th><th>為什麼要知道</th></tr></thead><tbody>
+<tr><td class="k">免稅額</td><td>1,492 萬</td><td>2026-12-01 財政部公告調高</td></tr>
+<tr><td class="k">配偶扣除額</td><td>553 萬</td><td>先過世一方的遺產，配偶可扣</td></tr>
+<tr><td class="k">子女扣除額</td><td>每人 56 萬；未成年者按距成年年數每年再加扣 56 萬</td><td>未成年期間過世時扣除較多</td></tr>
+<tr><td class="k">喪葬費扣除額</td><td>138 萬</td><td>固定扣除</td></tr>
+<tr><td class="k">身障特別扣除額</td><td>每人 693 萬（重度以上身障，或精神衛生法第 3 條第 1 項第 4 款「嚴重病人」，由專科醫師診斷認定）</td><td>是否適用要醫師判斷；適用時每次課稅約少 69 萬稅</td></tr>
+<tr><td class="k">贈與免稅額</td><td>每人每年 273 萬（夫妻 546 萬）</td><td>生前移入他益信託的額度</td></tr>
+<tr><td class="k">課稅級距</td><td>10%（5,621 萬以下）／15%（11,242 萬以下）／20%</td><td>2027 年未調整</td></tr>
+</tbody></table></div>
+<p class="note">來源：財政部 2026-12-01 公告的新聞報導、國稅局節稅手冊、全國法規資料庫精神衛生法。<b>「未成年加扣不滿一年是否算一年」、公證費用尚未查到</b>，請律師確認。</p>
+
+</section></div>
+
+<div class="part" id="p2"><div class="wrap">
+<span class="tag">PART 2</span><h2>條款清單</h2><p>每一列是一個要律師寫進文件的條款；右欄現場填。</p>
+</div></div>
+<div class="wrap"><section>
+
+<h3 id="s-will"><span class="num">4</span>遺囑（夫妻各一份、公證）</h3>
+<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>互相對應</td><td>兩份內容互為鏡像；寫明先後過世、同時過世各怎麼處理</td><td>同時過世時沒寫清楚，財產可能走法定繼承</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>先過世一方的財產</td><td>全給配偶，或一部分直接進女兒的信託</td><td>影響特留分、剩餘財產差額分配與遺產稅</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>未成年期間監護人</td><td>指定監護人＋備位（民法 1093）</td><td>沒指定就依法定順序或由法院選</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>成年後監護人偏好</td><td>寫希望由誰當監護人，供法院參考</td><td>成年後監護人由法院選定，遺囑只能表達意願</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>遺囑執行人</td><td>指定執行人＋備位，負責交付遺囑信託</td><td>遺囑信託要靠執行人辦理移轉</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr></tbody></table></div>
+
+<h3 id="s-trust"><span class="num">5</span>遺囑信託條款</h3>
+<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>受託人</td><td>哪家銀行；銀行不續任時的接手方式</td><td>信託存續數十年，要能換受託人</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>信託財產</td><td>股票要賣掉或保留 ETF、可投資的標的；房子要賣、出租或留著住；現金</td><td>財產若直接給受監護人，監護人只能買公債、可轉讓定存單等，房子處分要法院許可（民法 1101）</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>每月給付</td><td>金額、每年依物價調整的方式、匯入哪個帳戶、能否直接付給機構</td><td>固定生活費＋防通膨</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>額外支出</td><td>醫療、安置、輔具實報實銷；超過多少錢要信託監察人同意</td><td>大額支出要有人把關</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>信託監察人</td><td>人選＋備位；權限：同意大額支出、查帳、更換受託人；報酬</td><td>錢由第三方查核，不只靠銀行</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>和監護人的分工</td><td>監護人負責照顧生活，錢由信託支付；監護人報酬由信託支付</td><td>人與錢分開，避免挪用</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>社會補助</td><td>給付方式會不會影響補助的資產審查</td><td>財產直接登記在她名下，可能失去補助資格</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>費用與報告</td><td>簽約費、每年管理費率、多久提出一次報告</td><td>長期成本與透明度</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>期間與剩餘財產</td><td>存續到女兒終身；她過世後剩下的財產歸誰（親屬或公益）</td><td>沒寫清楚會變成她的遺產，走法定繼承</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr></tbody></table></div>
+
+<h3 id="s-ins"><span class="num">6</span>保險金信託</h3>
+<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>保單設定</td><td>要保人、被保險人、受益人；理賠金直接進信託</td><td>理賠金不經監護人之手</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>和遺囑信託合併</td><td>同一家銀行、同一套給付條款</td><td>合併管理、少一份費用</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>保額</td><td>要補多大的終身生活費缺口</td><td>金額由夫妻決定，律師或保險顧問協助試算</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>稅務</td><td>指定受益人的保險金是否計入遺產；實質課稅的風險</td><td>避免被國稅局認定為規避遺產稅</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr></tbody></table></div>
+
+<h3 id="s-both"><span class="num">7</span>夫妻都過世之後</h3>
+<div class='tw'><table><thead><tr><th>條款</th><th>要寫什麼</th><th>為什麼</th><th>我們的決定</th></tr></thead><tbody><tr><td class='k'>財產歸屬</td><td>全部財產進遺囑信託；房子依第 5 節的方式處理</td><td>確保集中在同一個信託管理</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>監護人</td><td>法院選定；遺囑寫明偏好的人選</td><td>監護人管生活，信託監察人管錢</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>住處與安置</td><td>住哪裡、機構選擇、緊急聯絡人</td><td>沒寫清楚時，監護人難以決定</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr><tr><td class='k'>同時過世</td><td>兩份遺囑都適用同一套安排</td><td>避免兩份遺囑互相矛盾</td><td style='min-width:150px'>☐ ＿＿＿＿＿</td></tr></tbody></table></div>
+
+<h3 id="s-status"><span class="num">8</span>要問律師的</h3>
+<div class="cards">
+<div class="card"><h4><span class="dot ok"></span>已查證</h4><ul>
+<li>2027 年免稅額與各項扣除額（第 3 節）</li>
+<li>未成年不能聲請監護宣告；滿 18 歲後才能聲請</li>
+<li>意定監護要公證；公證人 7 日內通知法院</li>
+</ul></div>
+<div class="card"><h4><span class="dot pri"></span>我們想要的結果</h4><ul>
+<li>財產盡量留給女兒，由信託每月照顧她的生活</li>
+<li>錢與人分開管：銀行、信託監察人、監護人各管一塊</li>
+<li>夫妻各自辦意定監護</li>
+</ul></div>
+<div class="card"><h4><span class="dot warn"></span>要律師判斷</h4><ul>
+<li>遺囑信託和現在就成立的生前信託怎麼選（遺囑信託有辦理空窗）</li>
+<li>每年 546 萬贈與進他益信託，值不值得、怎麼設計</li>
+<li>身障特別扣除額（嚴重病人）是否適用</li>
+<li>意定監護與預立醫療決定能不能一起辦</li>
+</ul></div>
+</div>
+<p class="note">本清單是一般性的法律資訊整理，不是正式的法律意見；條款寫法以律師與銀行的意見為準。</p>
+
+</section></div>
+
+<footer><div class="wrap"><span>遺囑信託＋保險金信託律師清單 · 8 節</span><span>2026-12-04</span></div></footer>
+<div id="top" title="回到最上面">↑</div>
+<script>
+/* 複製鈕：data-sel 複製指定元素文字；data-pre 複製同一個 .codebox 裡的 pre */
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button.cp"); if (!b) return;
+  let t = "";
+  if (b.dataset.sel) t = document.querySelector(b.dataset.sel).textContent;
+  else if (b.dataset.pre) t = b.closest(".codebox").querySelector("pre").innerText;
+  if (!t) return;
+  const done = () => { b.textContent="已複製"; b.classList.add("done");
+                       setTimeout(()=>{b.textContent="複製";b.classList.remove("done");},1400); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
+  function fb(){
+    const ta=document.createElement("textarea");
+    ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(_){ b.textContent="請手動複製"; }
+    document.body.removeChild(ta);
+  }
+});
+/* 導覽高亮 + 回到頂端 */
+const navLinks = [...document.querySelectorAll("nav a")];
+const targets  = navLinks.map(a => document.getElementById(a.dataset.s)).filter(Boolean);
+const topBtn   = document.getElementById("top");
+function onScroll(){
+  const y = window.scrollY + 90;
+  let cur = null;
+  for (const t of targets) if (t.offsetTop <= y) cur = t.id;
+  navLinks.forEach(a => a.classList.toggle("on", a.dataset.s === cur));
+  topBtn.style.display = window.scrollY > 700 ? "flex" : "none";
+}
+window.addEventListener("scroll", onScroll, {passive:true});
+onScroll();
+topBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body></html>
